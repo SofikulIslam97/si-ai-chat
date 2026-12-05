@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.3 (web preview — APK build follows later, in one go)
+- The header's left-corner button is now the ☰ three-line menu icon (owner's final call after seeing both: it looks better than the ⋮ beside the logo). Everything else from v2.2 unchanged
+
 ## v2.2 (web preview — APK build follows later, in one go)
 - Header layout (owner's spec): the ⋮ three-dot stays in the left corner exactly as it was; the big "+ New chat" button under the header is gone — new chat is now a small pencil icon in the right corner of the header, at the end of the logo/name row (the sidebar keeps its own New chat button too)
 
