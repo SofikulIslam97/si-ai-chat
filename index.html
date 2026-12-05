@@ -79,7 +79,17 @@ nav.tabbar button.active::before{content:"";position:absolute;top:0;left:50%;tra
 .dots-btn{flex:0 0 auto;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
 .dots-btn svg{width:20px;height:20px}
 header .dots-btn{margin-left:-8px;border:0;box-shadow:none;background:transparent;width:40px;height:42px;color:var(--ink2);flex:0 0 auto}
-.chat-menu{flex:0 0 auto;margin:10px 16px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px}
+.chat-menu{position:fixed;top:0;left:0;bottom:0;width:min(320px,84vw);background:var(--surface);z-index:80;transform:translateX(-105%);transition:transform .25s ease;display:flex;flex-direction:column;padding:14px;box-shadow:var(--shadow);border-right:1px solid var(--line)}
+.chat-menu.open{transform:none}
+.drawer-overlay{position:fixed;inset:0;background:rgba(2,6,17,.55);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:79}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.drawer-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.drawer-head .logo-badge.sm{width:40px;height:40px}
+.drawer-title{flex:1 1 auto;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.drawer-x{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:50%;background:var(--surface2);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.drawer-x svg{width:17px;height:17px}
+.drawer-new{width:100%;margin-bottom:14px}
+.drawer-list{flex:1 1 auto;overflow-y:auto;min-height:0}
 .cm-label{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:2px 2px 8px}
 .hist-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
 .hist-row:active{background:var(--surface2)}
@@ -330,10 +340,6 @@ body.lang-bn .menu-row{text-align:left}
       <select id="modeSelect" aria-label="Provider mode"></select>
       <button class="newchat-btn" id="newChatBtn" type="button" data-i18n="newChat">+ New chat</button>
     </div>
-    <div class="chat-menu" id="chatMenu" style="display:none">
-      <div class="cm-label" data-i18n="historyTitle">Chat history</div>
-      <div id="historyList"></div>
-    </div>
     <div class="notice" id="noKeyNotice">
       <span data-i18n="noKeyNotice">You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.</span>
       <br/><button type="button" id="goProvidersBtn" data-i18n="goProviders">Go to Providers</button>
@@ -466,7 +472,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 1.10</span>
+        <span class="ver" data-i18n="version">Version 1.11</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -537,7 +543,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 1.10", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 1.11", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -619,7 +625,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ১.১০", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ১.১১", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -1248,7 +1254,7 @@ function renderThreadBar(){
     var pr=x.projectId?getProject(x.projectId):null;
     var item=document.createElement("div"); item.className="hist-item";
     item.innerHTML='<div class="hist-rowflex"><button type="button" class="hist-main"><span class="h-title">'+esc(threadTitle(x))+'</span><span class="h-sub">'+esc(pr?pr.name:t("standalone"))+'</span>'+(th&&x.id===th.id?'<span class="h-check">✓</span>':'')+'</button><button type="button" class="row-dots" aria-label="Chat options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div><div class="hist-actions"><div class="cm-rename"><input type="text" maxlength="60" value="'+esc(x.title||"")+'"><button type="button" class="small-btn act-rename">'+esc(t("saveBtn"))+'</button></div><button type="button" class="cm-del act-del">'+esc(t("delChat"))+'</button></div>';
-    item.querySelector(".hist-main").addEventListener("click", function(){ activeThreadId=x.id; saveThreads(); var cm=document.getElementById("chatMenu"); if(cm) cm.style.display="none"; renderThreadBar(); renderChat(); });
+    item.querySelector(".hist-main").addEventListener("click", function(){ activeThreadId=x.id; saveThreads(); closeDrawer(); showTab("chat"); renderThreadBar(); renderChat(); });
     item.querySelector(".row-dots").addEventListener("click", function(){ var was=item.classList.contains("open"); list.querySelectorAll(".hist-item.open").forEach(function(o){ o.classList.remove("open"); }); if(!was) item.classList.add("open"); });
     item.querySelector(".act-rename").addEventListener("click", function(){ var v=item.querySelector(".cm-rename input").value.trim(); if(!v) return; x.title=v; x.updatedAt=Date.now(); saveThreads(); renderThreadBar(); toast(t("renamedOk")); });
     var delBtn=item.querySelector(".act-del");
@@ -1257,8 +1263,13 @@ function renderThreadBar(){
   });
 }
 var chatMenuEl=document.getElementById("chatMenu");
-document.getElementById("chatMenuBtn").addEventListener("click", function(){ var open=chatMenuEl.style.display!=="none"; if(open){ chatMenuEl.style.display="none"; } else { showTab("chat"); chatMenuEl.style.display="block"; renderThreadBar(); } });
-document.addEventListener("click", function(e){ if(chatMenuEl.style.display!=="none"&&!chatMenuEl.contains(e.target)&&!document.getElementById("chatMenuBtn").contains(e.target)) chatMenuEl.style.display="none"; });
+var drawerOverlayEl=document.getElementById("drawerOverlay");
+function openDrawer(){ renderThreadBar(); chatMenuEl.classList.add("open"); drawerOverlayEl.classList.add("show"); chatMenuEl.setAttribute("aria-hidden","false"); }
+function closeDrawer(){ chatMenuEl.classList.remove("open"); drawerOverlayEl.classList.remove("show"); chatMenuEl.setAttribute("aria-hidden","true"); }
+document.getElementById("chatMenuBtn").addEventListener("click", openDrawer);
+drawerOverlayEl.addEventListener("click", closeDrawer);
+document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+document.getElementById("drawerNewChat").addEventListener("click", function(){ var th=getActiveThread(); createThread(th?th.projectId:null); closeDrawer(); showTab("chat"); renderThreadBar(); renderChat(); inputEl.focus(); });
 function renderCtxChips(){
   var box=document.getElementById("ctxChips"); if(!box) return;
   var html="";
@@ -1687,5 +1698,16 @@ if(firebaseReady() && isLoggedIn()){
   else { scheduleCloudSync(); }
 }
 </script>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="chat-menu" id="chatMenu" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="logo-badge sm" data-logo aria-hidden="true"></div>
+      <span class="drawer-title">SI AI Chat</span>
+      <button type="button" class="drawer-x" id="drawerClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <button type="button" class="primary-btn drawer-new" id="drawerNewChat" data-i18n="newChat">+ New chat</button>
+    <div class="cm-label" data-i18n="historyTitle">Chat history</div>
+    <div id="historyList" class="drawer-list"></div>
+  </aside>
 </body>
 </html>
