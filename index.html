@@ -115,6 +115,27 @@ nav.tabbar button.active::before{content:"";position:absolute;top:0;left:50%;tra
 .send-btn{flex:0 0 auto;width:48px;height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,99,235,.28)}
 .send-btn svg{width:20px;height:20px}
 .send-btn:disabled{opacity:.5;box-shadow:none}
+.tool-btn{flex:0 0 auto;width:44px;height:48px;border:0;border-radius:14px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.tool-btn svg{width:22px;height:22px}
+.tool-btn:active{background:var(--surface2)}
+.tool-btn.listening{color:#fff;background:#dc2626;animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}
+.att-tray{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 2px;background:var(--surface)}
+.att-chip{display:flex;align-items:center;gap:7px;background:var(--surface3);border:1px solid var(--line);border-radius:12px;padding:5px 6px 5px 5px;max-width:230px}
+.att-chip img{width:38px;height:38px;object-fit:cover;border-radius:8px;display:block}
+.att-chip .att-ic{display:flex;width:38px;height:38px;align-items:center;justify-content:center;color:var(--muted)}
+.att-chip .att-ic svg{width:20px;height:20px}
+.att-chip .att-name{font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-chip .att-x{flex:0 0 auto;width:22px;height:22px;border:0;border-radius:50%;background:var(--surface);color:var(--muted);font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+.att-menu{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px;background:var(--surface);border-top:1px solid var(--line)}
+.att-menu button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface3);color:var(--ink2);font-size:12.5px;font-weight:700;font-family:inherit}
+.att-menu button svg{width:22px;height:22px}
+.att-menu button:active{border-color:var(--teal);color:var(--teal)}
+.bubble img.att-img{max-width:190px;max-height:190px;border-radius:12px;display:block;margin:0 0 7px}
+.bubble .file-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(127,127,127,.16);border-radius:9px;padding:5px 9px;font-size:12.5px;font-weight:600;margin:0 4px 7px 0}
+.bubble .file-chip svg{width:15px;height:15px;flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--surface);font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:88vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .page-head{margin:2px 0 14px}
 .page-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .page-head p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
@@ -291,12 +312,23 @@ body.lang-bn .menu-row{text-align:left}
     </div>
     <div class="ctx-chips" id="ctxChips"></div>
     <div id="messages" aria-live="polite"></div>
+    <div class="att-tray" id="attTray" style="display:none"></div>
+    <div class="att-menu" id="attMenu" style="display:none">
+      <button type="button" data-att="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="attFile">File</span></button>
+      <button type="button" data-att="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="attPhoto">Photo</span></button>
+      <button type="button" data-att="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span data-i18n="attVideo">Video</span></button>
+      <button type="button" data-att="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n="attCamera">Camera</span></button>
+    </div>
     <form class="composer" id="composer">
+      <button class="tool-btn" id="attachBtn" type="button" aria-label="Attach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <textarea id="input" rows="1" data-i18n-ph="inputPh" placeholder="Message SI AI Chat…" aria-label="Your message"></textarea>
+      <button class="tool-btn" id="micBtn" type="button" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
       <button class="send-btn" id="sendBtn" type="submit" aria-label="Send">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </form>
+    <input type="file" id="filePicker" hidden>
+    <div class="toast" id="toast" role="status"></div>
   </section>
 
   <section class="view" id="view-projects">
@@ -406,7 +438,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 1.7</span>
+        <span class="ver" data-i18n="version">Version 1.8</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -477,7 +509,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 1.7", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 1.8", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -491,7 +523,7 @@ en:{
   autoMode:"Auto (follows chain, switches automatically)", onlyPrefix:"Only ",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by",
+  thinking:"Thinking", answeredBy:"Answered by", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -559,7 +591,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ১.৭", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ১.৮", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -573,7 +605,7 @@ bn:{
   autoMode:"অটো (চেইন অনুযায়ী নিজে বদলাবে)", onlyPrefix:"শুধু ",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -863,8 +895,37 @@ function buildCustomForm(){
 
 /* API */
 function httpError(s){ var e=new Error("HTTP "+s); e.status=s; return e; }
+function fmtSize(n){ if(n==null) return ""; if(n<1024) return n+" B"; if(n<1048576) return (n/1024).toFixed(1)+" KB"; return (n/1048576).toFixed(1)+" MB"; }
+function attTextExtra(m){
+  var extra="";
+  (m.atts||[]).forEach(function(a){
+    if(a.kind==="text") extra+="\n\n[Attached file: "+a.name+"]\n"+(a.text||"");
+    else if(a.kind==="file") extra+="\n\n[The user attached a file: "+a.name+" ("+(a.mime||"file")+(a.size?", "+fmtSize(a.size):"")+"). You cannot open this kind of file directly — if the user asks about its contents, say honestly that you can only read images and text files.]";
+  });
+  return extra;
+}
+function geminiParts(m){
+  var parts=[]; var txt=(m.content||"")+attTextExtra(m);
+  var imgs=(m.atts||[]).filter(function(a){ return a.kind==="image"&&a.data; });
+  if(txt) parts.push({text:txt}); else if(imgs.length) parts.push({text:"Please look at the attached image(s) and respond helpfully."});
+  imgs.forEach(function(a){ var mm=String(a.data).match(/^data:([^;]+);base64,(.*)$/); if(mm) parts.push({inlineData:{mimeType:mm[1],data:mm[2]}}); });
+  if(!parts.length) parts.push({text:""});
+  return parts;
+}
+function openaiMsg(p,m){
+  var txt=(m.content||"")+attTextExtra(m);
+  var imgs=(m.atts||[]).filter(function(a){ return a.kind==="image"&&a.data; });
+  if(!imgs.length) return {role:m.role,content:txt};
+  var content=[{type:"text",text:txt||"Please look at the attached image(s) and respond helpfully."}];
+  if(p.type==="anthropic"){
+    imgs.forEach(function(a){ var mm=String(a.data).match(/^data:([^;]+);base64,(.*)$/); if(mm) content.push({type:"image",source:{type:"base64",media_type:mm[1],data:mm[2]}}); });
+  } else {
+    imgs.forEach(function(a){ content.push({type:"image_url",image_url:{url:a.data}}); });
+  }
+  return {role:m.role,content:content};
+}
 function callGemini(p,msgs,model){
-  var contents=msgs.map(function(m){ return {role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}; });
+  var contents=msgs.map(function(m){ return {role:m.role==="assistant"?"model":"user",parts:geminiParts(m)}; });
   return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":keys[p.id]},body:JSON.stringify({systemInstruction:{parts:[{text:buildSystemPrompt()}]},contents:contents,generationConfig:{maxOutputTokens:2048}})}).then(function(res){ if(!res.ok) throw httpError(res.status); return res.json(); }).then(function(data){ var cand=data.candidates&&data.candidates[0]; var parts=cand&&cand.content&&cand.content.parts; var text=parts?parts.map(function(x){ return x.text||""; }).join(""):""; if(!text) throw new Error("empty"); return text; });
 }
 function callOpenAIStyle(p,msgs,model){
@@ -872,7 +933,7 @@ function callOpenAIStyle(p,msgs,model){
   if(p.type==="cloudflare"){ url="https://api.cloudflare.com/client/v4/accounts/"+encodeURIComponent(keys["cloudflare_account"]||"")+"/ai/v1/chat/completions"; headers["Authorization"]="Bearer "+keys[p.id]; }
   else if(p.type==="anthropic"){ headers["x-api-key"]=keys[p.id]; headers["anthropic-version"]="2023-06-01"; headers["anthropic-dangerous-direct-browser-access"]="true"; }
   else if(p.type!=="pollinations"){ headers["Authorization"]="Bearer "+keys[p.id]; }
-  var full=[{role:"system",content:buildSystemPrompt()}].concat(msgs);
+  var full=[{role:"system",content:buildSystemPrompt()}].concat(msgs.map(function(m){ return openaiMsg(p,m); }));
   return fetch(url,{method:"POST",headers:headers,body:JSON.stringify({model:model,messages:full})}).then(function(res){ if(!res.ok) throw httpError(res.status); return res.json(); }).then(function(data){ var ch=data.choices&&data.choices[0]; var text=ch&&ch.message&&ch.message.content; if(!text) throw new Error("empty"); return String(text); });
 }
 function callProvider(p,msgs,model){ if(p.type==="gemini") return callGemini(p,msgs,model); return callOpenAIStyle(p,msgs,model); }
@@ -1190,7 +1251,7 @@ function renderChat(){
   }
   chat.forEach(function(m){
     var wrap=document.createElement("div");
-    if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+esc(m.content)+'</div>'; }
+    if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+attsHtml(m)+esc(m.content)+'</div>'; }
     else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+esc(m.content)+'</div>'; if(m.providerName) h+='<div class="meta">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+'</div>'; wrap.innerHTML=h; }
     msgsEl.appendChild(wrap);
   });
@@ -1201,15 +1262,17 @@ function showTyping(){ var wrap=document.createElement("div"); wrap.className="m
 function hideTyping(){ var tt=document.getElementById("typingRow"); if(tt) tt.remove(); }
 function candidates(){ if(mode!=="auto"){ var p=byId(mode); if(p&&isConnected(p)) return [p]; } var out=[]; chain.forEach(function(id){ var p=byId(id); if(p&&isConnected(p)) out.push(p); }); return out; }
 function sendMessage(){
-  var text=inputEl.value.trim(); if(!text||sending) return;
+  var text=inputEl.value.trim(); if(sending) return; if(!text&&!pendingAtts.length) return;
   var th=getActiveThread(); if(!th){ th=createThread(null); }
   var cands=candidates(); if(!cands.length){ showErrorBubble(t("noProviderError")); return; }
   sending=true; sendBtn.disabled=true;
-  th.messages.push({role:"user",content:text}); th.updatedAt=Date.now();
-  if(!th.title) th.title=text.slice(0,42);
+  var sentAtts=pendingAtts.slice(); pendingAtts=[]; renderAttTray();
+  var msgObj={role:"user",content:text}; if(sentAtts.length) msgObj.atts=sentAtts;
+  th.messages.push(msgObj); th.updatedAt=Date.now();
+  if(!th.title) th.title=(text||(sentAtts.length?sentAtts[0].name:"")).slice(0,42);
   saveThreads();
   inputEl.value=""; autoGrow(); renderChat(); showTyping();
-  var history=th.messages.filter(function(m){ return m.role==="user"||m.role==="assistant"; }).slice(-20).map(function(m){ return {role:m.role,content:m.content}; });
+  var history=th.messages.filter(function(m){ return m.role==="user"||m.role==="assistant"; }).slice(-20).map(function(m){ var o={role:m.role,content:m.content}; if(m.atts) o.atts=m.atts; return o; });
   var failures=[], result=null, seq=Promise.resolve();
   cands.forEach(function(p){ seq=seq.then(function(){ if(result) return null; return tryProvider(p,history).then(function(r){ result={text:r.text,model:r.model,provider:p}; }).catch(function(e){ failures.push({provider:p,status:e&&e.status}); return null; }); }); });
   seq.then(function(){
@@ -1228,6 +1291,99 @@ function sendMessage(){
   }).then(function(){ sending=false; sendBtn.disabled=false; inputEl.focus(); });
 }
 document.getElementById("composer").addEventListener("submit", function(e){ e.preventDefault(); sendMessage(); });
+
+/* Attachments & voice */
+var pendingAtts=[];
+var FILE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+var toastTimer=null;
+function toast(msg){ var el=document.getElementById("toast"); if(!el) return; el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2600); }
+function attsHtml(m){
+  if(!m.atts||!m.atts.length) return "";
+  var h="";
+  m.atts.forEach(function(a){
+    if(a.kind==="image"&&a.data) h+='<img class="att-img" src="'+a.data+'" alt="">';
+    else h+='<span class="file-chip">'+FILE_SVG+esc(a.name||"file")+(a.size?' · '+esc(fmtSize(a.size)):'')+'</span>';
+  });
+  return h;
+}
+function renderAttTray(){
+  var tray=document.getElementById("attTray"); if(!tray) return;
+  if(!pendingAtts.length){ tray.style.display="none"; tray.innerHTML=""; return; }
+  tray.style.display="flex"; tray.innerHTML="";
+  pendingAtts.forEach(function(a,i){
+    var chip=document.createElement("div"); chip.className="att-chip";
+    chip.innerHTML=(a.kind==="image"?'<img src="'+a.data+'" alt="">':'<span class="att-ic">'+FILE_SVG+'</span>')+'<span class="att-name">'+esc(a.name||"")+'</span><button type="button" class="att-x" data-attx="'+i+'" aria-label="Remove">&times;</button>';
+    tray.appendChild(chip);
+  });
+  tray.querySelectorAll("[data-attx]").forEach(function(b){ b.addEventListener("click", function(){ pendingAtts.splice(+b.getAttribute("data-attx"),1); renderAttTray(); }); });
+}
+var TEXT_EXTS=["txt","md","json","csv","log","xml","html","htm","css","js","ts","py","java","c","h","cpp","srt","yml","yaml","ini","sh"];
+function isTextFile(f){
+  if(f.type&&f.type.indexOf("text/")===0) return true;
+  if(f.type==="application/json"||f.type==="application/xml") return true;
+  var ext=(f.name&&f.name.split(".").pop()||"").toLowerCase();
+  return TEXT_EXTS.indexOf(ext)>-1;
+}
+function downscaleImage(f){
+  var url=URL.createObjectURL(f); var img=new Image();
+  img.onload=function(){
+    var max=896, w=img.naturalWidth||max, h=img.naturalHeight||max, sc=Math.min(1, max/Math.max(w,h));
+    var cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(w*sc)); cv.height=Math.max(1,Math.round(h*sc));
+    try{ cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); var data=cv.toDataURL("image/jpeg",0.82); pendingAtts.push({kind:"image",name:f.name,mime:"image/jpeg",size:f.size,data:data}); }
+    catch(e){ toast(t("attReadFail")); }
+    URL.revokeObjectURL(url); renderAttTray();
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); toast(t("attReadFail")); };
+  img.src=url;
+}
+function addFiles(files){
+  Array.prototype.slice.call(files||[]).forEach(function(f){
+    if(pendingAtts.length>=6){ toast(t("attTooMany")); return; }
+    if(f.type&&f.type.indexOf("image/")===0){ downscaleImage(f); }
+    else if(isTextFile(f)&&f.size<=524288){
+      var r=new FileReader();
+      r.onload=function(){ var txt=String(r.result||""); if(txt.length>24000) txt=txt.slice(0,24000)+"\n...[truncated]"; pendingAtts.push({kind:"text",name:f.name,mime:f.type||"",size:f.size,text:txt}); renderAttTray(); };
+      r.onerror=function(){ toast(t("attReadFail")); };
+      r.readAsText(f);
+    }
+    else { pendingAtts.push({kind:"file",name:f.name,mime:f.type||"",size:f.size}); renderAttTray(); }
+  });
+}
+var pickerEl=document.getElementById("filePicker");
+var attMenuEl=document.getElementById("attMenu");
+function openPicker(kind){
+  pickerEl.removeAttribute("capture"); pickerEl.multiple=false;
+  if(kind==="file"){ pickerEl.accept="*/*"; pickerEl.multiple=true; }
+  else if(kind==="photo"){ pickerEl.accept="image/*"; pickerEl.multiple=true; }
+  else if(kind==="video"){ pickerEl.accept="video/*"; }
+  else if(kind==="camera"){ pickerEl.accept="image/*"; pickerEl.setAttribute("capture","environment"); }
+  pickerEl.value=""; pickerEl.click();
+}
+document.getElementById("attachBtn").addEventListener("click", function(){ attMenuEl.style.display=attMenuEl.style.display==="none"?"flex":"none"; });
+attMenuEl.querySelectorAll("[data-att]").forEach(function(b){ b.addEventListener("click", function(){ attMenuEl.style.display="none"; openPicker(b.getAttribute("data-att")); }); });
+pickerEl.addEventListener("change", function(){ addFiles(pickerEl.files); });
+document.addEventListener("click", function(e){ if(attMenuEl.style.display!=="none"&&!attMenuEl.contains(e.target)&&e.target.id!=="attachBtn"&&!document.getElementById("attachBtn").contains(e.target)) attMenuEl.style.display="none"; });
+
+/* Voice input: Web Speech API in browsers, SIVoice bridge inside the APK */
+var recog=null, listening=false;
+var micBtn=document.getElementById("micBtn");
+function setListening(on){ listening=on; if(micBtn) micBtn.classList.toggle("listening",on); }
+window.__siVoiceResult=function(text){ setListening(false); if(text){ var v=inputEl.value.replace(/\s+$/,""); inputEl.value=(v?v+" ":"")+text; autoGrow(); inputEl.focus(); } };
+window.__siVoiceError=function(code){ setListening(false); if(code&&code!=="cancelled") toast(t("voiceUnavailable")); };
+function startVoice(){
+  if(listening){ if(recog){ try{ recog.stop(); }catch(e){} } setListening(false); return; }
+  var langCode=lang==="bn"?"bn-BD":"en-US";
+  if(window.SIVoice&&SIVoice.start){ setListening(true); try{ SIVoice.start(langCode); }catch(e){ setListening(false); toast(t("voiceUnavailable")); } return; }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast(t("voiceUnavailable")); return; }
+  recog=new SR(); recog.lang=langCode; recog.interimResults=false; recog.maxAlternatives=1;
+  recog.onresult=function(ev){ var txt=""; for(var i=0;i<ev.results.length;i++) txt+=ev.results[i][0].transcript; window.__siVoiceResult(txt.trim()); };
+  recog.onerror=function(ev){ window.__siVoiceError(ev&&ev.error); };
+  recog.onend=function(){ setListening(false); };
+  setListening(true);
+  try{ recog.start(); }catch(e){ setListening(false); }
+}
+if(micBtn) micBtn.addEventListener("click", startVoice);
 inputEl.addEventListener("keydown", function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendMessage(); } });
 function autoGrow(){ inputEl.style.height="auto"; inputEl.style.height=Math.min(inputEl.scrollHeight,120)+"px"; }
 inputEl.addEventListener("input", autoGrow);

@@ -1,5 +1,11 @@
 # Changelog — SI AI Chat
 
+## v1.8
+- Chat box now has an attach (📎) button: File (any type), Photo, Video and Camera options, plus a microphone button for voice typing
+- Photos/camera images are really sent to the AI (vision) — Gemini and other vision models can see them; text files (.txt, .md, .json, .csv, code…) are read and sent as text; other files (video, PDF, zip…) are attached with their name/type noted to the AI, which will honestly say it cannot open those
+- Voice typing: Web Speech API in browsers, and the phone's own speech recognizer inside the APK (new SIVoice bridge); language follows the app language
+- Android shell upgraded: real file chooser (also fixes Skills .zip import inside the APK), camera capture support
+
 ## v1.7
 - New official logo (owner-supplied artwork): replaces the old drawn SI badge everywhere — app header, empty states, About screen, browser favicon, and the Android launcher icon
 
