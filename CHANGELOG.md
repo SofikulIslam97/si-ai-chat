@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.8 (web preview — APK build follows later, in one go)
+- **Bug fix (from v2.6):** tapping Account on the More page showed a blank screen — the new Account view was never registered in the app's view list (ALL_VIEWS / TAB_OF), so the tab switcher turned every view off and the new one never on. Registered now, and the Account page re-renders its content each time it opens. Sorry about that
+
 ## v2.7 (web preview — APK build follows later, in one go)
 - **Forced-update gate (owner's spec):** the app now checks a small `version.json` we control on the app's own site at startup (and whenever the app returns to the foreground). When we release a new version and raise `minVersion` in that file, every older install gets a full-screen message — in the user's language, with our custom wording — and **cannot use the app until they update**. The **Update now** button takes them to the address we set in the same file (wherever the app is published / the download link lives — changeable any time without touching the app). Today's file blocks nobody (`minVersion: 1.0`). A failed check (no internet) never locks anyone out. Note: the gate exists from v2.7 onward — installs older than that (including the current phone APK, v1.9) cannot be force-updated retroactively
 
