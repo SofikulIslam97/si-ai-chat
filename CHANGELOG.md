@@ -1,5 +1,11 @@
 # Changelog — SI AI Chat
 
+## v2.0 (web preview — APK build follows later, in one go)
+- Model picker: a pill inside the chat box shows the current selection (Auto, or Provider · Model). Tapping it opens a model sheet — Auto at the top (follows the fallback chain), then every connected provider's models with their context size (e.g. 200K, 1048K, 4194K) and Free/Paid tag, with search. Picking a model pins the chat to exactly that model; the old provider dropdown in the chat toolbar was removed
+- OpenCode Zen's 12 free models are listed with live-verified IDs and context sizes (DeepSeek V4.1 Flash Free, Big Pickle, MiMo-V2.6-Flash, Iceman, Flint 40B, Nemotron Lightning / Super VL, Hy4 Flash, Seaglass, Tinsel Alpha, SubQ Savant 1.4, Jev 1.13)
+- Each AI reply now shows the tokens it used in its meta line, when the provider's API reports usage
+- Honest limit (unchanged): no free API reports remaining quota, so "tokens left" cannot be shown — context size + per-reply usage is what's real
+
 ## v1.12 (web preview — APK build follows later, in one go)
 - Projects now live inside the sidebar too: the drawer shows a Projects section (name + chat count per project, tap to open the project) with a "+ New project" shortcut, above the chat history
 
