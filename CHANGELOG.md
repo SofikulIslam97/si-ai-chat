@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.1 (web preview — APK build follows later, in one go)
+- Chat box rebuilt like the reference layout: one rounded box with a big, full-width writing area on top (borderless, roomy, grows up to 150px) and a neat control row inside the bottom — attach, model pill, mic, send. The old single-row layout squeezed the writing area into a tall narrow strip once the model pill was added; that is fixed
+
 ## v2.0 (web preview — APK build follows later, in one go)
 - Model picker: a pill inside the chat box shows the current selection (Auto, or Provider · Model). Tapping it opens a model sheet — Auto at the top (follows the fallback chain), then every connected provider's models with their context size (e.g. 200K, 1048K, 4194K) and Free/Paid tag, with search. Picking a model pins the chat to exactly that model; the old provider dropdown in the chat toolbar was removed
 - OpenCode Zen's 12 free models are listed with live-verified IDs and context sizes (DeepSeek V4.1 Flash Free, Big Pickle, MiMo-V2.6-Flash, Iceman, Flint 40B, Nemotron Lightning / Super VL, Hy4 Flash, Seaglass, Tinsel Alpha, SubQ Savant 1.4, Jev 1.13)
