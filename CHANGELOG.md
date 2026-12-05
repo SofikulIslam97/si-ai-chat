@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.5 (web preview — APK build follows later, in one go)
+- The "SI" in the header wordmark now has a gentle living-gradient animation: the blue→violet gradient slowly flows back and forth across the letters (CSS-only, 4.5s ease, and it stops for users who prefer reduced motion)
+
 ## v2.4 (web preview — APK build follows later, in one go)
 - Header wordmark restyled to match the logo (owner: the name looked small and plain beside the logo): "SI AI Chat" is now 32px extra-bold, and the "SI" carries the logo artwork's own blue→violet gradient so name and logo read as one lockup; small-screen size adjusted to 27px
 
