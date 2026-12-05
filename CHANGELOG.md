@@ -1,5 +1,10 @@
 # Changelog — SI AI Chat
 
+## v1.6
+- Header simplified: only the logo and app name at the top, shown bigger — the language switch and connected-count chip were removed from the header
+- Language now lives only in Settings (More → Settings & About → Language), where it already had a full English/বাংলা chooser
+- Default language for new installs is now English (a saved choice on the device still wins)
+
 ## v1.5
 - Desktop/wide-screen layout fixed: header, chat area, message box and bottom tab bar now share one centered column (880px) with aligned edges — in browser "Desktop site" mode the bottom chat bar no longer sits misaligned with the rest of the app
 - Web version live on GitHub Pages: https://sofikulislam97.github.io/si-ai-chat/

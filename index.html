@@ -44,12 +44,12 @@ button{font-family:inherit;cursor:pointer}
 a{color:var(--blue)}
 @media(prefers-color-scheme:dark){a{color:#60a5fa}}
 header{flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:5}
-.logo-badge{width:44px;height:44px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(13,148,136,.35))}
+.logo-badge{width:58px;height:58px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(13,148,136,.35))}
 .logo-badge svg{width:100%;height:100%;display:block}
 .logo-badge.lg{width:72px;height:72px}
 .logo-badge.sm{width:56px;height:56px}
 header .titles{flex:1 1 auto;min-width:0}
-header h1{margin:0;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header h1{margin:0;font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 header h1 span{font-weight:800;background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 header .sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
@@ -58,7 +58,7 @@ header .sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.3;w
 .lang-toggle button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
 .conn-chip{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
 .conn-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
-@media(max-width:380px){header .sub{display:none}.logo-badge{width:40px;height:40px}}
+@media(max-width:380px){.logo-badge{width:50px;height:50px}header h1{font-size:22px}}
 main{flex:1 1 auto;min-height:0;display:flex}
 .view{display:none;flex:1 1 auto;min-height:0;flex-direction:column;width:100%;max-width:880px;margin:0 auto;animation:fadeIn .18s ease}
 .view.active{display:flex}
@@ -268,19 +268,11 @@ body.lang-bn .menu-row{text-align:left}
 .guest-banner.hide{display:none}
 </style>
 </head>
-<body class="lang-bn">
+<body class="lang-en">
 <header>
   <div class="logo-badge" aria-hidden="true" data-logo></div>
   <div class="titles">
     <h1>SI <span>AI Chat</span></h1>
-    <p class="sub" data-i18n="tagline">Your free AI keys. Many models. One app.</p>
-  </div>
-  <div class="header-right">
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button type="button" data-setlang="en" id="langEnBtn">EN</button>
-      <button type="button" data-setlang="bn" id="langBnBtn" class="active">বাংলা</button>
-    </div>
-    <div class="conn-chip"><span class="dot"></span><span id="connText">0 connected</span></div>
   </div>
 </header>
 <main>
@@ -414,7 +406,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 1.5</span>
+        <span class="ver" data-i18n="version">Version 1.6</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -485,7 +477,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 1.5", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 1.6", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -567,7 +559,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ১.৫", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ১.৬", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -640,7 +632,7 @@ bn:{
   continueGuest:"গেস্ট হিসেবে চালিয়ে যান", syncNowBtn:"এখনই সিঙ্ক করুন"
 }};
 var LANG_KEY="si_ai_lang_v1";
-var lang="bn";
+var lang="en";
 try{ var sl=localStorage.getItem(LANG_KEY); if(sl==="en"||sl==="bn") lang=sl; }catch(e){}
 function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
 function fmtNum(n){ if(lang==="bn") return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];}); return String(n); }
@@ -785,7 +777,7 @@ var providerTab="free";
 function refreshStatus(){
   var n=connectedCount();
   var totalAll=PROVIDERS.filter(function(p){return !p.noKey;}).length;
-  document.getElementById("connText").textContent = lang==="bn" ? fmtNum(n)+t("connected") : fmtNum(n)+" "+t("connected");
+  var ct=document.getElementById("connText"); if(ct) ct.textContent = lang==="bn" ? fmtNum(n)+t("connected") : fmtNum(n)+" "+t("connected");
   var sf=document.getElementById("sumFree"), sp=document.getElementById("sumPaid");
   if(sf) sf.textContent=fmtNum(tierConnected("free"))+"/"+fmtNum(tierTotal("free"));
   if(sp) sp.textContent=fmtNum(tierConnected("paid"))+"/"+fmtNum(tierTotal("paid"));
