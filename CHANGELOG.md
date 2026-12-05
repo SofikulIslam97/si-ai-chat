@@ -2,6 +2,7 @@
 
 ## v1.11 (web preview — APK build follows later, in one go)
 - The chat menu is now a left slide-in sidebar (like the Muse app): the header button opens a drawer with the app logo/name, a New chat button, and the chat history with per-chat rename/delete; tap outside or ✕ to close
+- Hotfix: the drawer markup initially sat after the app script, so the button did nothing — moved before the script, sidebar opens correctly now
 
 ## v1.10 (web preview — APK build follows later, in one go)
 - The ⋮ chat-menu button moved to the right side of the header (top bar, next to the app name)
