@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64'%3E%3Cstop stop-color='%230d9488'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='white' text-anchor='middle'%3ESI%3C/text%3E%3Ccircle cx='48' cy='16' r='5' fill='white' fill-opacity='.9'/%3E%3C/svg%3E"/>
+<title>SI AI Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --surface2:#eef3f6; --surface3:#f8fafc;
+  --ink:#0f1e2e; --ink2:#334155; --muted:#64748b; --muted2:#94a3b8;
+  --line:#e2e8f0; --line2:#cbd5e1;
+  --teal:#0d9488; --blue:#2563eb; --accent:#0e7490; --accent-soft:#e0f2f1;
+  --danger:#dc2626; --danger-soft:#fef2f2; --warn:#92400e; --warn-soft:#fffbeb; --warn-line:#fde68a;
+  --ok:#059669; --off:#cbd5e1;
+  --user-bub:#0f766e; --user-ink:#fff; --ai-bub:#fff;
+  --shadow-sm:0 1px 2px rgba(15,30,46,.05);
+  --shadow:0 1px 3px rgba(15,30,46,.06),0 8px 24px rgba(15,30,46,.06);
+  --shadow-lg:0 4px 12px rgba(15,30,46,.08),0 16px 40px rgba(15,30,46,.08);
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:22px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1220; --surface:#111c2e; --surface2:#1a2a42; --surface3:#16233a;
+    --ink:#f1f5f9; --ink2:#cbd5e1; --muted:#94a3b8; --muted2:#64748b;
+    --line:#1e344d; --line2:#2a4562;
+    --accent:#2dd4bf; --accent-soft:#0f2e2a;
+    --danger:#f87171; --danger-soft:#2a1515; --warn:#fbbf24; --warn-soft:#2a2110; --warn-line:#554411;
+    --ok:#34d399; --off:#334155;
+    --user-bub:#0f766e; --ai-bub:#16233a;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --shadow-lg:0 4px 12px rgba(0,0,0,.35),0 16px 40px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}
+body.lang-bn{font-family:"Hind Siliguri","Inter",system-ui,sans-serif}
+body.lang-en{font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--blue)}
+@media(prefers-color-scheme:dark){a{color:#60a5fa}}
+header{flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:5}
+.logo-badge{width:44px;height:44px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(13,148,136,.35))}
+.logo-badge svg{width:100%;height:100%;display:block}
+.logo-badge.lg{width:72px;height:72px}
+.logo-badge.sm{width:56px;height:56px}
+header .titles{flex:1 1 auto;min-width:0}
+header h1{margin:0;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header h1 span{font-weight:800;background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+header .sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.lang-toggle{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;line-height:1;min-height:28px}
+.lang-toggle button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.conn-chip{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.conn-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+@media(max-width:380px){header .sub{display:none}.logo-badge{width:40px;height:40px}}
+main{flex:1 1 auto;min-height:0;display:flex}
+.view{display:none;flex:1 1 auto;min-height:0;flex-direction:column;width:100%;max-width:880px;margin:0 auto;animation:fadeIn .18s ease}
+.view.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
+.scroll{flex:1 1 auto;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+nav.tabbar{flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabbar button{flex:1 1 0;background:none;border:0;color:var(--muted);padding:8px 1px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;min-height:58px;position:relative}
+nav.tabbar button svg{width:22px;height:22px}
+nav.tabbar button.active{color:var(--teal)}
+nav.tabbar button.active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+.chat-tools{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:12px 16px 4px}
+.chat-tools select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 12px;font-size:13.5px;font-family:inherit;font-weight:600;box-shadow:var(--shadow-sm)}
+.newchat-btn{flex:0 0 auto;border:0;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;font-size:13.5px;padding:10px 14px;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.thread-bar{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:8px 16px 0}
+.thread-bar select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface3);color:var(--ink);padding:9px 11px;font-size:13px;font-family:inherit;font-weight:600}
+.proj-badge{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--accent-soft);border:1px solid var(--teal);border-radius:999px;padding:5px 10px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.ctx-chips{flex:0 0 auto;display:none;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.ctx-chips.show{display:flex}
+.ctx-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.ctx-chip.proj{background:var(--accent-soft);color:var(--accent);border-color:var(--teal)}
+.ctx-chip.gh{background:var(--surface2);color:var(--ink2);border-color:var(--line2)}
+@media(prefers-color-scheme:dark){.ctx-chip{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+.notice{margin:10px 16px 0;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;display:none}
+.notice.show{display:block}
+.notice button{margin-top:8px;border:0;border-radius:9px;background:var(--ink);color:var(--surface);font-weight:700;font-size:13px;padding:8px 12px}
+#messages{flex:1 1 auto;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.empty{text-align:center;color:var(--muted);padding:28px 16px 10px;line-height:1.6}
+.empty .logo-badge{margin:0 auto 14px}
+.empty h2{margin:0;color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.empty p{margin:6px auto 0;max-width:420px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;box-shadow:var(--shadow-sm)}
+.msg{display:flex;flex-direction:column;margin-bottom:14px;max-width:88%}
+.msg.user{margin-left:auto;align-items:flex-end}
+.msg.ai{margin-right:auto;align-items:flex-start}
+.bubble{border-radius:18px;padding:11px 14px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.user .bubble{background:var(--user-bub);color:var(--user-ink);border-bottom-right-radius:6px;box-shadow:0 4px 14px rgba(15,118,110,.22)}
+.msg.ai .bubble{background:var(--ai-bub);border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:var(--shadow-sm)}
+.meta{font-size:11px;color:var(--muted);margin-top:5px;padding:0 4px;display:flex;align-items:center;gap:5px}
+.meta::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:inline-block}
+.failover{font-size:12px;color:var(--warn);margin-bottom:4px;padding:0 4px}
+.msg.error{max-width:100%}
+.msg.error .bubble{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger);border-radius:14px;font-size:13.5px}
+.typing .bubble{color:var(--muted)}
+.typing .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin:0 1.5px;animation:blink 1.1s infinite}
+.typing .dots i:nth-child(2){animation-delay:.18s}.typing .dots i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing .dots i{animation:none}}
+.composer{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom)*.3);background:var(--surface);border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{flex:1 1 auto;min-width:0;resize:none;max-height:120px;border:1px solid var(--line);border-radius:16px;background:var(--surface3);color:var(--ink);padding:11px 14px;font-size:15.5px;font-family:inherit;line-height:1.45}
+.composer textarea:focus{outline:2px solid var(--teal);outline-offset:0;border-color:transparent;background:var(--surface)}
+.send-btn{flex:0 0 auto;width:48px;height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,99,235,.28)}
+.send-btn svg{width:20px;height:20px}
+.send-btn:disabled{opacity:.5;box-shadow:none}
+.page-head{margin:2px 0 14px}
+.page-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.page-head p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:16px}
+.summary .big{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.summary .lbl{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+.summary .bar{flex:1 1 auto;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.summary .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:99px;transition:width .35s}
+.p-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:16px;margin-bottom:12px}
+.p-card:hover{box-shadow:var(--shadow)}
+.p-head{display:flex;align-items:flex-start;gap:12px}
+.p-tile{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.02em;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.p-head .p-main{flex:1 1 auto;min-width:0}
+.p-name{font-weight:700;font-size:15.5px;line-height:1.25}
+.p-note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+.status{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--off)}
+.status.on{color:var(--ok);background:#ecfdf5;border-color:#a7f3d0}
+@media(prefers-color-scheme:dark){.status.on{background:#052e22;border-color:#065f46}}
+.status.on .dot{background:var(--ok)}
+.field{margin-top:12px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+body.lang-bn .field label{text-transform:none;letter-spacing:0;font-size:13px}
+.key-row{display:flex;gap:8px}
+.key-row input,.field>input,.field>textarea,.field>select{flex:1 1 auto;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface3);color:var(--ink);padding:10px 12px;font-size:14px;font-family:inherit}
+.field>textarea{resize:vertical;line-height:1.55}
+.key-row input:focus,.field>input:focus,.field>textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:transparent}
+.eye-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:12px;padding:0 13px;font-size:13px;font-weight:600}
+.p-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.test-btn{border:0;border-radius:11px;background:var(--ink);color:var(--surface);font-weight:700;font-size:13.5px;padding:9px 16px}
+.test-btn:disabled{opacity:.55}
+.get-key{font-size:13px;font-weight:600;text-decoration:none;padding:6px 0}
+.test-result{font-size:13px;font-weight:700}
+.test-result.ok{color:var(--ok)}.test-result.bad{color:var(--danger)}
+.nokey-tag{display:inline-block;font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:3px 8px;margin-top:6px}
+@media(prefers-color-scheme:dark){.nokey-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+.chain-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px}
+.chain-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.chain-row .c-name{flex:1 1 auto;font-weight:600;font-size:14.5px;min-width:0}
+.chain-row .c-state{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.chain-row .c-state .dot{width:7px;height:7px;border-radius:50%;background:var(--off)}
+.chain-row .c-state.on{color:var(--ok)}.chain-row .c-state.on .dot{background:var(--ok)}
+.mv-btn{width:38px;height:38px;flex:0 0 auto;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;font-size:15px}
+.mv-btn:disabled{opacity:.35}
+.plain-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;font-weight:600;font-size:13.5px;padding:9px 14px;box-shadow:var(--shadow-sm)}
+.primary-btn{border:0;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;font-size:14px;padding:11px 18px;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.hint{font-size:13.5px;color:var(--muted);line-height:1.6}
+.set-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:18px;margin-bottom:12px}
+.set-card h2{margin:0 0 6px;font-size:15.5px;font-weight:700}
+.about-card{text-align:center;padding:26px 18px;background:linear-gradient(180deg,var(--surface),var(--surface3))}
+.about-card .logo-badge{margin:0 auto 12px}
+.about-card h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}
+.about-card .ver{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.about-card p{margin:10px auto 0;max-width:420px}
+.danger-btn{border:0;border-radius:11px;background:var(--danger);color:#fff;font-weight:700;font-size:13.5px;padding:10px 16px;margin-top:10px}
+.danger-btn.arm{background:#d97706}
+.lang-set{display:flex;gap:8px;margin-top:10px}
+.lang-set button{flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:11px;font-weight:700;font-size:14px}
+.lang-set button.active{border-color:var(--teal);background:var(--accent-soft);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+/* Agent: cards, toggles, menus */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:16px;margin-bottom:12px}
+.card h3{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card .desc{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.card .instr{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:8px;background:var(--surface3);border:1px solid var(--line);border-radius:12px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;max-height:110px;overflow:hidden}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.small-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;font-weight:600;font-size:13px;padding:8px 13px}
+.small-btn.danger{color:var(--danger);border-color:var(--danger)}
+.small-btn.danger.arm{background:#d97706;color:#fff;border-color:#d97706}
+.toggle-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:0;background:none;font-size:12.5px;font-weight:700;color:var(--muted);padding:4px}
+.toggle-track{width:44px;height:25px;border-radius:99px;background:var(--off);position:relative;transition:background .2s;flex:0 0 auto}
+.toggle-track::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.toggle-btn[aria-pressed="true"]{color:var(--ok)}
+.toggle-btn[aria-pressed="true"] .toggle-track{background:var(--ok)}
+.toggle-btn[aria-pressed="true"] .toggle-track::after{left:22px}
+.form-card{background:var(--surface);border:1px solid var(--teal);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px;display:none}
+.form-card.show{display:block}
+.empty-box{text-align:center;color:var(--muted);padding:26px 14px;border:1.5px dashed var(--line2);border-radius:18px;font-size:14px;line-height:1.6;margin-bottom:12px}
+.explainer{background:var(--accent-soft);border:1px solid var(--teal);border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.6;color:var(--ink2);margin-bottom:14px}
+.menu-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:15px 16px;margin-bottom:10px;color:var(--ink)}
+body.lang-bn .menu-row{text-align:left}
+.menu-ic{width:42px;height:42px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--teal)}
+.menu-ic svg{width:21px;height:21px}
+.menu-row .m-main{flex:1 1 auto;min-width:0}
+.menu-row .m-title{font-weight:700;font-size:15px}
+.menu-row .m-sub{font-size:12.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+.menu-row .chev{color:var(--muted2);font-size:20px;flex:0 0 auto}
+.back-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;font-weight:700;font-size:13.5px;padding:9px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.gh-profile{display:flex;align-items:center;gap:13px;margin-top:14px}
+.gh-profile img{width:54px;height:54px;border-radius:50%;border:2px solid var(--line)}
+.gh-profile .gh-name{font-weight:700;font-size:15.5px}
+.gh-profile .gh-login{font-size:13px;color:var(--muted)}
+.repo-row{border-top:1px solid var(--line);padding:10px 2px}
+.repo-row:first-of-type{margin-top:8px}
+.repo-name{font-weight:700;font-size:14px}
+.repo-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.repo-date{font-size:11.5px;color:var(--muted2);margin-top:2px}
+.soon-tag{display:inline-block;font-size:11px;font-weight:700;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line);border-radius:999px;padding:3px 9px;margin-top:7px}
+.thread-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface3);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px;color:var(--ink)}
+.thread-row .t-main{flex:1 1 auto;min-width:0}
+.thread-row .t-title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread-row .t-date{font-size:11.5px;color:var(--muted)}
+.upload-row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.upload-label{border:1px dashed var(--line2);background:var(--surface3);color:var(--ink2);border-radius:11px;font-weight:600;font-size:13px;padding:9px 14px;cursor:pointer}
+.upload-name{font-size:12.5px;color:var(--muted)}
+.import-msg{display:none;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:14px;font-weight:600;word-break:break-word}
+.import-msg.show{display:block}
+.import-msg.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.import-msg.err{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger)}
+@media(prefers-color-scheme:dark){.import-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+.prov-tabs{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.prov-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;padding:11px 8px;border-radius:10px;line-height:1.2}
+.prov-tabs button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.prov-tabs button .cnt{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.paid-tag{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:3px 8px;margin-top:6px;margin-right:6px}
+@media(prefers-color-scheme:dark){.paid-tag{background:#2a2110;color:#fbbf24;border-color:#554411}}
+.free-tag{display:inline-block;font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:3px 8px;margin-top:6px}
+@media(prefers-color-scheme:dark){.free-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+.custom-card{border:1.5px dashed var(--line2);background:var(--surface3)}
+.summary-dual{display:flex;gap:18px;flex-wrap:wrap}
+.summary-dual .lbl{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:420px){.mode-grid{grid-template-columns:1fr}}
+.mode-box{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface3)}
+.mode-box.active{border-color:var(--teal);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.mode-box .m-t{font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px}
+.mode-box .m-d{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:5px}
+.mode-dot{width:9px;height:9px;border-radius:50%;background:var(--off);flex:0 0 auto}
+.mode-box.active .mode-dot{background:var(--ok);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+.acct-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acct-email{font-weight:800;font-size:15px;word-break:break-all;margin-top:2px}
+.sync-line{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;margin-top:10px;color:var(--muted)}
+.sync-line .sdot{width:8px;height:8px;border-radius:50%;background:var(--off);flex:0 0 auto}
+.sync-line.ok{color:var(--ok)}.sync-line.ok .sdot{background:var(--ok)}
+.sync-line.busy{color:var(--accent)}.sync-line.busy .sdot{background:var(--accent)}
+.sync-line.fail{color:var(--danger)}.sync-line.fail .sdot{background:var(--danger)}
+.auth-tabs{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.auth-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;padding:11px 8px;border-radius:10px}
+.auth-tabs button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.auth-msg{display:none;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:14px;font-weight:600;word-break:break-word}
+.auth-msg.show{display:block}
+.auth-msg.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.auth-msg.err{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger)}
+@media(prefers-color-scheme:dark){.auth-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:12px;font-weight:700;font-size:14.5px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.google-btn svg{width:20px;height:20px;flex:0 0 auto}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted2);font-size:12px;font-weight:700;margin:16px 0}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.link-btn{border:0;background:none;color:var(--blue);font-weight:700;font-size:13.5px;padding:6px 2px}
+.guest-banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.55;margin:10px 16px 0}
+.guest-banner button{margin-left:auto;flex:0 0 auto;border:0;border-radius:9px;background:var(--ink);color:var(--surface);font-weight:700;font-size:12.5px;padding:7px 11px}
+.guest-banner.hide{display:none}
+</style>
+</head>
+<body class="lang-bn">
+<header>
+  <div class="logo-badge" aria-hidden="true" data-logo></div>
+  <div class="titles">
+    <h1>SI <span>AI Chat</span></h1>
+    <p class="sub" data-i18n="tagline">Your free AI keys. Many models. One app.</p>
+  </div>
+  <div class="header-right">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-setlang="en" id="langEnBtn">EN</button>
+      <button type="button" data-setlang="bn" id="langBnBtn" class="active">বাংলা</button>
+    </div>
+    <div class="conn-chip"><span class="dot"></span><span id="connText">0 connected</span></div>
+  </div>
+</header>
+<main>
+  <section class="view active" id="view-chat">
+    <div class="chat-tools">
+      <select id="modeSelect" aria-label="Provider mode"></select>
+      <button class="newchat-btn" id="newChatBtn" type="button" data-i18n="newChat">+ New chat</button>
+    </div>
+    <div class="thread-bar">
+      <select id="threadSelect" aria-label="Chats"></select>
+      <span class="proj-badge" id="threadProjBadge" style="display:none"></span>
+    </div>
+    <div class="notice" id="noKeyNotice">
+      <span data-i18n="noKeyNotice">You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.</span>
+      <br/><button type="button" id="goProvidersBtn" data-i18n="goProviders">Go to Providers</button>
+    </div>
+    <div class="ctx-chips" id="ctxChips"></div>
+    <div id="messages" aria-live="polite"></div>
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" data-i18n-ph="inputPh" placeholder="Message SI AI Chat…" aria-label="Your message"></textarea>
+      <button class="send-btn" id="sendBtn" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="view" id="view-projects">
+    <div class="scroll">
+      <div class="page-head"><h2 data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsHint">Keep related chats together. Each project has its own instructions that the agent follows in every chat inside it.</p></div>
+      <button class="primary-btn" id="newProjectBtn" type="button" style="margin-bottom:14px" data-i18n="newProject">+ New project</button>
+      <div class="form-card" id="projectFormCard">
+        <div class="field" style="margin-top:0"><label for="projName" data-i18n="projNameLabel">Project name</label><input type="text" id="projName" data-i18n-ph="projNamePh" placeholder="e.g. Cartoon stories"/></div>
+        <div class="field"><label for="projDesc" data-i18n="projDescLabel">Description (optional)</label><input type="text" id="projDesc" data-i18n-ph="projDescPh" placeholder="What is this project about?"/></div>
+        <div class="field"><label for="projInstr" data-i18n="projInstrLabel">Project instructions</label><textarea id="projInstr" rows="5" data-i18n-ph="projInstrPh" placeholder="Instructions the agent must follow in this project's chats…"></textarea></div>
+        <div class="p-actions"><button class="primary-btn" id="saveProjectBtn" type="button" data-i18n="saveProject">Save project</button><button class="plain-btn" id="cancelProjectBtn" type="button" data-i18n="cancel">Cancel</button></div>
+      </div>
+      <div id="projectList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-project-detail">
+    <div class="scroll">
+      <button class="back-btn" id="projBackBtn" type="button">← <span data-i18n="backToProjects">All projects</span></button>
+      <div class="page-head"><h2 id="pdName"></h2><p id="pdDesc"></p></div>
+      <div class="card" id="pdInstrCard"><h3 data-i18n="projInstrLabel">Project instructions</h3><div class="desc" id="pdInstr"></div></div>
+      <button class="primary-btn" id="pdNewChatBtn" type="button" style="margin-bottom:14px" data-i18n="newChatInProject">+ New chat in this project</button>
+      <div class="page-head"><h2 style="font-size:16px" data-i18n="projectChats">Chats in this project</h2></div>
+      <div id="pdThreadList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-skills">
+    <div class="scroll">
+      <div class="page-head"><h2 data-i18n="skillsTitle">Skills</h2></div>
+      <div class="explainer" data-i18n="skillsExplainer">A skill is a set of instructions your agent always follows while it is switched ON — for example: “always answer in simple Bengali”, or “you are a cartoon story writer, write short funny stories for kids”. Add your own below, or upload a .txt / .md file.</div>
+      <button class="primary-btn" id="newSkillBtn" type="button" style="margin-bottom:14px" data-i18n="newSkill">+ Add a skill</button>
+      <div class="form-card" id="skillFormCard">
+        <div class="field" style="margin-top:0"><label for="skillName" data-i18n="skillNameLabel">Skill name</label><input type="text" id="skillName" data-i18n-ph="skillNamePh" placeholder="e.g. Simple Bengali"/></div>
+        <div class="field"><label for="skillInstr" data-i18n="skillInstrLabel">Instructions</label><textarea id="skillInstr" rows="7" data-i18n-ph="skillInstrPh" placeholder="Write the instructions the agent should follow…"></textarea></div>
+        <div class="upload-row">
+          <label class="upload-label" for="skillFile" data-i18n="uploadSkill">Upload .txt / .md / .zip file</label>
+          <input type="file" id="skillFile" accept=".txt,.md,.zip,text/plain,text/markdown,application/zip" style="display:none"/>
+          <span class="upload-name" id="skillFileName"></span>
+        </div>
+        <div class="p-actions"><button class="primary-btn" id="saveSkillBtn" type="button" data-i18n="saveSkill">Save skill</button><button class="plain-btn" id="cancelSkillBtn" type="button" data-i18n="cancel">Cancel</button></div>
+      </div>
+      <div class="import-msg" id="skillImportMsg" role="status"></div>
+      <div id="skillList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-connect">
+    <div class="scroll">
+      <div class="page-head"><h2 data-i18n="connectTitle">Connect</h2><p data-i18n="connectHint">Connect your accounts so the agent can use their context. Connected info is only added to chats when you switch it on.</p></div>
+      <div class="card">
+        <div class="p-head"><div class="p-tile" style="background:#24292f">GH</div><div class="p-main"><div class="p-name">GitHub</div><div class="p-note" data-i18n="ghNote">Connect your GitHub to show your profile and repositories, and optionally add them to chat context.</div></div><div class="status" id="ghStatus"><span class="dot"></span><span data-status-text data-i18n="noKey">No key</span></div></div>
+        <div class="field"><label for="ghToken" data-i18n="ghTokenLabel">Personal Access Token</label><div class="key-row"><input type="password" id="ghToken" autocomplete="off" data-i18n-ph="keyPh" placeholder="Paste your key here"/><button type="button" class="eye-btn" id="ghEyeBtn" data-i18n="show">Show</button></div></div>
+        <p class="hint" style="margin:8px 0 0" data-i18n="ghHint">For reading your public profile and repositories, the token needs no special scopes. The token stays only in this browser.</p>
+        <div class="p-actions"><button type="button" class="test-btn" id="ghConnectBtn" data-i18n="ghConnect">Connect / Test</button><span class="test-result" id="ghResult"></span><a class="get-key" href="https://github.com/settings/tokens" target="_blank" rel="noopener"><span data-i18n="ghGetToken">Create a token on GitHub</span> ↗</a></div>
+        <div id="ghProfileBox"></div>
+        <div class="card-actions" id="ghIncludeRow" style="display:none">
+          <span style="font-size:13.5px;font-weight:600" data-i18n="ghInclude">Include my GitHub info in chat</span>
+          <button type="button" class="toggle-btn" id="ghIncludeToggle" aria-pressed="false"><span data-toggle-label>OFF</span><span class="toggle-track"></span></button>
+        </div>
+        <div id="ghRepoList"></div>
+      </div>
+      <div id="soonList"></div>
+      <div class="explainer" data-i18n="soonExplainer">Facebook, Instagram, YouTube, Gmail and TikTok connections need each company's official developer approval and a secure sign-in flow — so they are not faked here. They will arrive in a later step, done properly.</div>
+    </div>
+  </section>
+
+  <section class="view" id="view-more">
+    <div class="scroll">
+      <div class="page-head"><h2 data-i18n="moreTitle">More</h2></div>
+      <button class="menu-row" type="button" data-goto="providers"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreProviders">Providers / API Keys</span><span class="m-sub" style="display:block" data-i18n="moreProvidersSub">Add your free API keys for 14 providers</span></span><span class="chev">›</span></button>
+      <button class="menu-row" type="button" data-goto="chain"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreChain">Fallback chain</span><span class="m-sub" style="display:block" data-i18n="moreChainSub">Choose the order providers are tried in Auto mode</span></span><span class="chev">›</span></button>
+      <button class="menu-row" type="button" data-goto="settings"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreSettings">Settings &amp; About</span><span class="m-sub" style="display:block" data-i18n="moreSettingsSub">Language, erase keys, about this app</span></span><span class="chev">›</span></button>
+    </div>
+  </section>
+
+  <section class="view" id="view-providers">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="more">← <span data-i18n="back">Back</span></button>
+      <div class="page-head"><h2 data-i18n="providersTitle">Providers</h2><p data-i18n="providersHint">Get a free key from each provider's own site and paste it below. Keys stay only in this browser and are sent only to that provider. Changes save automatically.</p></div>
+      <div class="summary"><div class="summary-dual"><div><div class="big" id="sumFree">0/14</div><div class="lbl" data-i18n="freeConnected">Free connected</div></div><div><div class="big" id="sumPaid">0/8</div><div class="lbl" data-i18n="paidConnected">Paid connected</div></div></div><div class="bar"><i id="sumBar" style="width:0%"></i></div></div>
+      <div class="prov-tabs" role="tablist" aria-label="Provider type">
+        <button type="button" id="ptabFree" class="active" data-ptab="free"><span data-i18n="freeTab">Free</span><span class="cnt" id="ptabFreeCnt"></span></button>
+        <button type="button" id="ptabPaid" data-ptab="paid"><span data-i18n="paidTab">Paid</span><span class="cnt" id="ptabPaidCnt"></span></button>
+      </div>
+      <div id="providerList"></div>
+      <div id="customProviderBox"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-chain">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="more">← <span data-i18n="back">Back</span></button>
+      <div class="page-head"><h2 data-i18n="chainTitle">Fallback chain</h2><p data-i18n="chainHint">In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).</p></div>
+      <div id="chainList"></div>
+      <button class="plain-btn" id="resetChainBtn" type="button" style="margin-top:8px" data-i18n="resetChain">Reset to default order</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-settings">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="more">← <span data-i18n="back">Back</span></button>
+      <div class="set-card" id="accountCard">
+        <h2 data-i18n="accountTitle">Account</h2>
+        <div id="accountBody"></div>
+      </div>
+      <div class="set-card about-card">
+        <div class="logo-badge lg" data-logo aria-hidden="true"></div>
+        <h2>SI AI Chat</h2>
+        <span class="ver" data-i18n="version">Version 1.0</span>
+        <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
+      </div>
+      <div class="set-card">
+        <h2 data-i18n="languageTitle">Language / ভাষা</h2>
+        <p class="hint" style="margin:0" data-i18n="languageHint">Choose the app language. Your choice is saved on this device.</p>
+        <div class="lang-set"><button type="button" data-setlang="en">English</button><button type="button" data-setlang="bn">বাংলা</button></div>
+      </div>
+      <div class="set-card"><h2 data-i18n="howTitle">How it works</h2><p class="hint" style="margin:0" data-i18n="howText">This app has no server of its own. Your keys and chat history stay only in this browser (localStorage). When you send a message, it goes directly to the AI provider you selected — no one in between can see it.</p></div>
+      <div class="set-card"><h2 data-i18n="eraseKeysTitle">Erase all keys</h2><p class="hint" style="margin:0" data-i18n="eraseKeysText">All provider keys will be removed from this device. You'll need to add them again later.</p><button class="danger-btn" id="eraseKeysBtn" type="button" data-i18n="eraseKeysBtn">Erase all keys</button></div>
+      <div class="set-card"><h2 data-i18n="eraseChatTitle">Erase chat history</h2><p class="hint" style="margin:0" data-i18n="eraseChatText">All conversations — standalone and in projects — will be permanently deleted. Projects and skills stay.</p><button class="danger-btn" id="eraseChatBtn" type="button" data-i18n="eraseChatBtn">Erase chat history</button></div>
+      <div class="set-card"><h2 data-i18n="limitsTitle">Remember the limits</h2><p class="hint" style="margin:0" data-i18n="limitsText">Free keys have daily or monthly limits. When one runs out, Auto mode automatically switches to the next provider — so the more providers you connect, the less your chat will get stuck.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-auth">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="settings">← <span data-i18n="back">Back</span></button>
+      <div class="page-head"><h2 data-i18n="authTitle">Account</h2><p data-i18n="authHint">Log in to save everything to the cloud. After reinstalling the app, log in again and all your chats, projects, skills and keys come back.</p></div>
+      <div class="auth-msg" id="authMsg" role="status"></div>
+      <button type="button" class="google-btn" id="googleBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span data-i18n="googleBtn">Sign in with Google</span></button>
+      <div class="auth-divider"><span data-i18n="orWord">or</span></div>
+      <div class="auth-tabs" role="tablist" aria-label="Auth mode">
+        <button type="button" id="atabLogin" class="active" data-atab="login" data-i18n="loginBtn">Log in</button>
+        <button type="button" id="atabSignup" data-atab="signup" data-i18n="signupBtn">Sign up</button>
+      </div>
+      <div class="set-card">
+        <div class="field" style="margin-top:0"><label for="authEmail" data-i18n="emailLabel">Email</label><input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com"/></div>
+        <div class="field"><label for="authPass" data-i18n="passLabel">Password</label><div class="key-row"><input type="password" id="authPass" autocomplete="current-password" data-i18n-ph="passPh" placeholder="Your password"/><button type="button" class="eye-btn" id="authEyeBtn" data-i18n="show">Show</button></div></div>
+        <div class="p-actions"><button type="button" class="primary-btn" id="authSubmitBtn" data-i18n="loginBtn">Log in</button><button type="button" class="link-btn" id="forgotBtn" data-i18n="forgotBtn">Forgot password?</button></div>
+        <p class="hint" style="margin:12px 0 0" data-i18n="authNote">No account? Switch to Sign up above. Guest mode keeps working without any account — logging in only adds cloud backup.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main menu">
+  <button type="button" data-tab="chat" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="tabChat">Chat</span></button>
+  <button type="button" data-tab="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span data-i18n="tabProjects">Projects</span></button>
+  <button type="button" data-tab="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="tabSkills">Skills</span></button>
+  <button type="button" data-tab="connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="tabConnect">Connect</span></button>
+  <button type="button" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span data-i18n="tabMore">More</span></button>
+</nav>
+<script>
+"use strict";
+var LOGO_SVG = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SI AI Chat"><defs><linearGradient id="sig" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#0d9488"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#sig)"/><path d="M14 18h28a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H30l-9 7v-7h-7a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="white" fill-opacity="0.14"/><text x="29" y="41" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="white" text-anchor="middle" letter-spacing="-1">SI</text><circle cx="46" cy="22" r="3.2" fill="white"/><path d="M46 14l1.2 3.2L50.5 18.4l-3.3 1.2L46 22.8l-1.2-3.2-3.3-1.2 3.3-1.2z" fill="white" fill-opacity=".95"/></svg>';
+document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LOGO_SVG; });
+
+/* ===== Firebase (owner fills this in to switch accounts ON) =====
+   Get these from: Firebase Console → Project settings → Your apps → Web app.
+   They are NOT secret — they only identify the project. Until apiKey is
+   filled in, the app runs in guest mode only (everything still works). */
+var FIREBASE_CONFIG = { apiKey: "PASTE_HERE", authDomain: "", projectId: "" };
+function firebaseReady(){ return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey!=="PASTE_HERE" && FIREBASE_CONFIG.projectId); }
+var AUTH_LS_KEY = "si_auth_v1";
+var authSession = null;
+try{ var _as = localStorage.getItem(AUTH_LS_KEY); if(_as) authSession = JSON.parse(_as); }catch(e){ authSession = null; }
+function saveAuthSession(){ try{ if(authSession) localStorage.setItem(AUTH_LS_KEY, JSON.stringify(authSession)); else localStorage.removeItem(AUTH_LS_KEY); }catch(e){} }
+function isLoggedIn(){ return !!(authSession && authSession.localId && authSession.refreshToken); }
+
+var I18N = {
+en:{
+  tagline:"Your free AI keys. Many models. One agent.",
+  tabChat:"Chat", tabProjects:"Projects", tabSkills:"Skills", tabConnect:"Connect", tabMore:"More",
+  newChat:"+ New chat", goProviders:"Go to Providers", back:"Back",
+  noKeyNotice:"You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.",
+  inputPh:"Message SI AI Chat…",
+  providersTitle:"Providers", providersHint:"Get a free key from each provider's own site and paste it below. Keys stay only in this browser and are sent only to that provider. Changes save automatically.",
+  providersConnected:"providers connected",
+  chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
+  resetChain:"Reset to default order",
+  version:"Version 1.0", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
+  howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
+  eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
+  eraseChatTitle:"Erase chat history", eraseChatText:"All conversations — standalone and in projects — will be permanently deleted. Projects and skills stay.", eraseChatBtn:"Erase chat history",
+  limitsTitle:"Remember the limits", limitsText:"Free keys have daily or monthly limits. When one runs out, Auto mode automatically switches to the next provider — so the more providers you connect, the less your chat will get stuck.",
+  connected:"connected", alwaysOn:"Always on", noKey:"No key", connectedShort:"Connected",
+  apiKey:"API Key", modelLabel:"Model (editable)", accountId:"Account ID",
+  accountPh:"Your Cloudflare Account ID", keyPh:"Paste your key here",
+  show:"Show", hide:"Hide", test:"Test", testing:"Testing…", testOk:"✓ Working", testFailPrefix:"✗ Failed", testFailSuffix:" — check key or model", addKeyFirst:"Add a key first",
+  noKeyTag:"No key needed · Experimental",
+  autoMode:"Auto (follows chain, switches automatically)", onlyPrefix:"Only ",
+  emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
+  chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
+  thinking:"Thinking", answeredBy:"Answered by",
+  limitEnded:"limit reached", failedWord:"failed", failoverSuffix:" — so this reply came from ",
+  noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
+  allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
+  limitSuffix:" (limit reached)", keyWrongSuffix:" (wrong key / no permission)",
+  confirmBtn:"Sure? Tap again",
+  getKeyGemini:"Get a free key from Google AI Studio", getKeyGroq:"Get a free key from Groq Console", getKeyOpenRouter:"Get a free key from OpenRouter", getKeyMistral:"Get a free key from Mistral Console", getKeyCerebras:"Get a free key from Cerebras Cloud", getKeyCohere:"Get a free key from Cohere Dashboard", getKeyNvidia:"Get a free key from build.nvidia.com", getKeyHF:"Get a free token from Hugging Face", getKeyGithub:"Create a token on GitHub", getKeyCF:"Get a token from Cloudflare Dashboard", getKeySamba:"Get a free key from SambaNova Cloud", getKeyZhipu:"Get a free key from z.ai", getKeyOpencode:"Get a key from opencode.ai",
+  projectsTitle:"Projects", projectsHint:"Keep related chats together. Each project has its own instructions that the agent follows in every chat inside it.",
+  newProject:"+ New project", projNameLabel:"Project name", projNamePh:"e.g. Cartoon stories", projDescLabel:"Description (optional)", projDescPh:"What is this project about?", projInstrLabel:"Project instructions", projInstrPh:"Instructions the agent must follow in this project's chats…",
+  saveProject:"Save project", cancel:"Cancel", edit:"Edit", del:"Delete", open:"Open", chatsWord:"chats",
+  noProjects:"No projects yet. Create your first project to organise chats around one topic.",
+  backToProjects:"All projects", newChatInProject:"+ New chat in this project", projectChats:"Chats in this project",
+  noProjectChats:"No chats in this project yet. Start one with the button above.",
+  noInstructions:"(No instructions written)", standalone:"Standalone", newChatTitle:"New chat",
+  openChat:"Open", skillWord:"Skill",
+  skillsTitle:"Skills", skillsExplainer:"A skill is a set of instructions your agent always follows while it is switched ON — for example: “always answer in simple Bengali”, or “you are a cartoon story writer, write short funny stories for kids”. Type a skill, or upload a .txt / .md / .zip file — skills inside a ZIP are found automatically.",
+  newSkill:"+ Add a skill", skillNameLabel:"Skill name", skillNamePh:"e.g. Simple Bengali", skillInstrLabel:"Instructions", skillInstrPh:"Write the instructions the agent should follow…",
+  uploadSkill:"Upload .txt / .md / .zip file", saveSkill:"Save skill", noSkills:"No skills yet. Add one above — it will shape how the agent answers.",
+  zipReading:"Reading ZIP…", zipAddedOne:"Added 1 skill from ZIP: {names}", zipAddedMany:"Added {n} skills from ZIP: {names}",
+  zipNoSkill:"No skill found in this ZIP", zipBadZip:"Couldn't read this ZIP file — is it a valid ZIP?",
+  zipNoInflate:"This browser can't open compressed ZIP files (DecompressionStream unavailable). Extract the ZIP first and upload the .md / .txt file inside.",
+  onWord:"ON", offWord:"OFF",
+  connectTitle:"Connect", connectHint:"Connect your accounts so the agent can use their context. Connected info is only added to chats when you switch it on.",
+  ghNote:"Connect your GitHub to show your profile and repositories, and optionally add them to chat context.",
+  ghTokenLabel:"Personal Access Token", ghHint:"For reading your public profile and repositories, the token needs no special scopes. The token stays only in this browser.",
+  ghConnect:"Connect / Test", ghGetToken:"Create a token on GitHub", ghInclude:"Include my GitHub info in chat",
+  ghConnecting:"Connecting…", ghOk:"✓ Connected", ghFail:"✗ Failed — check the token", ghRepos:"Repositories", ghUpdated:"Updated",
+  soonTag:"Coming in a later step",
+  soonExplainer:"Facebook, Instagram, YouTube, Gmail and TikTok connections need each company's official developer approval and a secure sign-in flow — so they are not faked here. They will arrive in a later step, done properly.",
+  moreTitle:"More", moreProviders:"Providers / API Keys", moreProvidersSub:"Free and paid providers — two separate lists",
+  moreChain:"Fallback chain", moreChainSub:"Choose the order providers are tried in Auto mode",
+  moreSettings:"Settings & About", moreSettingsSub:"Language, erase keys, about this app",
+  activeSkillsLabel:"Active skills",
+  freeTab:"Free", paidTab:"Paid", freeConnected:"Free connected", paidConnected:"Paid connected",
+  paidNote:"This provider charges per use — the key needs balance.",
+  freeTag:"Free tier", paidTag:"Paid",
+  getKeyOpenAI:"Get a key from OpenAI Platform", getKeyAnthropic:"Get a key from Anthropic Console", getKeyDeepSeek:"Get a key from DeepSeek Platform", getKeyXAI:"Get a key from xAI Console", getKeyPerplexity:"Get a key from Perplexity Settings", getKeyTogether:"Get a key from Together AI", getKeyFireworks:"Get a key from Fireworks AI", getKeyMoonshot:"Get a key from Moonshot Platform",
+  customTitle:"Add custom provider", customHint:"Any OpenAI-compatible endpoint works — the app calls <base URL>/chat/completions with your key. This also works for local tools like Ollama or LM Studio if you run one.",
+  customNameLabel:"Provider name", customNamePh:"e.g. My Ollama", customBaseLabel:"Base URL", customBasePh:"https://example.com/v1", customModelLabel:"Model name", customModelPh:"e.g. llama3.1",
+  customAddBtn:"Add provider", customDelete:"Delete provider", customAdded:"Custom provider added — find its card above.",
+  customNeedFields:"Fill in name, base URL and model name first.",
+  accountTitle:"Account", guestModeTitle:"Guest mode", accountModeTitle:"Account mode",
+  guestStatus:"You're using guest mode", guestExplain:"Guest mode: everything is saved only on this device. If you delete the app or clear the browser, your chats, projects, skills and keys are gone for good.",
+  accountExplain:"Account mode: everything is saved in the cloud. Delete the app, reinstall it, log in — and all your chats, projects, skills and keys come back. Works on any device with the same account.",
+  accountsOff:"Accounts aren't switched on yet — the owner's Firebase project still needs to be connected.", accountsOffSub:"Guest mode keeps working fully. Once the owner adds the Firebase config, login and cloud backup will appear here.",
+  loginBtn:"Log in", signupBtn:"Sign up", logoutBtn:"Log out", signedInAs:"Signed in as",
+  cloudSavingLine:"Your chats, projects, skills and keys are being saved to the cloud.",
+  syncSaved:"Saved ✓", syncSaving:"Saving…", syncFailed:"Not saved — will retry when online", syncIdle:"Cloud sync on",
+  restoredMsg:"Your saved data has been restored.", firstSyncMsg:"Your current data has been backed up to the cloud.",
+  authTitle:"Account", authHint:"Log in to save everything to the cloud. After reinstalling the app, log in again and all your chats, projects, skills and keys come back.",
+  googleBtn:"Sign in with Google", orWord:"or", emailLabel:"Email", passLabel:"Password", passPh:"Your password (at least 6 characters)",
+  forgotBtn:"Forgot password?", authNote:"No account? Switch to Sign up above. Guest mode keeps working without any account — logging in only adds cloud backup.",
+  authWorking:"Working…", authNeedFields:"Enter your email and password first.", resetSent:"Password reset email sent — check your inbox.", resetNeedEmail:"Enter your email above first.",
+  googleFail:"Google sign-in didn't work inside the app — log in with email, or use Google sign-in in the web version in your browser.",
+  errGeneric:"Something went wrong. Check your internet and try again.",
+  errEmailExists:"This email already has an account — try Log in instead.", errInvalidPass:"Wrong password. Try again, or use Forgot password.", errEmailNotFound:"No account found with this email — try Sign up.", errInvalidCred:"Email or password is wrong. Check and try again.", errWeakPass:"Password is too weak — use at least 6 characters.", errInvalidEmail:"That email address doesn't look right.", errTooMany:"Too many attempts — wait a while and try again.", errDisabled:"This account has been disabled.", errNetwork:"Network error — check your internet connection.",
+  continueGuest:"Continue as guest", syncNowBtn:"Sync now"
+},
+bn:{
+  tagline:"নিজের ফ্রি API key দিয়ে — অনেকগুলো AI, একটাই এজেন্ট",
+  tabChat:"চ্যাট", tabProjects:"প্রজেক্ট", tabSkills:"স্কিল", tabConnect:"কানেক্ট", tabMore:"আরও",
+  newChat:"+ নতুন চ্যাট", goProviders:"প্রোভাইডার ট্যাবে যান", back:"ফিরুন",
+  noKeyNotice:"আপনি এখনো কোনো প্রোভাইডারের key যোগ করেননি। এখন চ্যাট চলবে শুধু Pollinations দিয়ে (ধীর হতে পারে)। ভালো ও দ্রুত উত্তরের জন্য অন্তত একটা ফ্রি key যোগ করুন — Gemini-র key নেওয়া সবচেয়ে সহজ।",
+  inputPh:"এখানে লিখুন…",
+  providersTitle:"প্রোভাইডার", providersHint:"প্রতিটা প্রোভাইডারের নিজের সাইট থেকে ফ্রি key এনে নিচে বসান। key শুধু এই ব্রাউজারেই থাকে — অন্য কোথাও যায় না, শুধু ওই প্রোভাইডারের কাছেই পাঠানো হয়। key বসালেই নিজে নিজে সেভ হয়ে যায়।",
+  providersConnected:"প্রোভাইডার যুক্ত আছে",
+  chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
+  resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
+  version:"ভার্সন 1.0", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
+  howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
+  eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
+  eraseChatTitle:"চ্যাট ইতিহাস মুছুন", eraseChatText:"সব কথোপকথন — আলাদা চ্যাট আর প্রজেক্টের চ্যাট — পুরোপুরি মুছে যাবে। প্রজেক্ট আর স্কিল থেকে যাবে।", eraseChatBtn:"চ্যাট ইতিহাস মুছুন",
+  limitsTitle:"সীমা মনে রাখুন", limitsText:"ফ্রি key মানেই প্রতিদিন/প্রতি মাসে ব্যবহারের সীমা থাকে। একটার সীমা শেষ হলে “অটো” মোড নিজে নিজেই পরের প্রোভাইডারে চলে যায় — তাই যত বেশি প্রোভাইডারে key বসাবেন, চ্যাট তত কম আটকাবে।",
+  connected:"টি যুক্ত", alwaysOn:"সবসময় চালু", noKey:"key নেই", connectedShort:"যুক্ত আছে",
+  apiKey:"API Key", modelLabel:"মডেল (বদলাতে পারেন)", accountId:"Account ID",
+  accountPh:"আপনার Cloudflare Account ID", keyPh:"এখানে key বসান",
+  show:"দেখান", hide:"লুকান", test:"পরীক্ষা করুন", testing:"পরীক্ষা চলছে…", testOk:"✓ কাজ করছে", testFailPrefix:"✗ ব্যর্থ", testFailSuffix:" — key বা মডেল ঠিক আছে তো?", addKeyFirst:"আগে key বসান",
+  noKeyTag:"key লাগে না (পরীক্ষামূলক)",
+  autoMode:"অটো (চেইন অনুযায়ী নিজে বদলাবে)", onlyPrefix:"শুধু ",
+  emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
+  chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে",
+  limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", failoverSuffix:" — তাই ",
+  noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
+  allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
+  limitSuffix:" (সীমা শেষ)", keyWrongSuffix:" (key ভুল/অনুমতি নেই)",
+  confirmBtn:"নিশ্চিত? আবার চাপুন",
+  getKeyGemini:"Google AI Studio থেকে ফ্রি key নিন", getKeyGroq:"Groq Console থেকে ফ্রি key নিন", getKeyOpenRouter:"OpenRouter থেকে ফ্রি key নিন", getKeyMistral:"Mistral Console থেকে ফ্রি key নিন", getKeyCerebras:"Cerebras Cloud থেকে ফ্রি key নিন", getKeyCohere:"Cohere Dashboard থেকে ফ্রি key নিন", getKeyNvidia:"build.nvidia.com থেকে ফ্রি key নিন", getKeyHF:"Hugging Face থেকে ফ্রি টোকেন নিন", getKeyGithub:"GitHub থেকে টোকেন তৈরি করুন", getKeyCF:"Cloudflare Dashboard থেকে Token নিন", getKeySamba:"SambaNova Cloud থেকে ফ্রি key নিন", getKeyZhipu:"z.ai থেকে ফ্রি key নিন", getKeyOpencode:"opencode.ai থেকে key নিন",
+  projectsTitle:"প্রজেক্ট", projectsHint:"একই বিষয়ের চ্যাটগুলো এক জায়গায় রাখুন। প্রতিটা প্রজেক্টের নিজের নির্দেশনা থাকে — ওই প্রজেক্টের সব চ্যাটে এজেন্ট সেটা মেনে চলে।",
+  newProject:"+ নতুন প্রজেক্ট", projNameLabel:"প্রজেক্টের নাম", projNamePh:"যেমন: কার্টুন গল্প", projDescLabel:"বর্ণনা (ঐচ্ছিক)", projDescPh:"এই প্রজেক্টটা কী নিয়ে?", projInstrLabel:"প্রজেক্টের নির্দেশনা", projInstrPh:"এই প্রজেক্টের চ্যাটে এজেন্টকে যেসব নিয়ম মানতে হবে…",
+  saveProject:"প্রজেক্ট সেভ করুন", cancel:"বাতিল", edit:"বদলান", del:"মুছুন", open:"খুলুন", chatsWord:"টি চ্যাট",
+  noProjects:"এখনো কোনো প্রজেক্ট নেই। একটা বিষয় নিয়ে চ্যাট গুছিয়ে রাখতে প্রথম প্রজেক্টটা তৈরি করুন।",
+  backToProjects:"সব প্রজেক্ট", newChatInProject:"+ এই প্রজেক্টে নতুন চ্যাট", projectChats:"এই প্রজেক্টের চ্যাট",
+  noProjectChats:"এই প্রজেক্টে এখনো কোনো চ্যাট নেই। উপরের বোতাম দিয়ে শুরু করুন।",
+  noInstructions:"(কোনো নির্দেশনা লেখা হয়নি)", standalone:"আলাদা চ্যাট", newChatTitle:"নতুন চ্যাট",
+  openChat:"খুলুন", skillWord:"স্কিল",
+  skillsTitle:"স্কিল", skillsExplainer:"স্কিল হলো একগুচ্ছ নির্দেশনা — স্কিল ON থাকলে এজেন্ট সবসময় সেটা মেনে উত্তর দেয়। যেমন: “সবসময় সহজ বাংলায় উত্তর দাও”, অথবা “তুমি একজন কার্টুন গল্পের লেখক, বাচ্চাদের জন্য ছোট মজার গল্প লেখো”। লিখে যোগ করুন, অথবা .txt / .md / .zip ফাইল আপলোড করুন — ZIP-এর ভেতর থেকে স্কিল নিজে খুঁজে নেওয়া হবে।",
+  newSkill:"+ স্কিল যোগ করুন", skillNameLabel:"স্কিলের নাম", skillNamePh:"যেমন: সহজ বাংলা", skillInstrLabel:"নির্দেশনা", skillInstrPh:"এজেন্টকে যেসব নিয়ম মানতে হবে, লিখুন…",
+  uploadSkill:".txt / .md / .zip ফাইল আপলোড করুন", saveSkill:"স্কিল সেভ করুন", noSkills:"এখনো কোনো স্কিল নেই। উপরে একটা যোগ করুন — এজেন্টের উত্তর তেমনভাবেই বদলাবে।",
+  zipReading:"ZIP পড়া হচ্ছে…", zipAddedOne:"ZIP থেকে ১টি স্কিল যোগ হয়েছে: {names}", zipAddedMany:"ZIP থেকে {n}টি স্কিল যোগ হয়েছে: {names}",
+  zipNoSkill:"এই ZIP-এ কোনো স্কিল পাওয়া যায়নি", zipBadZip:"ZIP ফাইলটা পড়া যায়নি — ফাইলটা ঠিক আছে তো?",
+  zipNoInflate:"এই ব্রাউজারে সংকুচিত ZIP খোলা যাচ্ছে না (DecompressionStream পাওয়া যাচ্ছে না)। ZIP-টা আগে খুলে ভেতরের .md / .txt ফাইলটা আপলোড করুন।",
+  onWord:"ON", offWord:"OFF",
+  connectTitle:"কানেক্ট", connectHint:"আপনার অ্যাকাউন্টগুলো যুক্ত করুন, যাতে এজেন্ট সেগুলোর তথ্য ব্যবহার করতে পারে। যুক্ত তথ্য চ্যাটে যোগ হয় শুধু আপনি ON করলেই।",
+  ghNote:"GitHub যুক্ত করলে আপনার প্রোফাইল আর রিপোজিটরি দেখা যাবে, চাইলে সেগুলো চ্যাটের প্রসঙ্গেও যোগ করা যাবে।",
+  ghTokenLabel:"Personal Access Token", ghHint:"আপনার পাবলিক প্রোফাইল আর রিপোজিটরি পড়ার জন্য টোকেনে কোনো বিশেষ স্কোপ লাগে না। টোকেন শুধু এই ব্রাউজারেই থাকে।",
+  ghConnect:"যুক্ত করুন / পরীক্ষা করুন", ghGetToken:"GitHub থেকে টোকেন তৈরি করুন", ghInclude:"চ্যাটে আমার GitHub তথ্য যোগ করুন",
+  ghConnecting:"যুক্ত হচ্ছে…", ghOk:"✓ যুক্ত হয়েছে", ghFail:"✗ ব্যর্থ — টোকেনটা ঠিক আছে তো?", ghRepos:"রিপোজিটরি", ghUpdated:"আপডেট",
+  soonTag:"পরের ধাপে আসছে",
+  soonExplainer:"Facebook, Instagram, YouTube, Gmail আর TikTok-এর সংযোগের জন্য প্রতিটা কোম্পানির অফিসিয়াল ডেভেলপার অনুমোদন আর নিরাপদ সাইন-ইন পদ্ধতি লাগে — তাই এখানে সেগুলো ভুয়া করে দেখানো হয়নি। পরের ধাপে ঠিকমতো করেই আসবে।",
+  moreTitle:"আরও", moreProviders:"প্রোভাইডার / API Keys", moreProvidersSub:"ফ্রি ও পেইড প্রোভাইডার — দুটো আলাদা লিস্ট",
+  moreChain:"ফলব্যাক চেইন", moreChainSub:"অটো মোডে কোন প্রোভাইডার আগে চেষ্টা হবে, সেই ক্রম",
+  moreSettings:"সেটিংস ও পরিচিতি", moreSettingsSub:"ভাষা, key মোছা, অ্যাপ সম্পর্কে",
+  activeSkillsLabel:"চালু স্কিল",
+  freeTab:"ফ্রি / Free", paidTab:"পেইড / Paid", freeConnected:"ফ্রি যুক্ত", paidConnected:"পেইড যুক্ত",
+  paidNote:"এই প্রোভাইডারে ব্যবহার অনুযায়ী টাকা কাটে — key-তে ব্যালেন্স থাকতে হয়।",
+  freeTag:"ফ্রি টায়ার", paidTag:"পেইড",
+  getKeyOpenAI:"OpenAI Platform থেকে key নিন", getKeyAnthropic:"Anthropic Console থেকে key নিন", getKeyDeepSeek:"DeepSeek Platform থেকে key নিন", getKeyXAI:"xAI Console থেকে key নিন", getKeyPerplexity:"Perplexity Settings থেকে key নিন", getKeyTogether:"Together AI থেকে key নিন", getKeyFireworks:"Fireworks AI থেকে key নিন", getKeyMoonshot:"Moonshot Platform থেকে key নিন",
+  customTitle:"নিজের প্রোভাইডার যোগ করুন", customHint:"যেকোনো OpenAI-compatible ঠিকানা চলবে — অ্যাপ <base URL>/chat/completions-এ আপনার key দিয়ে কল করবে। নিজের কম্পিউটারে Ollama বা LM Studio চালালেও এভাবেই যোগ করা যাবে।",
+  customNameLabel:"প্রোভাইডারের নাম", customNamePh:"যেমন: My Ollama", customBaseLabel:"Base URL", customBasePh:"https://example.com/v1", customModelLabel:"মডেলের নাম", customModelPh:"যেমন: llama3.1",
+  customAddBtn:"প্রোভাইডার যোগ করুন", customDelete:"প্রোভাইডার মুছুন", customAdded:"নিজের প্রোভাইডার যোগ হয়েছে — উপরে তার কার্ড দেখুন।",
+  customNeedFields:"আগে নাম, Base URL আর মডেলের নাম লিখুন।",
+  accountTitle:"অ্যাকাউন্ট", guestModeTitle:"গেস্ট মোড", accountModeTitle:"অ্যাকাউন্ট মোড",
+  guestStatus:"গেস্ট হিসেবে ব্যবহার করছেন", guestExplain:"গেস্ট মোড: সবকিছু শুধু এই ডিভাইসেই সেভ থাকে। অ্যাপ ডিলিট করলে বা ব্রাউজার পরিষ্কার করলে আপনার চ্যাট, প্রজেক্ট, স্কিল আর key চিরতরে হারিয়ে যাবে।",
+  accountExplain:"অ্যাকাউন্ট মোড: সবকিছু ক্লাউডে সেভ হয়। অ্যাপ ডিলিট করে আবার ইনস্টল করে লগইন করলেই সব চ্যাট, প্রজেক্ট, স্কিল আর key ফিরে আসবে। একই অ্যাকাউন্টে যেকোনো ডিভাইসে চলবে।",
+  accountsOff:"অ্যাকাউন্ট সিস্টেম এখনো চালু হয়নি — মালিকের Firebase প্রজেক্ট যোগ করা বাকি", accountsOffSub:"গেস্ট মোড পুরোপুরি চলছে। মালিক Firebase config যোগ করলেই এখানে লগইন আর ক্লাউড ব্যাকআপ চালু হবে।",
+  loginBtn:"লগইন", signupBtn:"সাইন-আপ", logoutBtn:"লগআউট", signedInAs:"লগইন আছেন",
+  cloudSavingLine:"আপনার চ্যাট, প্রজেক্ট, স্কিল ও key ক্লাউডে সেভ হচ্ছে",
+  syncSaved:"সেভ হয়েছে ✓", syncSaving:"সেভ হচ্ছে…", syncFailed:"সেভ হয়নি — ইন্টারনেট এলে আবার চেষ্টা হবে", syncIdle:"ক্লাউড সিঙ্ক চালু",
+  restoredMsg:"আপনার সেভ করা তথ্য ফিরিয়ে আনা হয়েছে", firstSyncMsg:"আপনার বর্তমান তথ্য ক্লাউডে ব্যাকআপ করা হয়েছে।",
+  authTitle:"অ্যাকাউন্ট", authHint:"লগইন করলে সবকিছু ক্লাউডে সেভ হবে। অ্যাপ আবার ইনস্টল করে লগইন করলেই সব চ্যাট, প্রজেক্ট, স্কিল আর key ফিরে আসবে।",
+  googleBtn:"Google দিয়ে সাইন-ইন", orWord:"অথবা", emailLabel:"ইমেইল", passLabel:"পাসওয়ার্ড", passPh:"আপনার পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",
+  forgotBtn:"পাসওয়ার্ড ভুলে গেছেন?", authNote:"অ্যাকাউন্ট নেই? উপরে সাইন-আপে যান। অ্যাকাউন্ট ছাড়াই গেস্ট মোড পুরোপুরি চলে — লগইন শুধু ক্লাউড ব্যাকআপ যোগ করে।",
+  authWorking:"কাজ চলছে…", authNeedFields:"আগে ইমেইল আর পাসওয়ার্ড লিখুন।", resetSent:"পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে — ইনবক্স দেখুন।", resetNeedEmail:"আগে উপরে ইমেইলটা লিখুন।",
+  googleFail:"অ্যাপের ভেতরে Google সাইন-ইন হয়নি — ইমেইল দিয়ে লগইন করুন, অথবা ব্রাউজারে ওয়েব সংস্করণে Google সাইন-ইন করুন",
+  errGeneric:"কিছু একটা সমস্যা হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+  errEmailExists:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করে দেখুন।", errInvalidPass:"পাসওয়ার্ড ভুল। আবার চেষ্টা করুন, অথবা ‘পাসওয়ার্ড ভুলে গেছেন’ ব্যবহার করুন।", errEmailNotFound:"এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি — সাইন-আপ করে দেখুন।", errInvalidCred:"ইমেইল বা পাসওয়ার্ড ভুল। ঠিক করে আবার চেষ্টা করুন।", errWeakPass:"পাসওয়ার্ড দুর্বল — কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।", errInvalidEmail:"ইমেইল ঠিকানাটা ঠিক মনে হচ্ছে না।", errTooMany:"অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।", errDisabled:"এই অ্যাকাউন্টটি বন্ধ করা হয়েছে।", errNetwork:"নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ দেখুন।",
+  continueGuest:"গেস্ট হিসেবে চালিয়ে যান", syncNowBtn:"এখনই সিঙ্ক করুন"
+}};
+var LANG_KEY="si_ai_lang_v1";
+var lang="bn";
+try{ var sl=localStorage.getItem(LANG_KEY); if(sl==="en"||sl==="bn") lang=sl; }catch(e){}
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+function fmtNum(n){ if(lang==="bn") return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];}); return String(n); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function uid(){ return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function fmtDate(ts){ try{ var d=new Date(ts); return d.toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; } }
+
+var PROVIDERS=[
+ {id:"gemini",name:"Google Gemini",short:"G",color:"#4285F4",type:"gemini",note_en:"Google's free tier — easiest key to get, generous daily free usage.",note_bn:"Google-এর ফ্রি টায়ার — key নেওয়া সবচেয়ে সহজ, প্রতিদিন ভালো পরিমাণ ফ্রি ব্যবহার।",keyUrl:"https://aistudio.google.com/apikey",keyTextKey:"getKeyGemini",defaultModel:"gemini-2.5-flash",fallbackModel:"gemini-2.0-flash"},
+ {id:"groq",name:"Groq",short:"Gr",color:"#f55036",type:"openai",base:"https://api.groq.com/openai/v1/chat/completions",note_en:"Extremely fast replies. Free tier has a daily limit.",note_bn:"খুবই দ্রুত উত্তর দেয়। ফ্রি টায়ারে প্রতিদিনের সীমা আছে।",keyUrl:"https://console.groq.com/keys",keyTextKey:"getKeyGroq",defaultModel:"llama-3.3-70b-versatile",fallbackModel:"llama-3.1-8b-instant"},
+ {id:"openrouter",name:"OpenRouter",short:"OR",color:"#6467f2",type:"openai",base:"https://openrouter.ai/api/v1/chat/completions",note_en:"One key unlocks many free models.",note_bn:"একটাই key দিয়ে অনেক ফ্রি মডেল চালানো যায়।",keyUrl:"https://openrouter.ai/keys",keyTextKey:"getKeyOpenRouter",defaultModel:"meta-llama/llama-3.3-70b-instruct:free",fallbackModel:"deepseek/deepseek-chat-v3-0324:free"},
+ {id:"mistral",name:"Mistral",short:"M",color:"#ff7000",type:"openai",base:"https://api.mistral.ai/v1/chat/completions",note_en:"Free Experiment plan available — phone verification may be required at signup.",note_bn:"ফ্রি Experiment প্ল্যান আছে — সাইন আপে ফোন নম্বর যাচাই লাগতে পারে।",keyUrl:"https://console.mistral.ai/api-keys",keyTextKey:"getKeyMistral",defaultModel:"mistral-small-latest"},
+ {id:"cerebras",name:"Cerebras",short:"Ce",color:"#f15a29",type:"openai",base:"https://api.cerebras.ai/v1/chat/completions",note_en:"Blazing fast. Free tier has a daily token limit.",note_bn:"অত্যন্ত দ্রুত। ফ্রি টায়ারে প্রতিদিনের টোকেন সীমা আছে।",keyUrl:"https://cloud.cerebras.ai",keyTextKey:"getKeyCerebras",defaultModel:"llama-3.3-70b"},
+ {id:"cohere",name:"Cohere",short:"Co",color:"#39594d",type:"openai",base:"https://api.cohere.com/compatibility/v1/chat/completions",note_en:"Free trial key — low requests-per-minute limit.",note_bn:"Trial key ফ্রি — প্রতি মিনিটে অনুরোধের সীমা কম।",keyUrl:"https://dashboard.cohere.com/api-keys",keyTextKey:"getKeyCohere",defaultModel:"command-a-03-2025"},
+ {id:"nvidia",name:"NVIDIA NIM",short:"N",color:"#76b900",type:"openai",base:"https://integrate.api.nvidia.com/v1/chat/completions",note_en:"Run many models with NVIDIA's free API credits.",note_bn:"NVIDIA-র ফ্রি API ক্রেডিট দিয়ে অনেক মডেল চালানো যায়।",keyUrl:"https://build.nvidia.com",keyTextKey:"getKeyNvidia",defaultModel:"meta/llama-3.3-70b-instruct"},
+ {id:"huggingface",name:"Hugging Face",short:"HF",color:"#b58900",type:"openai",base:"https://router.huggingface.co/v1/chat/completions",note_en:"Free accounts get a small monthly credit allowance.",note_bn:"ফ্রি অ্যাকাউন্টে প্রতি মাসে ছোট পরিমাণ ফ্রি ক্রেডিট পাওয়া যায়।",keyUrl:"https://huggingface.co/settings/tokens",keyTextKey:"getKeyHF",defaultModel:"meta-llama/Llama-3.3-70B-Instruct"},
+ {id:"github",name:"GitHub Models",short:"GH",color:"#24292f",type:"openai",base:"https://models.github.ai/inference/chat/completions",note_en:"Free with a GitHub account — use a Personal Access Token as the key.",note_bn:"GitHub অ্যাকাউন্ট থাকলেই ফ্রি — Personal Access Token-ই key হিসেবে বসবে।",keyUrl:"https://github.com/settings/tokens",keyTextKey:"getKeyGithub",defaultModel:"openai/gpt-4.1-mini"},
+ {id:"cloudflare",name:"Cloudflare Workers AI",short:"CF",color:"#f38020",type:"cloudflare",note_en:"Daily free Neurons allocation. Needs two things: Account ID and API Token.",note_bn:"প্রতিদিন ফ্রি নিউরন (Neurons) বরাদ্দ থাকে। দুটো জিনিস লাগবে: Account ID আর API Token।",keyUrl:"https://dash.cloudflare.com",keyTextKey:"getKeyCF",defaultModel:"@cf/meta/llama-3.3-70b-instruct-fp8-fast"},
+ {id:"sambanova",name:"SambaNova",short:"SN",color:"#7c3aed",type:"openai",base:"https://api.sambanova.ai/v1/chat/completions",note_en:"Start with free-tier credits, good speed.",note_bn:"ফ্রি টায়ার ক্রেডিট দিয়ে শুরু করা যায়, গতি ভালো।",keyUrl:"https://cloud.sambanova.ai",keyTextKey:"getKeySamba",defaultModel:"Meta-Llama-3.3-70B-Instruct"},
+ {id:"zhipu",name:"Zhipu GLM (Z.ai)",short:"Z",color:"#335eea",type:"openai",base:"https://api.z.ai/api/paas/v4/chat/completions",note_en:"The GLM-4.5-Flash model is free to use.",note_bn:"GLM-4.5-Flash মডেলটি ফ্রি ব্যবহার করা যায়।",keyUrl:"https://z.ai",keyTextKey:"getKeyZhipu",defaultModel:"glm-4.5-flash"},
+ {id:"opencode",name:"OpenCode Zen",short:"OC",color:"#111827",type:"openai",base:"https://opencode.ai/zen/v1/chat/completions",note_en:"Some models are free or very cheap — a key is required.",note_bn:"কিছু মডেল ফ্রি বা খুব সস্তায় পাওয়া যায় — key লাগে।",keyUrl:"https://opencode.ai",keyTextKey:"getKeyOpencode",defaultModel:"gpt-5-nano"},
+ {id:"pollinations",name:"Pollinations",short:"P",color:"#0ea5a4",type:"pollinations",base:"https://text.pollinations.ai/openai",note_en:"Completely free, no account needed. Can sometimes be slow or busy.",note_bn:"সম্পূর্ণ ফ্রি, কোনো অ্যাকাউন্টই লাগে না। মাঝে মাঝে ধীর বা ব্যস্ত থাকতে পারে।",noKey:true,defaultModel:"openai"}
+];
+PROVIDERS.forEach(function(p){ p.tier="free"; });
+var PAID_PROVIDERS=[
+ {id:"openai",name:"OpenAI",short:"AI",color:"#10a37f",type:"openai",tier:"paid",base:"https://api.openai.com/v1/chat/completions",note_en:"GPT models — pay per use, balance required.",note_bn:"GPT মডেল — ব্যবহার অনুযায়ী টাকা কাটে, ব্যালেন্স লাগবে।",keyUrl:"https://platform.openai.com/api-keys",keyTextKey:"getKeyOpenAI",defaultModel:"gpt-4.1-mini"},
+ {id:"anthropic",name:"Anthropic (Claude)",short:"Cl",color:"#d97757",type:"anthropic",tier:"paid",base:"https://api.anthropic.com/v1/chat/completions",note_en:"Claude models — pay per use, balance required.",note_bn:"Claude মডেল — ব্যবহার অনুযায়ী টাকা কাটে, ব্যালেন্স লাগবে।",keyUrl:"https://console.anthropic.com",keyTextKey:"getKeyAnthropic",defaultModel:"claude-sonnet-4-5"},
+ {id:"deepseek",name:"DeepSeek",short:"DS",color:"#4d6bfe",type:"openai",tier:"paid",base:"https://api.deepseek.com/v1/chat/completions",note_en:"Low-cost paid models — balance required.",note_bn:"কম খরচের পেইড মডেল — ব্যালেন্স লাগবে।",keyUrl:"https://platform.deepseek.com",keyTextKey:"getKeyDeepSeek",defaultModel:"deepseek-chat"},
+ {id:"xai",name:"xAI (Grok)",short:"X",color:"#111111",type:"openai",tier:"paid",base:"https://api.x.ai/v1/chat/completions",note_en:"Grok models — pay per use, credits required.",note_bn:"Grok মডেল — ব্যবহার অনুযায়ী টাকা কাটে, ক্রেডিট লাগবে।",keyUrl:"https://console.x.ai",keyTextKey:"getKeyXAI",defaultModel:"grok-3-mini"},
+ {id:"perplexity",name:"Perplexity",short:"Px",color:"#20808d",type:"openai",tier:"paid",base:"https://api.perplexity.ai/chat/completions",note_en:"Sonar search-grounded models — pay per use.",note_bn:"Sonar সার্চ-ভিত্তিক মডেল — ব্যবহার অনুযায়ী টাকা কাটে।",keyUrl:"https://www.perplexity.ai/settings/api",keyTextKey:"getKeyPerplexity",defaultModel:"sonar"},
+ {id:"together",name:"Together AI",short:"To",color:"#e63946",type:"openai",tier:"paid",base:"https://api.together.xyz/v1/chat/completions",note_en:"Many open models, pay per use.",note_bn:"অনেক ওপেন মডেল, ব্যবহার অনুযায়ী টাকা কাটে।",keyUrl:"https://api.together.ai",keyTextKey:"getKeyTogether",defaultModel:"meta-llama/Llama-3.3-70B-Instruct-Turbo"},
+ {id:"fireworks",name:"Fireworks AI",short:"Fw",color:"#501ac5",type:"openai",tier:"paid",base:"https://api.fireworks.ai/inference/v1/chat/completions",note_en:"Fast open-model hosting, pay per use.",note_bn:"দ্রুত ওপেন-মডেল হোস্টিং, ব্যবহার অনুযায়ী টাকা কাটে।",keyUrl:"https://fireworks.ai",keyTextKey:"getKeyFireworks",defaultModel:"accounts/fireworks/models/llama-v3p3-70b-instruct"},
+ {id:"moonshot",name:"Moonshot (Kimi)",short:"K",color:"#16191d",type:"openai",tier:"paid",base:"https://api.moonshot.ai/v1/chat/completions",note_en:"Kimi models — pay per use, balance required.",note_bn:"Kimi মডেল — ব্যবহার অনুযায়ী টাকা কাটে, ব্যালেন্স লাগবে।",keyUrl:"https://platform.moonshot.ai",keyTextKey:"getKeyMoonshot",defaultModel:"moonshot-v1-8k"}
+];
+PROVIDERS=PROVIDERS.concat(PAID_PROVIDERS);
+var FREE_IDS=["gemini","groq","openrouter","mistral","cerebras","cohere","nvidia","huggingface","github","cloudflare","sambanova","zhipu","opencode","pollinations"];
+var PAID_IDS=PAID_PROVIDERS.map(function(p){return p.id;});
+var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","opencode","cloudflare","pollinations","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
+var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply in Bengali). Keep answers clear and useful.";
+
+var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1"};
+function loadJSON(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+var SYNC_KEYS=["fac_keys_v1","fac_models_v1","fac_chain_v1","fac_mode_v1","si_projects_v1","si_threads_v1","si_active_thread_v1","si_skills_v1","si_github_v1","si_custom_providers_v1"];
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} if(SYNC_KEYS.indexOf(k)>-1 && typeof scheduleCloudSync==="function") scheduleCloudSync(); }
+var customProviders=loadJSON(LS.custom,[]);
+if(!Array.isArray(customProviders)) customProviders=[];
+customProviders.forEach(function(cp){
+  if(!cp||!cp.id||!cp.name||!cp.baseUrl) return;
+  var base=String(cp.baseUrl).replace(/\/+$/,"");
+  PROVIDERS.push({id:cp.id,name:cp.name,short:(cp.name||"C").slice(0,2).toUpperCase(),color:"#0e7490",type:"openai",tier:"paid",custom:true,base:base+"/chat/completions",note_en:"Custom provider you added.",note_bn:"আপনার যোগ করা নিজের প্রোভাইডার।",defaultModel:cp.model||""});
+});
+function saveCustomProviders(){ saveJSON(LS.custom,customProviders); }
+var keys=loadJSON(LS.keys,{}), models=loadJSON(LS.models,{}), chain=loadJSON(LS.chain,null);
+if(!Array.isArray(chain)||!chain.length) chain=DEFAULT_CHAIN.slice();
+PROVIDERS.forEach(function(p){if(chain.indexOf(p.id)===-1)chain.push(p.id);});
+chain=chain.filter(function(id,i){ var known=PROVIDERS.some(function(p){return p.id===id;}); return known&&chain.indexOf(id)===i; });
+var mode=loadJSON(LS.mode,"auto"), sending=false;
+function byId(id){for(var i=0;i<PROVIDERS.length;i++)if(PROVIDERS[i].id===id)return PROVIDERS[i];return null;}
+function getModel(p){return models[p.id]||p.defaultModel;}
+function isConnected(p){if(p.noKey)return true;if(!keys[p.id])return false;if(p.type==="cloudflare")return !!keys["cloudflare_account"];return true;}
+function connectedCount(){var n=0;PROVIDERS.forEach(function(p){if(!p.noKey&&isConnected(p))n++;});return n;}
+function tierList(tier){ return PROVIDERS.filter(function(p){return (p.tier||"free")===tier;}); }
+function tierConnected(tier){ var n=0; tierList(tier).forEach(function(p){ if(!p.noKey&&isConnected(p)) n++; }); return n; }
+function tierTotal(tier){ return tierList(tier).filter(function(p){return !p.noKey;}).length; }
+
+/* Projects, threads, skills, github stores */
+var projects=loadJSON(LS.projects,[]);
+if(!Array.isArray(projects)) projects=[];
+var skills=loadJSON(LS.skills,[]);
+if(!Array.isArray(skills)) skills=[];
+var github=loadJSON(LS.github,{token:"",includeInChat:false,profile:null,repos:[]});
+if(!github||typeof github!=="object") github={token:"",includeInChat:false,profile:null,repos:[]};
+var threads=loadJSON(LS.threads,null);
+var activeThreadId=null;
+try{ activeThreadId=localStorage.getItem(LS.activeThread)||null; }catch(e){}
+if(!Array.isArray(threads)){
+  threads=[];
+  var legacy=loadJSON(LS.chat,[]);
+  var th={id:uid(),projectId:null,title:"",messages:Array.isArray(legacy)?legacy:[],createdAt:Date.now(),updatedAt:Date.now()};
+  threads.push(th); activeThreadId=th.id;
+  saveJSON(LS.threads,threads);
+  try{ localStorage.setItem(LS.activeThread,activeThreadId); }catch(e){}
+}
+function saveProjects(){ saveJSON(LS.projects,projects); }
+function saveSkills(){ saveJSON(LS.skills,skills); }
+function saveGithub(){ saveJSON(LS.github,github); }
+function saveThreads(){ saveJSON(LS.threads,threads); try{ localStorage.setItem(LS.activeThread,activeThreadId||""); }catch(e){} }
+function getProject(id){ if(!id) return null; for(var i=0;i<projects.length;i++) if(projects[i].id===id) return projects[i]; return null; }
+function getThread(id){ for(var i=0;i<threads.length;i++) if(threads[i].id===id) return threads[i]; return null; }
+function getActiveThread(){ var th=getThread(activeThreadId); if(!th){ th=threads[0]||null; if(th) activeThreadId=th.id; } return th; }
+function threadTitle(th){ if(th.title) return th.title; if(th.messages&&th.messages.length){ for(var i=0;i<th.messages.length;i++){ if(th.messages[i].role==="user") return th.messages[i].content.slice(0,42); } } return t("newChatTitle"); }
+function createThread(projectId){
+  var th={id:uid(),projectId:projectId||null,title:"",messages:[],createdAt:Date.now(),updatedAt:Date.now()};
+  threads.unshift(th); activeThreadId=th.id; saveThreads(); return th;
+}
+function activeSkills(){ return skills.filter(function(s){return s.enabled;}); }
+function buildSystemPrompt(){
+  var parts=[BASE_PROMPT];
+  var act=activeSkills();
+  act.forEach(function(s){ parts.push("Active skill — "+s.name+":\n"+s.instructions); });
+  var th=getActiveThread();
+  if(th&&th.projectId){ var pr=getProject(th.projectId); if(pr){ parts.push("Current project: "+pr.name+(pr.description?(" — "+pr.description):"")); if(pr.instructions&&pr.instructions.trim()) parts.push("Project instructions (always follow these in this project):\n"+pr.instructions); } }
+  if(github.includeInChat&&github.profile&&github.repos&&github.repos.length){
+    var lines=["GitHub context — the user's GitHub account is @"+github.profile.login+(github.profile.name?(" ("+github.profile.name+")"):"")+". Their repositories:"];
+    github.repos.slice(0,30).forEach(function(r){ lines.push("- "+r.name+(r.description?(": "+r.description):"")); });
+    parts.push(lines.join("\n"));
+  }
+  return parts.join("\n\n");
+}
+
+/* Tabs */
+var ALL_VIEWS=["chat","projects","project-detail","skills","connect","more","providers","chain","settings","auth"];
+var TAB_OF={chat:"chat",projects:"projects","project-detail":"projects",skills:"skills",connect:"connect",more:"more",providers:"more",chain:"more",settings:"more",auth:"more"};
+var tabBtns=document.querySelectorAll("nav.tabbar button");
+function showTab(name){
+  tabBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===TAB_OF[name]); });
+  ALL_VIEWS.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("active", v===name); });
+  if(name==="chat") scrollChat();
+  if(name==="projects") renderProjects();
+  if(name==="skills") renderSkills();
+  if(name==="connect") renderGithub();
+  if(name==="settings" && typeof renderAccount==="function") renderAccount();
+}
+tabBtns.forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); }); });
+document.querySelectorAll("[data-goto]").forEach(function(el){ el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto")); }); });
+document.getElementById("goProvidersBtn").addEventListener("click", function(){ showTab("providers"); });
+
+/* Language */
+function applyLanguage(){
+  document.documentElement.lang = lang==="bn"?"bn":"en";
+  document.body.className = lang==="bn"?"lang-bn":"lang-en";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("[data-setlang]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-setlang")===lang); });
+  buildProviders(); refreshStatus(); renderChat(); renderProjects(); renderSkills(); renderGithub(); renderSoon(); if(typeof renderAccount==="function") renderAccount(); if(typeof renderAuthScreen==="function") renderAuthScreen();
+}
+function setLang(l){ lang=l; try{ localStorage.setItem(LANG_KEY,l); }catch(e){} if(typeof scheduleCloudSync==="function") scheduleCloudSync(); applyLanguage(); }
+document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); }); });
+
+/* Status */
+var providerTab="free";
+function refreshStatus(){
+  var n=connectedCount();
+  var totalAll=PROVIDERS.filter(function(p){return !p.noKey;}).length;
+  document.getElementById("connText").textContent = lang==="bn" ? fmtNum(n)+t("connected") : fmtNum(n)+" "+t("connected");
+  var sf=document.getElementById("sumFree"), sp=document.getElementById("sumPaid");
+  if(sf) sf.textContent=fmtNum(tierConnected("free"))+"/"+fmtNum(tierTotal("free"));
+  if(sp) sp.textContent=fmtNum(tierConnected("paid"))+"/"+fmtNum(tierTotal("paid"));
+  var fc=document.getElementById("ptabFreeCnt"), pc=document.getElementById("ptabPaidCnt");
+  if(fc) fc.textContent=fmtNum(tierConnected("free"))+"/"+fmtNum(tierTotal("free"))+" "+t("connectedShort");
+  if(pc) pc.textContent=fmtNum(tierConnected("paid"))+"/"+fmtNum(tierTotal("paid"))+" "+t("connectedShort");
+  document.getElementById("sumBar").style.width=(totalAll?Math.round(n/totalAll*100):0)+"%";
+  document.getElementById("noKeyNotice").classList.toggle("show", n===0);
+  updateStatusPills(); buildModeOptions(); renderChain(); renderThreadBar(); renderCtxChips();
+}
+function refreshStatusLight(){ refreshStatus(); }
+function updateStatusPills(){
+  document.querySelectorAll("[data-status-for]").forEach(function(el){
+    var p=byId(el.getAttribute("data-status-for")); var on=p&&isConnected(p);
+    el.classList.toggle("on", !!on);
+    var txt=el.querySelector("[data-status-text]"); if(txt) txt.textContent=p&&p.noKey?t("alwaysOn"):(on?t("connectedShort"):t("noKey"));
+  });
+}
+
+/* Providers UI — two SEPARATE tabs: Free only / Paid only */
+var listEl=document.getElementById("providerList");
+var customBox=document.getElementById("customProviderBox");
+function setProviderTab(tab){
+  providerTab=tab;
+  var fb=document.getElementById("ptabFree"), pb=document.getElementById("ptabPaid");
+  if(fb) fb.classList.toggle("active", tab==="free");
+  if(pb) pb.classList.toggle("active", tab==="paid");
+  buildProviders();
+}
+document.querySelectorAll("[data-ptab]").forEach(function(b){ b.addEventListener("click", function(){ setProviderTab(b.getAttribute("data-ptab")); }); });
+function buildProviders(){
+  listEl.innerHTML="";
+  var visible=PROVIDERS.filter(function(p){ return (p.tier||"free")===providerTab; });
+  visible.forEach(function(p){
+    var card=document.createElement("div"); card.className="p-card";
+    var note = lang==="bn"?p.note_bn:p.note_en;
+    var isPaid=(p.tier==="paid");
+    var html="";
+    html+='<div class="p-head"><div class="p-tile" style="background:'+p.color+'">'+esc(p.short)+'</div><div class="p-main"><div class="p-name">'+esc(p.name)+'</div><div class="p-note">'+esc(note)+'</div>'+(isPaid?'<span class="paid-tag">'+esc(t("paidTag"))+'</span><span class="p-note" style="display:block;margin-top:4px">'+esc(t("paidNote"))+'</span>':'<span class="free-tag">'+esc(t("freeTag"))+'</span>')+(p.noKey?'<span class="nokey-tag">'+esc(t("noKeyTag"))+'</span>':'')+'</div><div class="status" data-status-for="'+p.id+'"><span class="dot"></span><span data-status-text>'+esc(t("noKey"))+'</span></div></div>';
+    if(p.type==="cloudflare"){ html+='<div class="field"><label for="acct-'+p.id+'">'+esc(t("accountId"))+'</label><input type="text" id="acct-'+p.id+'" data-acct="'+p.id+'" autocomplete="off" placeholder="'+esc(t("accountPh"))+'" value="'+esc(keys["cloudflare_account"]||"")+'"/></div>'; }
+    if(!p.noKey){ html+='<div class="field"><label for="key-'+p.id+'">'+esc(t("apiKey"))+'</label><div class="key-row"><input type="password" id="key-'+p.id+'" data-key="'+p.id+'" autocomplete="off" placeholder="'+esc(t("keyPh"))+'" value="'+esc(keys[p.id]||"")+'"/><button type="button" class="eye-btn" data-eye="'+p.id+'">'+esc(t("show"))+'</button></div></div>'; }
+    html+='<div class="field"><label for="model-'+p.id+'">'+esc(t("modelLabel"))+'</label><input type="text" id="model-'+p.id+'" data-model="'+p.id+'" autocomplete="off" value="'+esc(getModel(p))+'"/></div>';
+    html+='<div class="p-actions"><button type="button" class="test-btn" data-test="'+p.id+'">'+esc(t("test"))+'</button><span class="test-result" data-test-result="'+p.id+'"></span>'+(p.keyUrl&&p.keyTextKey?'<a class="get-key" href="'+p.keyUrl+'" target="_blank" rel="noopener">'+esc(t(p.keyTextKey))+' ↗</a>':'')+(p.custom?'<button type="button" class="small-btn danger" data-del-custom="'+p.id+'">'+esc(t("customDelete"))+'</button>':'')+'</div>';
+    if(p.custom){ var cp=null; customProviders.forEach(function(x){ if(x.id===p.id) cp=x; }); if(cp) html+='<div class="p-note" style="margin-top:8px">Base URL: '+esc(cp.baseUrl)+'</div>'; }
+    card.innerHTML=html; listEl.appendChild(card);
+  });
+  listEl.querySelectorAll("[data-key]").forEach(function(inp){ inp.addEventListener("input", function(){ keys[inp.getAttribute("data-key")]=inp.value.trim(); saveJSON(LS.keys,keys); refreshStatusLight(); }); });
+  listEl.querySelectorAll("[data-acct]").forEach(function(inp){ inp.addEventListener("input", function(){ keys["cloudflare_account"]=inp.value.trim(); saveJSON(LS.keys,keys); refreshStatusLight(); }); });
+  listEl.querySelectorAll("[data-model]").forEach(function(inp){ inp.addEventListener("input", function(){ models[inp.getAttribute("data-model")]=inp.value.trim(); saveJSON(LS.models,models); }); });
+  listEl.querySelectorAll("[data-eye]").forEach(function(btn){ btn.addEventListener("click", function(){ var inp=document.getElementById("key-"+btn.getAttribute("data-eye")); if(!inp) return; if(inp.type==="password"){ inp.type="text"; btn.textContent=t("hide"); } else { inp.type="password"; btn.textContent=t("show"); } }); });
+  listEl.querySelectorAll("[data-test]").forEach(function(btn){ btn.addEventListener("click", function(){ testProvider(btn.getAttribute("data-test"), btn); }); });
+  listEl.querySelectorAll("[data-del-custom]").forEach(function(btn){ btn.addEventListener("click", function(){ armDelete(btn, t("customDelete"), function(){ var id=btn.getAttribute("data-del-custom"); customProviders=customProviders.filter(function(x){return x.id!==id;}); saveCustomProviders(); for(var i=PROVIDERS.length-1;i>=0;i--){ if(PROVIDERS[i].id===id) PROVIDERS.splice(i,1); } delete keys[id]; delete models[id]; saveJSON(LS.keys,keys); saveJSON(LS.models,models); chain=chain.filter(function(c){return c!==id;}); saveJSON(LS.chain,chain); buildProviders(); refreshStatus(); }); }); });
+  buildCustomForm();
+  updateStatusPills();
+}
+function buildCustomForm(){
+  if(!customBox) return;
+  if(providerTab!=="paid"){ customBox.innerHTML=""; return; }
+  customBox.innerHTML='<div class="p-card custom-card"><div class="p-name">'+esc(t("customTitle"))+'</div><div class="p-note">'+esc(t("customHint"))+'</div>'
+    +'<div class="field"><label for="custName">'+esc(t("customNameLabel"))+'</label><input type="text" id="custName" placeholder="'+esc(t("customNamePh"))+'"/></div>'
+    +'<div class="field"><label for="custBase">'+esc(t("customBaseLabel"))+'</label><input type="text" id="custBase" placeholder="'+esc(t("customBasePh"))+'" autocomplete="off"/></div>'
+    +'<div class="field"><label for="custKey">'+esc(t("apiKey"))+'</label><input type="password" id="custKey" placeholder="'+esc(t("keyPh"))+'" autocomplete="off"/></div>'
+    +'<div class="field"><label for="custModel">'+esc(t("customModelLabel"))+'</label><input type="text" id="custModel" placeholder="'+esc(t("customModelPh"))+'"/></div>'
+    +'<div class="p-actions"><button type="button" class="primary-btn" id="custAddBtn">'+esc(t("customAddBtn"))+'</button><span class="test-result" id="custMsg"></span></div></div>';
+  document.getElementById("custAddBtn").addEventListener("click", function(){
+    var name=document.getElementById("custName").value.trim();
+    var base=document.getElementById("custBase").value.trim().replace(/\/+$/,"");
+    var key=document.getElementById("custKey").value.trim();
+    var model=document.getElementById("custModel").value.trim();
+    var msg=document.getElementById("custMsg");
+    if(!name||!base||!model){ msg.className="test-result bad"; msg.textContent=t("customNeedFields"); return; }
+    var id="custom_"+uid();
+    var cp={id:id,name:name,baseUrl:base,model:model};
+    customProviders.push(cp); saveCustomProviders();
+    PROVIDERS.push({id:id,name:name,short:name.slice(0,2).toUpperCase(),color:"#0e7490",type:"openai",tier:"paid",custom:true,base:base+"/chat/completions",note_en:"Custom provider you added.",note_bn:"আপনার যোগ করা নিজের প্রোভাইডার।",defaultModel:model});
+    if(key){ keys[id]=key; saveJSON(LS.keys,keys); }
+    models[id]=model; saveJSON(LS.models,models);
+    if(chain.indexOf(id)===-1){ chain.push(id); saveJSON(LS.chain,chain); }
+    buildProviders(); refreshStatus();
+    var m2=document.getElementById("custMsg"); if(m2){ m2.className="test-result ok"; m2.textContent=t("customAdded"); }
+  });
+}
+
+/* API */
+function httpError(s){ var e=new Error("HTTP "+s); e.status=s; return e; }
+function callGemini(p,msgs,model){
+  var contents=msgs.map(function(m){ return {role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}; });
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":keys[p.id]},body:JSON.stringify({systemInstruction:{parts:[{text:buildSystemPrompt()}]},contents:contents,generationConfig:{maxOutputTokens:2048}})}).then(function(res){ if(!res.ok) throw httpError(res.status); return res.json(); }).then(function(data){ var cand=data.candidates&&data.candidates[0]; var parts=cand&&cand.content&&cand.content.parts; var text=parts?parts.map(function(x){ return x.text||""; }).join(""):""; if(!text) throw new Error("empty"); return text; });
+}
+function callOpenAIStyle(p,msgs,model){
+  var url=p.base, headers={"Content-Type":"application/json"};
+  if(p.type==="cloudflare"){ url="https://api.cloudflare.com/client/v4/accounts/"+encodeURIComponent(keys["cloudflare_account"]||"")+"/ai/v1/chat/completions"; headers["Authorization"]="Bearer "+keys[p.id]; }
+  else if(p.type==="anthropic"){ headers["x-api-key"]=keys[p.id]; headers["anthropic-version"]="2023-06-01"; headers["anthropic-dangerous-direct-browser-access"]="true"; }
+  else if(p.type!=="pollinations"){ headers["Authorization"]="Bearer "+keys[p.id]; }
+  var full=[{role:"system",content:buildSystemPrompt()}].concat(msgs);
+  return fetch(url,{method:"POST",headers:headers,body:JSON.stringify({model:model,messages:full})}).then(function(res){ if(!res.ok) throw httpError(res.status); return res.json(); }).then(function(data){ var ch=data.choices&&data.choices[0]; var text=ch&&ch.message&&ch.message.content; if(!text) throw new Error("empty"); return String(text); });
+}
+function callProvider(p,msgs,model){ if(p.type==="gemini") return callGemini(p,msgs,model); return callOpenAIStyle(p,msgs,model); }
+function tryProvider(p,msgs){ var m1=getModel(p); return callProvider(p,msgs,m1).then(function(text){ return {text:text,model:m1}; }).catch(function(e1){ if(p.fallbackModel&&p.fallbackModel!==m1){ return callProvider(p,msgs,p.fallbackModel).then(function(text){ return {text:text,model:p.fallbackModel}; }).catch(function(e2){ throw e2; }); } throw e1; }); }
+function testProvider(id,btn){
+  var p=byId(id); if(!p) return; var out=document.querySelector('[data-test-result="'+id+'"]');
+  if(!p.noKey&&!isConnected(p)){ out.className="test-result bad"; out.textContent=t("addKeyFirst"); return; }
+  btn.disabled=true; out.className="test-result"; out.textContent=t("testing");
+  tryProvider(p,[{role:"user",content:"Hi"}]).then(function(){ out.className="test-result ok"; out.textContent=t("testOk"); }).catch(function(e){ out.className="test-result bad"; out.textContent=t("testFailPrefix")+(e&&e.status?" (HTTP "+e.status+")":"")+t("testFailSuffix"); }).then(function(){ btn.disabled=false; });
+}
+
+/* Chain */
+var chainEl=document.getElementById("chainList");
+function renderChain(){
+  if(!chainEl) return; chainEl.innerHTML="";
+  chain.forEach(function(id,idx){
+    var p=byId(id); if(!p) return; var on=isConnected(p);
+    var row=document.createElement("div"); row.className="chain-row";
+    row.innerHTML='<div class="chain-num">'+fmtNum(idx+1)+'</div><div class="c-name">'+esc(p.name)+' <span style="font-size:11px;color:var(--muted);font-weight:700">· '+esc(p.tier==="paid"?t("paidTab"):t("freeTab"))+'</span></div><div class="c-state'+(on?" on":"")+'"><span class="dot"></span>'+(p.noKey?t("noKeyTag").split("·")[0].split("(")[0].trim():(on?t("connectedShort"):t("noKey")))+'</div><button type="button" class="mv-btn" data-mv="-1" data-idx="'+idx+'" aria-label="Up" '+(idx===0?"disabled":"")+'>↑</button><button type="button" class="mv-btn" data-mv="1" data-idx="'+idx+'" aria-label="Down" '+(idx===chain.length-1?"disabled":"")+'>↓</button>';
+    chainEl.appendChild(row);
+  });
+  chainEl.querySelectorAll("[data-mv]").forEach(function(btn){ btn.addEventListener("click", function(){ var i=+btn.getAttribute("data-idx"), d=+btn.getAttribute("data-mv"), j=i+d; if(j<0||j>=chain.length) return; var tmp=chain[i]; chain[i]=chain[j]; chain[j]=tmp; saveJSON(LS.chain,chain); renderChain(); }); });
+}
+document.getElementById("resetChainBtn").addEventListener("click", function(){ chain=DEFAULT_CHAIN.slice(); customProviders.forEach(function(cp){ if(chain.indexOf(cp.id)===-1) chain.push(cp.id); }); saveJSON(LS.chain,chain); renderChain(); });
+
+/* Projects */
+var editingProjectId=null, currentProjectId=null;
+var projectListEl=document.getElementById("projectList");
+function renderProjects(){
+  if(!projectListEl) return;
+  projectListEl.innerHTML="";
+  if(!projects.length){ projectListEl.innerHTML='<div class="empty-box">'+esc(t("noProjects"))+'</div>'; return; }
+  projects.forEach(function(pr){
+    var count=threads.filter(function(th){ return th.projectId===pr.id; }).length;
+    var card=document.createElement("div"); card.className="card";
+    card.innerHTML='<h3>'+esc(pr.name)+'</h3>'+(pr.description?'<div class="desc">'+esc(pr.description)+'</div>':'')+'<div class="desc" style="margin-top:6px">'+fmtNum(count)+' '+esc(t("chatsWord"))+'</div><div class="card-actions"><button type="button" class="small-btn" data-open-proj="'+pr.id+'">'+esc(t("open"))+'</button><button type="button" class="small-btn" data-edit-proj="'+pr.id+'">'+esc(t("edit"))+'</button><button type="button" class="small-btn danger" data-del-proj="'+pr.id+'">'+esc(t("del"))+'</button></div>';
+    projectListEl.appendChild(card);
+  });
+  projectListEl.querySelectorAll("[data-open-proj]").forEach(function(b){ b.addEventListener("click", function(){ openProject(b.getAttribute("data-open-proj")); }); });
+  projectListEl.querySelectorAll("[data-edit-proj]").forEach(function(b){ b.addEventListener("click", function(){ startEditProject(b.getAttribute("data-edit-proj")); }); });
+  projectListEl.querySelectorAll("[data-del-proj]").forEach(function(b){ b.addEventListener("click", function(){ armDelete(b, t("del"), function(){ var id=b.getAttribute("data-del-proj"); projects=projects.filter(function(x){ return x.id!==id; }); threads=threads.filter(function(x){ return x.projectId!==id; }); if(!getThread(activeThreadId)&&threads.length) activeThreadId=threads[0].id; if(!threads.length) createThread(null); saveProjects(); saveThreads(); renderProjects(); renderThreadBar(); renderChat(); }); }); });
+}
+function armDelete(btn,label,action){
+  if(btn.getAttribute("data-armed")==="1"){ action(); }
+  else { btn.setAttribute("data-armed","1"); btn.classList.add("arm"); var old=btn.textContent; btn.textContent=t("confirmBtn"); setTimeout(function(){ btn.removeAttribute("data-armed"); btn.classList.remove("arm"); btn.textContent=old; },3500); }
+}
+function openProjectForm(){
+  document.getElementById("projectFormCard").classList.add("show");
+  document.getElementById("projName").focus();
+}
+function closeProjectForm(){
+  document.getElementById("projectFormCard").classList.remove("show");
+  editingProjectId=null;
+  document.getElementById("projName").value=""; document.getElementById("projDesc").value=""; document.getElementById("projInstr").value="";
+}
+function startEditProject(id){
+  var pr=getProject(id); if(!pr) return; editingProjectId=id;
+  document.getElementById("projName").value=pr.name||""; document.getElementById("projDesc").value=pr.description||""; document.getElementById("projInstr").value=pr.instructions||"";
+  openProjectForm();
+}
+document.getElementById("newProjectBtn").addEventListener("click", function(){ editingProjectId=null; openProjectForm(); });
+document.getElementById("cancelProjectBtn").addEventListener("click", closeProjectForm);
+document.getElementById("saveProjectBtn").addEventListener("click", function(){
+  var name=document.getElementById("projName").value.trim(); if(!name) { document.getElementById("projName").focus(); return; }
+  var desc=document.getElementById("projDesc").value.trim(), instr=document.getElementById("projInstr").value;
+  if(editingProjectId){ var pr=getProject(editingProjectId); if(pr){ pr.name=name; pr.description=desc; pr.instructions=instr; } }
+  else { projects.unshift({id:uid(),name:name,description:desc,instructions:instr,createdAt:Date.now()}); }
+  saveProjects(); closeProjectForm(); renderProjects(); renderThreadBar(); renderChat();
+  if(currentProjectId) renderProjectDetail();
+});
+function openProject(id){
+  currentProjectId=id; renderProjectDetail(); showTab("project-detail");
+}
+function renderProjectDetail(){
+  var pr=getProject(currentProjectId); if(!pr){ showTab("projects"); return; }
+  document.getElementById("pdName").textContent=pr.name;
+  document.getElementById("pdDesc").textContent=pr.description||"";
+  document.getElementById("pdInstr").textContent=pr.instructions&&pr.instructions.trim()?pr.instructions:t("noInstructions");
+  var box=document.getElementById("pdThreadList"); box.innerHTML="";
+  var list=threads.filter(function(th){ return th.projectId===pr.id; });
+  if(!list.length){ box.innerHTML='<div class="empty-box">'+esc(t("noProjectChats"))+'</div>'; return; }
+  list.forEach(function(th){
+    var row=document.createElement("button"); row.type="button"; row.className="thread-row";
+    row.innerHTML='<span class="t-main"><span class="t-title" style="display:block">'+esc(threadTitle(th))+'</span><span class="t-date">'+esc(fmtDate(th.updatedAt))+'</span></span><span class="chev">›</span>';
+    row.addEventListener("click", function(){ activeThreadId=th.id; saveThreads(); renderThreadBar(); renderChat(); showTab("chat"); });
+    box.appendChild(row);
+  });
+}
+document.getElementById("projBackBtn").addEventListener("click", function(){ showTab("projects"); });
+document.getElementById("pdNewChatBtn").addEventListener("click", function(){ if(!currentProjectId) return; createThread(currentProjectId); renderThreadBar(); renderChat(); showTab("chat"); document.getElementById("input").focus(); });
+
+/* Skills */
+var editingSkillId=null;
+var skillListEl=document.getElementById("skillList");
+function toggleBtnHTML(on){ return '<span data-toggle-label>'+(on?t("onWord"):t("offWord"))+'</span><span class="toggle-track"></span>'; }
+function renderSkills(){
+  if(!skillListEl) return;
+  skillListEl.innerHTML="";
+  if(!skills.length){ skillListEl.innerHTML='<div class="empty-box">'+esc(t("noSkills"))+'</div>'; return; }
+  skills.forEach(function(sk){
+    var card=document.createElement("div"); card.className="card";
+    var preview=(sk.instructions||"").slice(0,220);
+    card.innerHTML='<h3>'+esc(sk.name)+'</h3><div class="instr">'+esc(preview)+((sk.instructions||"").length>220?"…":"")+'</div><div class="card-actions"><button type="button" class="small-btn" data-edit-skill="'+sk.id+'">'+esc(t("edit"))+'</button><button type="button" class="small-btn danger" data-del-skill="'+sk.id+'">'+esc(t("del"))+'</button><button type="button" class="toggle-btn" data-toggle-skill="'+sk.id+'" aria-pressed="'+(sk.enabled?"true":"false")+'">'+toggleBtnHTML(sk.enabled)+'</button></div>';
+    skillListEl.appendChild(card);
+  });
+  skillListEl.querySelectorAll("[data-toggle-skill]").forEach(function(b){ b.addEventListener("click", function(){ var sk=null; skills.forEach(function(x){ if(x.id===b.getAttribute("data-toggle-skill")) sk=x; }); if(sk){ sk.enabled=!sk.enabled; saveSkills(); renderSkills(); renderCtxChips(); } }); });
+  skillListEl.querySelectorAll("[data-edit-skill]").forEach(function(b){ b.addEventListener("click", function(){ var sk=null; skills.forEach(function(x){ if(x.id===b.getAttribute("data-edit-skill")) sk=x; }); if(!sk) return; editingSkillId=sk.id; document.getElementById("skillName").value=sk.name; document.getElementById("skillInstr").value=sk.instructions; document.getElementById("skillFormCard").classList.add("show"); document.getElementById("skillName").focus(); }); });
+  skillListEl.querySelectorAll("[data-del-skill]").forEach(function(b){ b.addEventListener("click", function(){ armDelete(b, t("del"), function(){ var id=b.getAttribute("data-del-skill"); skills=skills.filter(function(x){ return x.id!==id; }); saveSkills(); renderSkills(); renderCtxChips(); }); }); });
+}
+document.getElementById("newSkillBtn").addEventListener("click", function(){ editingSkillId=null; document.getElementById("skillFormCard").classList.add("show"); document.getElementById("skillName").focus(); });
+document.getElementById("cancelSkillBtn").addEventListener("click", function(){ document.getElementById("skillFormCard").classList.remove("show"); editingSkillId=null; document.getElementById("skillName").value=""; document.getElementById("skillInstr").value=""; document.getElementById("skillFileName").textContent=""; });
+document.getElementById("saveSkillBtn").addEventListener("click", function(){
+  var name=document.getElementById("skillName").value.trim(), instr=document.getElementById("skillInstr").value;
+  if(!name){ document.getElementById("skillName").focus(); return; }
+  if(!instr.trim()){ document.getElementById("skillInstr").focus(); return; }
+  if(editingSkillId){ skills.forEach(function(x){ if(x.id===editingSkillId){ x.name=name; x.instructions=instr; } }); }
+  else { skills.unshift({id:uid(),name:name,instructions:instr,enabled:true}); }
+  saveSkills(); document.getElementById("skillFormCard").classList.remove("show"); editingSkillId=null;
+  document.getElementById("skillName").value=""; document.getElementById("skillInstr").value=""; document.getElementById("skillFileName").textContent="";
+  renderSkills(); renderCtxChips();
+});
+document.getElementById("skillFile").addEventListener("change", function(){
+  var f=this.files&&this.files[0]; this.value=""; if(!f) return;
+  document.getElementById("skillFileName").textContent=f.name;
+  if(/\.zip$/i.test(f.name)||f.type==="application/zip"||f.type==="application/x-zip-compressed"){ importSkillsFromZip(f); return; }
+  var reader=new FileReader();
+  reader.onload=function(){ var text=String(reader.result||""); document.getElementById("skillInstr").value=text; var nm=f.name.replace(/\.(txt|md)$/i,""); if(!document.getElementById("skillName").value.trim()) document.getElementById("skillName").value=nm; };
+  reader.readAsText(f);
+});
+
+/* ZIP skill import — self-contained reader (no external libraries).
+   Parses the ZIP central directory; stored entries are read directly,
+   deflated entries go through the built-in DecompressionStream. */
+function showSkillImportMsg(text, isErr){
+  var el=document.getElementById("skillImportMsg");
+  el.textContent=text; el.className="import-msg show "+(isErr?"err":"ok");
+}
+function zipParseEntries(buf){
+  var dv=new DataView(buf), len=buf.byteLength, eocd=-1;
+  for(var i=len-22;i>=0&&i>=len-22-65557;i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error("badzip");
+  var count=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true), entries=[], dec=new TextDecoder("utf-8");
+  for(var n=0;n<count;n++){
+    if(off+46>len||dv.getUint32(off,true)!==0x02014b50) break;
+    var nlen=dv.getUint16(off+28,true), elen=dv.getUint16(off+30,true), clen=dv.getUint16(off+32,true);
+    entries.push({ name:dec.decode(new Uint8Array(buf,off+46,nlen)), method:dv.getUint16(off+10,true), csize:dv.getUint32(off+20,true), usize:dv.getUint32(off+24,true), lho:dv.getUint32(off+42,true) });
+    off+=46+nlen+elen+clen;
+  }
+  return entries;
+}
+function zipReadEntry(buf, e){
+  var dv=new DataView(buf);
+  if(e.lho+30>buf.byteLength||dv.getUint32(e.lho,true)!==0x04034b50) return Promise.reject(new Error("badzip"));
+  var start=e.lho+30+dv.getUint16(e.lho+26,true)+dv.getUint16(e.lho+28,true);
+  var data=new Uint8Array(buf,start,Math.min(e.csize,buf.byteLength-start));
+  if(e.method===0) return Promise.resolve(data.slice());
+  if(e.method===8){
+    if(typeof DecompressionStream==="undefined") return Promise.reject(new Error("no-inflate"));
+    var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+  }
+  return Promise.reject(new Error("badzip"));
+}
+function parseSkillMd(text, fallbackName){
+  var name="", body=text;
+  var fm=text.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+  if(fm){
+    var m=fm[1].match(/^name:[ \t]*(.+)$/m);
+    if(m) name=m[1].trim().replace(/^["']|["']$/g,"").trim();
+    body=text.slice(fm[0].length);
+  }
+  body=body.trim();
+  if(body.length>60000) body=body.slice(0,60000);
+  return {name:name||fallbackName, instructions:body};
+}
+function importSkillsFromZip(file){
+  showSkillImportMsg(t("zipReading"), false);
+  var zipBase=file.name.replace(/\.zip$/i,"");
+  file.arrayBuffer().then(function(buf){
+    var entries;
+    try{ entries=zipParseEntries(buf); }catch(e){ showSkillImportMsg(t("zipBadZip"), true); return; }
+    var textEntries=entries.filter(function(e){ return !/\/$/.test(e.name)&&/\.(md|txt)$/i.test(e.name)&&e.usize<=5000000; });
+    var skillFiles=textEntries.filter(function(e){ return /(^|\/)skill\.md$/i.test(e.name); });
+    var jobs;
+    if(skillFiles.length){
+      jobs=skillFiles.map(function(e){
+        return zipReadEntry(buf,e).then(function(bytes){
+          var parts=e.name.split("/").filter(function(x){ return x.length; });
+          var folder=parts.length>=2?parts[parts.length-2]:zipBase;
+          return parseSkillMd(new TextDecoder("utf-8").decode(bytes), folder);
+        });
+      });
+    } else if(textEntries.length){
+      var largest=textEntries.slice().sort(function(a,b){ return b.usize-a.usize; })[0];
+      jobs=[zipReadEntry(buf,largest).then(function(bytes){
+        var base=largest.name.split("/").pop().replace(/\.(md|txt)$/i,"");
+        return parseSkillMd(new TextDecoder("utf-8").decode(bytes), base||zipBase);
+      })];
+    } else { showSkillImportMsg(t("zipNoSkill"), true); return; }
+    Promise.all(jobs).then(function(found){
+      var added=found.filter(function(s){ return s.instructions&&s.instructions.trim(); });
+      if(!added.length){ showSkillImportMsg(t("zipNoSkill"), true); return; }
+      var fresh=added.map(function(s){ return {id:uid(),name:s.name,instructions:s.instructions,enabled:true}; });
+      skills=fresh.concat(skills); saveSkills();
+      document.getElementById("skillFormCard").classList.remove("show"); editingSkillId=null;
+      document.getElementById("skillName").value=""; document.getElementById("skillInstr").value=""; document.getElementById("skillFileName").textContent="";
+      renderSkills(); renderCtxChips();
+      var names=fresh.map(function(s){ return s.name; }).join(", ");
+      var msg=fresh.length===1 ? t("zipAddedOne").replace("{names}",names) : t("zipAddedMany").replace("{n}",fmtNum(fresh.length)).replace("{names}",names);
+      showSkillImportMsg(msg, false);
+    }).catch(function(err){
+      if(err&&err.message==="no-inflate") showSkillImportMsg(t("zipNoInflate"), true);
+      else showSkillImportMsg(t("zipBadZip"), true);
+    });
+  }).catch(function(){ showSkillImportMsg(t("zipBadZip"), true); });
+}
+
+/* Connect: GitHub + coming soon */
+var SOON=[{name:"Facebook",short:"f",color:"#1877f2"},{name:"Instagram",short:"IG",color:"#c13584"},{name:"YouTube",short:"YT",color:"#ff0000"},{name:"Gmail",short:"Gm",color:"#ea4335"},{name:"TikTok",short:"TT",color:"#111111"}];
+function renderSoon(){
+  var box=document.getElementById("soonList"); if(!box) return; box.innerHTML="";
+  SOON.forEach(function(s){
+    var card=document.createElement("div"); card.className="card";
+    card.innerHTML='<div class="p-head"><div class="p-tile" style="background:'+s.color+'">'+esc(s.short)+'</div><div class="p-main"><div class="p-name">'+esc(s.name)+'</div><span class="soon-tag">'+esc(t("soonTag"))+'</span></div></div>';
+    box.appendChild(card);
+  });
+}
+var ghTokenInput=document.getElementById("ghToken");
+ghTokenInput.value=github.token||"";
+ghTokenInput.addEventListener("input", function(){ github.token=ghTokenInput.value.trim(); saveGithub(); });
+document.getElementById("ghEyeBtn").addEventListener("click", function(){ if(ghTokenInput.type==="password"){ ghTokenInput.type="text"; this.textContent=t("hide"); } else { ghTokenInput.type="password"; this.textContent=t("show"); } });
+function renderGithub(){
+  var st=document.getElementById("ghStatus"); var on=!!(github.profile&&github.token);
+  st.classList.toggle("on", on);
+  var txt=st.querySelector("[data-status-text]"); if(txt) txt.textContent=on?t("connectedShort"):t("noKey");
+  var box=document.getElementById("ghProfileBox"), list=document.getElementById("ghRepoList"), row=document.getElementById("ghIncludeRow");
+  box.innerHTML=""; list.innerHTML="";
+  if(github.profile){
+    box.innerHTML='<div class="gh-profile"><img src="'+esc(github.profile.avatar_url||"")+'" alt=""/><div><div class="gh-name">'+esc(github.profile.name||github.profile.login||"")+'</div><div class="gh-login">@'+esc(github.profile.login||"")+'</div></div></div>';
+    row.style.display="flex";
+    var tg=document.getElementById("ghIncludeToggle");
+    tg.setAttribute("aria-pressed", github.includeInChat?"true":"false");
+    tg.querySelector("[data-toggle-label]").textContent=github.includeInChat?t("onWord"):t("offWord");
+    if(github.repos&&github.repos.length){
+      var h='<div class="p-name" style="margin-top:14px">'+esc(t("ghRepos"))+' ('+fmtNum(github.repos.length)+')</div>';
+      github.repos.forEach(function(r){ h+='<div class="repo-row"><div class="repo-name">'+esc(r.name)+'</div>'+(r.description?'<div class="repo-desc">'+esc(r.description)+'</div>':'')+'<div class="repo-date">'+esc(t("ghUpdated"))+': '+esc(fmtDate(new Date(r.updated_at).getTime()))+'</div></div>'; });
+      list.innerHTML=h;
+    }
+  } else { row.style.display="none"; }
+  renderCtxChips();
+}
+document.getElementById("ghIncludeToggle").addEventListener("click", function(){ github.includeInChat=!github.includeInChat; saveGithub(); renderGithub(); });
+document.getElementById("ghConnectBtn").addEventListener("click", function(){
+  var btn=this, out=document.getElementById("ghResult");
+  var token=ghTokenInput.value.trim(); github.token=token; saveGithub();
+  if(!token){ out.className="test-result bad"; out.textContent=t("addKeyFirst"); return; }
+  btn.disabled=true; out.className="test-result"; out.textContent=t("ghConnecting");
+  var headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token};
+  fetch("https://api.github.com/user",{headers:headers}).then(function(res){ if(!res.ok) throw httpError(res.status); return res.json(); }).then(function(u){
+    github.profile={login:u.login,name:u.name||"",avatar_url:u.avatar_url||""}; saveGithub();
+    return fetch("https://api.github.com/user/repos?per_page=100&sort=updated",{headers:headers});
+  }).then(function(res){ if(!res.ok) throw httpError(res.status); return res.json(); }).then(function(repos){
+    github.repos=(repos||[]).map(function(r){ return {name:r.name,description:r.description||"",updated_at:r.updated_at}; });
+    saveGithub(); out.className="test-result ok"; out.textContent=t("ghOk"); renderGithub();
+  }).catch(function(e){ out.className="test-result bad"; out.textContent=t("ghFail")+(e&&e.status?" (HTTP "+e.status+")":""); }).then(function(){ btn.disabled=false; });
+});
+
+/* Chat: threads, chips, messages */
+var msgsEl=document.getElementById("messages"), modeSel=document.getElementById("modeSelect"), inputEl=document.getElementById("input"), sendBtn=document.getElementById("sendBtn"), threadSel=document.getElementById("threadSelect");
+function buildModeOptions(){
+  var cur=modeSel.value||mode; modeSel.innerHTML="";
+  var opt=document.createElement("option"); opt.value="auto"; opt.textContent=t("autoMode"); modeSel.appendChild(opt);
+  PROVIDERS.forEach(function(p){ if(!isConnected(p)) return; var o=document.createElement("option"); o.value=p.id; o.textContent=t("onlyPrefix")+p.name; modeSel.appendChild(o); });
+  var exists=false; for(var i=0;i<modeSel.options.length;i++) if(modeSel.options[i].value===cur) exists=true;
+  modeSel.value=exists?cur:"auto"; mode=modeSel.value; saveJSON(LS.mode,mode);
+}
+modeSel.addEventListener("change", function(){ mode=modeSel.value; saveJSON(LS.mode,mode); });
+function sortedThreads(){ return threads.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); }); }
+function renderThreadBar(){
+  if(!threadSel) return;
+  var th=getActiveThread(); threadSel.innerHTML="";
+  sortedThreads().forEach(function(x){
+    var o=document.createElement("option"); o.value=x.id;
+    var pr=x.projectId?getProject(x.projectId):null;
+    o.textContent=threadTitle(x)+(pr?(" · "+pr.name):(" · "+t("standalone")));
+    threadSel.appendChild(o);
+  });
+  if(th) threadSel.value=th.id;
+  var badge=document.getElementById("threadProjBadge");
+  var pr2=th&&th.projectId?getProject(th.projectId):null;
+  if(pr2){ badge.style.display=""; badge.textContent=pr2.name; } else { badge.style.display="none"; badge.textContent=""; }
+}
+threadSel.addEventListener("change", function(){ activeThreadId=threadSel.value; saveThreads(); renderThreadBar(); renderChat(); });
+function renderCtxChips(){
+  var box=document.getElementById("ctxChips"); if(!box) return;
+  var html="";
+  var th=getActiveThread(); var pr=th&&th.projectId?getProject(th.projectId):null;
+  if(pr) html+='<span class="ctx-chip proj">'+esc(pr.name)+'</span>';
+  var act=activeSkills();
+  act.forEach(function(s){ html+='<span class="ctx-chip">'+esc(t("skillWord"))+': '+esc(s.name)+'</span>'; });
+  if(github.includeInChat&&github.profile) html+='<span class="ctx-chip gh">GitHub: @'+esc(github.profile.login||"")+'</span>';
+  box.innerHTML=html; box.classList.toggle("show", !!html);
+}
+function scrollChat(){ msgsEl.scrollTop=msgsEl.scrollHeight; }
+function renderChat(){
+  var th=getActiveThread(); var chat=th?th.messages:[];
+  renderThreadBar(); renderCtxChips();
+  msgsEl.innerHTML="";
+  if(!chat.length){
+    var d=document.createElement("div"); d.className="empty";
+    d.innerHTML='<div class="logo-badge sm" aria-hidden="true">'+LOGO_SVG+'</div><h2>'+esc(t("emptyTitle"))+'</h2><p>'+esc(t("emptyText"))+'</p><div class="chips"><button type="button" data-chip="'+esc(t("chip1"))+'">'+esc(t("chip1"))+'</button><button type="button" data-chip="'+esc(t("chip2"))+'">'+esc(t("chip2"))+'</button><button type="button" data-chip="'+esc(t("chip3"))+'">'+esc(t("chip3"))+'</button><button type="button" data-chip="'+esc(t("chip4"))+'">'+esc(t("chip4"))+'</button></div>';
+    msgsEl.appendChild(d);
+    d.querySelectorAll("[data-chip]").forEach(function(b){ b.addEventListener("click", function(){ inputEl.value=b.getAttribute("data-chip"); autoGrow(); inputEl.focus(); }); });
+    return;
+  }
+  chat.forEach(function(m){
+    var wrap=document.createElement("div");
+    if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+esc(m.content)+'</div>'; }
+    else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+esc(m.content)+'</div>'; if(m.providerName) h+='<div class="meta">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+'</div>'; wrap.innerHTML=h; }
+    msgsEl.appendChild(wrap);
+  });
+  scrollChat();
+}
+function showErrorBubble(text){ var wrap=document.createElement("div"); wrap.className="msg error"; wrap.innerHTML='<div class="bubble">'+esc(text)+'</div>'; msgsEl.appendChild(wrap); scrollChat(); }
+function showTyping(){ var wrap=document.createElement("div"); wrap.className="msg ai typing"; wrap.id="typingRow"; wrap.innerHTML='<div class="bubble">'+esc(t("thinking"))+' <span class="dots"><i></i><i></i><i></i></span></div>'; msgsEl.appendChild(wrap); scrollChat(); }
+function hideTyping(){ var tt=document.getElementById("typingRow"); if(tt) tt.remove(); }
+function candidates(){ if(mode!=="auto"){ var p=byId(mode); if(p&&isConnected(p)) return [p]; } var out=[]; chain.forEach(function(id){ var p=byId(id); if(p&&isConnected(p)) out.push(p); }); return out; }
+function sendMessage(){
+  var text=inputEl.value.trim(); if(!text||sending) return;
+  var th=getActiveThread(); if(!th){ th=createThread(null); }
+  var cands=candidates(); if(!cands.length){ showErrorBubble(t("noProviderError")); return; }
+  sending=true; sendBtn.disabled=true;
+  th.messages.push({role:"user",content:text}); th.updatedAt=Date.now();
+  if(!th.title) th.title=text.slice(0,42);
+  saveThreads();
+  inputEl.value=""; autoGrow(); renderChat(); showTyping();
+  var history=th.messages.filter(function(m){ return m.role==="user"||m.role==="assistant"; }).slice(-20).map(function(m){ return {role:m.role,content:m.content}; });
+  var failures=[], result=null, seq=Promise.resolve();
+  cands.forEach(function(p){ seq=seq.then(function(){ if(result) return null; return tryProvider(p,history).then(function(r){ result={text:r.text,model:r.model,provider:p}; }).catch(function(e){ failures.push({provider:p,status:e&&e.status}); return null; }); }); });
+  seq.then(function(){
+    hideTyping();
+    if(result){
+      var note="";
+      if(failures.length){
+        if(lang==="bn"){ note=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitEnded"):t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+" দিয়ে উত্তর দেওয়া হলো।"; }
+        else { note=failures.map(function(f){ return f.provider.name+(f.status===429?" "+t("limitEnded"):" "+t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+"."; }
+      }
+      th.messages.push({role:"assistant",content:result.text,providerName:result.provider.name,model:result.model,note:note}); th.updatedAt=Date.now(); saveThreads(); renderChat();
+    } else {
+      var names=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitSuffix"):f.status===401||f.status===403?t("keyWrongSuffix"):""); }).join(", ");
+      showErrorBubble(t("allFailedPrefix")+names+t("allFailedSuffix"));
+    }
+  }).then(function(){ sending=false; sendBtn.disabled=false; inputEl.focus(); });
+}
+document.getElementById("composer").addEventListener("submit", function(e){ e.preventDefault(); sendMessage(); });
+inputEl.addEventListener("keydown", function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendMessage(); } });
+function autoGrow(){ inputEl.style.height="auto"; inputEl.style.height=Math.min(inputEl.scrollHeight,120)+"px"; }
+inputEl.addEventListener("input", autoGrow);
+document.getElementById("newChatBtn").addEventListener("click", function(){ var th=getActiveThread(); createThread(th?th.projectId:null); renderThreadBar(); renderChat(); inputEl.focus(); });
+
+/* Settings */
+function armButton(btn,labelKey,action){
+  if(btn.getAttribute("data-armed")==="1"){ btn.removeAttribute("data-armed"); btn.classList.remove("arm"); btn.textContent=t(labelKey); action(); }
+  else { btn.setAttribute("data-armed","1"); btn.classList.add("arm"); btn.textContent=t("confirmBtn"); setTimeout(function(){ btn.removeAttribute("data-armed"); btn.classList.remove("arm"); btn.textContent=t(labelKey); },3500); }
+}
+document.getElementById("eraseKeysBtn").addEventListener("click", function(){ var btn=this; armButton(btn,"eraseKeysBtn", function(){ keys={}; saveJSON(LS.keys,keys); buildProviders(); refreshStatusLight(); }); });
+document.getElementById("eraseChatBtn").addEventListener("click", function(){ var btn=this; armButton(btn,"eraseChatBtn", function(){ threads=[]; var th=createThread(null); renderThreadBar(); renderChat(); }); });
+
+/* ===== Account: Firebase Auth (REST) + Firestore cloud sync ===== */
+var authMode="login";
+var syncStatus="idle"; /* idle | saving | saved | failed */
+var syncTimer=null, syncInFlight=false, syncPending=false, applyingCloud=false, accountNote="";
+function setSyncStatus(s){ syncStatus=s; renderAccount(); }
+function fbErrMsg(code){
+  var c=String(code||"").split(/[: ]/)[0].trim().toUpperCase();
+  if(c==="EMAIL_EXISTS") return t("errEmailExists");
+  if(c==="INVALID_PASSWORD") return t("errInvalidPass");
+  if(c==="EMAIL_NOT_FOUND") return t("errEmailNotFound");
+  if(c==="INVALID_LOGIN_CREDENTIALS") return t("errInvalidCred");
+  if(c.indexOf("WEAK_PASSWORD")===0) return t("errWeakPass");
+  if(c==="INVALID_EMAIL") return t("errInvalidEmail");
+  if(c==="TOO_MANY_ATTEMPTS_TRY_LATER") return t("errTooMany");
+  if(c==="USER_DISABLED") return t("errDisabled");
+  if(c==="NETWORK_REQUEST_FAILED"||c==="FAILED_NETWORK_REQUEST") return t("errNetwork");
+  return t("errGeneric");
+}
+function fbAuthPost(path, body){
+  return fetch("https://identitytoolkit.googleapis.com/v1"+path+"?key="+encodeURIComponent(FIREBASE_CONFIG.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if(!res.ok){ var code=data&&data.error&&data.error.message?data.error.message:"UNKNOWN"; var e=new Error(code); e.fbCode=code; throw e; }
+      return data;
+    });
+  }).catch(function(e){ if(e&&e.fbCode) throw e; var ne=new Error("NETWORK_REQUEST_FAILED"); ne.fbCode="NETWORK_REQUEST_FAILED"; throw ne; });
+}
+function storeSessionFromAuth(data, emailFallback){
+  var expiresIn=parseInt(data.expiresIn||"3600",10)||3600;
+  authSession={idToken:data.idToken||"", refreshToken:data.refreshToken||"", localId:data.localId||"", email:data.email||emailFallback||"", expiresAt:Date.now()+(expiresIn-60)*1000};
+  saveAuthSession();
+}
+function getValidIdToken(){
+  if(!isLoggedIn()) return Promise.reject(new Error("no-session"));
+  if(authSession.idToken && authSession.expiresAt && Date.now()<authSession.expiresAt) return Promise.resolve(authSession.idToken);
+  var body="grant_type=refresh_token&refresh_token="+encodeURIComponent(authSession.refreshToken);
+  return fetch("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(FIREBASE_CONFIG.apiKey),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if(!res.ok||!data.id_token){ var e=new Error("refresh-failed"); throw e; }
+      authSession.idToken=data.id_token; authSession.refreshToken=data.refresh_token||authSession.refreshToken; authSession.localId=data.user_id||authSession.localId;
+      var expiresIn=parseInt(data.expires_in||"3600",10)||3600; authSession.expiresAt=Date.now()+(expiresIn-60)*1000; saveAuthSession();
+      return authSession.idToken;
+    });
+  });
+}
+function serializeState(){
+  return JSON.stringify({v:1, keys:keys, models:models, chain:chain, mode:mode, projects:projects, threads:threads, activeThreadId:activeThreadId, skills:skills, github:github, customProviders:customProviders, lang:lang});
+}
+function rebuildCustomProvidersInList(){
+  PROVIDERS=PROVIDERS.filter(function(p){ return !p.custom; });
+  customProviders.forEach(function(cp){
+    if(!cp||!cp.id||!cp.name||!cp.baseUrl) return;
+    var base=String(cp.baseUrl).replace(/\/+$/,"");
+    PROVIDERS.push({id:cp.id,name:cp.name,short:(cp.name||"C").slice(0,2).toUpperCase(),color:"#0e7490",type:"openai",tier:"paid",custom:true,base:base+"/chat/completions",note_en:"Custom provider you added.",note_bn:"আপনার যোগ করা নিজের প্রোভাইডার।",defaultModel:cp.model||""});
+  });
+  PROVIDERS.forEach(function(p){ if(chain.indexOf(p.id)===-1) chain.push(p.id); });
+}
+function applyCloudState(jsonStr){
+  var s; try{ s=JSON.parse(jsonStr); }catch(e){ return false; }
+  if(!s||typeof s!=="object") return false;
+  applyingCloud=true;
+  try{
+    if(s.keys&&typeof s.keys==="object") keys=s.keys;
+    if(s.models&&typeof s.models==="object") models=s.models;
+    if(Array.isArray(s.chain)&&s.chain.length) chain=s.chain;
+    if(typeof s.mode==="string") mode=s.mode;
+    if(Array.isArray(s.projects)) projects=s.projects;
+    if(Array.isArray(s.threads)&&s.threads.length) threads=s.threads;
+    if(typeof s.activeThreadId!=="undefined") activeThreadId=s.activeThreadId;
+    if(Array.isArray(s.skills)) skills=s.skills;
+    if(s.github&&typeof s.github==="object") github=s.github;
+    if(Array.isArray(s.customProviders)) customProviders=s.customProviders;
+    if(s.lang==="en"||s.lang==="bn"){ lang=s.lang; try{ localStorage.setItem(LANG_KEY,lang); }catch(e){} }
+    rebuildCustomProvidersInList();
+    saveJSON(LS.keys,keys); saveJSON(LS.models,models); saveJSON(LS.chain,chain); saveJSON(LS.mode,mode);
+    saveProjects(); saveSkills(); saveGithub(); saveCustomProviders(); saveThreads();
+    var ght=document.getElementById("ghToken"); if(ght) ght.value=github.token||"";
+  }catch(e){}
+  applyingCloud=false;
+  if(!getActiveThread()) createThread(null);
+  applyLanguage();
+  return true;
+}
+function firestoreUrl(){
+  return "https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(FIREBASE_CONFIG.projectId)+"/databases/(default)/documents/users/"+encodeURIComponent(authSession.localId);
+}
+function firestoreGet(){
+  return getValidIdToken().then(function(tok){
+    return fetch(firestoreUrl(),{headers:{"Authorization":"Bearer "+tok}}).then(function(res){
+      if(res.status===404) return null;
+      if(!res.ok) throw new Error("fs-get-"+res.status);
+      return res.json();
+    }).then(function(doc){
+      if(!doc||!doc.fields||!doc.fields.state||typeof doc.fields.state.stringValue!=="string") return null;
+      return doc.fields.state.stringValue;
+    });
+  });
+}
+function firestorePatch(){
+  return getValidIdToken().then(function(tok){
+    var payload={fields:{state:{stringValue:serializeState()}, updatedAt:{timestampValue:new Date().toISOString()}}};
+    return fetch(firestoreUrl()+"?updateMask.fieldPaths=state&updateMask.fieldPaths=updatedAt",{method:"PATCH",headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(res){
+      if(!res.ok) throw new Error("fs-patch-"+res.status);
+      return res.json();
+    });
+  });
+}
+function scheduleCloudSync(){
+  if(applyingCloud) return;
+  if(!firebaseReady()||!isLoggedIn()) return;
+  if(syncTimer) clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){ syncTimer=null; pushCloudState(); },2000);
+}
+function pushCloudState(){
+  if(!firebaseReady()||!isLoggedIn()) return Promise.resolve(false);
+  if(syncInFlight){ syncPending=true; return Promise.resolve(false); }
+  syncInFlight=true; setSyncStatus("saving");
+  return firestorePatch().then(function(){
+    syncInFlight=false; setSyncStatus("saved");
+    if(syncPending){ syncPending=false; return pushCloudState(); }
+    return true;
+  }).catch(function(){
+    syncInFlight=false; setSyncStatus("failed");
+    return false;
+  });
+}
+function syncOnLogin(){
+  setSyncStatus("saving");
+  return firestoreGet().then(function(cloudJson){
+    if(cloudJson){
+      if(applyCloudState(cloudJson)){ accountNote=t("restoredMsg"); setSyncStatus("saved"); return "restored"; }
+      return pushCloudState().then(function(){ return "pushed"; });
+    }
+    return pushCloudState().then(function(ok){ if(ok) accountNote=t("firstSyncMsg"); return "pushed"; });
+  }).catch(function(){
+    setSyncStatus("failed");
+    return "failed";
+  });
+}
+function renderAccount(){
+  var box=document.getElementById("accountBody"); if(!box) return;
+  var logged=isLoggedIn(), ready=firebaseReady();
+  var h="";
+  h+='<div class="mode-grid"><div class="mode-box'+(logged?"":" active")+'"><div class="m-t"><span class="mode-dot"></span>'+esc(t("guestModeTitle"))+'</div><div class="m-d">'+esc(t("guestExplain"))+'</div></div>';
+  h+='<div class="mode-box'+(logged?" active":"")+'"><div class="m-t"><span class="mode-dot"></span>'+esc(t("accountModeTitle"))+'</div><div class="m-d">'+esc(t("accountExplain"))+'</div></div></div>';
+  if(!ready){
+    h+='<div class="explainer" style="margin-bottom:0"><strong>'+esc(t("accountsOff"))+'</strong><br/>'+esc(t("accountsOffSub"))+'</div>';
+    h+='<p class="hint" style="margin:12px 0 0">'+esc(t("guestStatus"))+' · '+esc(t("continueGuest"))+'</p>';
+  } else if(!logged){
+    h+='<p class="hint" style="margin:0">'+esc(t("guestStatus"))+'</p>';
+    h+='<div class="acct-actions"><button type="button" class="primary-btn" data-auth-go="login">'+esc(t("loginBtn"))+'</button><button type="button" class="plain-btn" data-auth-go="signup">'+esc(t("signupBtn"))+'</button></div>';
+  } else {
+    h+='<p class="hint" style="margin:0">'+esc(t("signedInAs"))+'</p><div class="acct-email">'+esc(authSession.email||"")+'</div>';
+    h+='<p class="hint" style="margin:8px 0 0">'+esc(t("cloudSavingLine"))+'</p>';
+    var cls=syncStatus==="saved"?"ok":syncStatus==="saving"?"busy":syncStatus==="failed"?"fail":"";
+    var lbl=syncStatus==="saved"?t("syncSaved"):syncStatus==="saving"?t("syncSaving"):syncStatus==="failed"?t("syncFailed"):t("syncIdle");
+    h+='<div class="sync-line '+cls+'"><span class="sdot"></span><span>'+esc(lbl)+'</span></div>';
+    if(accountNote) h+='<p class="hint" style="margin:8px 0 0;color:var(--ok);font-weight:700">'+esc(accountNote)+'</p>';
+    h+='<div class="acct-actions"><button type="button" class="plain-btn" id="syncNowBtn">'+esc(t("syncNowBtn"))+'</button><button type="button" class="danger-btn" id="logoutBtn" style="margin-top:0">'+esc(t("logoutBtn"))+'</button></div>';
+  }
+  box.innerHTML=h;
+  box.querySelectorAll("[data-auth-go]").forEach(function(b){ b.addEventListener("click", function(){ authMode=b.getAttribute("data-auth-go")==="signup"?"signup":"login"; renderAuthScreen(); showTab("auth"); }); });
+  var sn=document.getElementById("syncNowBtn"); if(sn) sn.addEventListener("click", function(){ accountNote=""; pushCloudState(); });
+  var lo=document.getElementById("logoutBtn"); if(lo) lo.addEventListener("click", function(){
+    if(syncTimer){ clearTimeout(syncTimer); syncTimer=null; }
+    authSession=null; saveAuthSession(); syncStatus="idle"; accountNote=""; renderAccount();
+  });
+}
+function showAuthMsg(text, isErr){
+  var el=document.getElementById("authMsg"); if(!el) return;
+  el.textContent=text||""; el.className="auth-msg"+(text?(" show "+(isErr?"err":"ok")):"");
+}
+function renderAuthScreen(){
+  var lb=document.getElementById("atabLogin"), sb=document.getElementById("atabSignup"), sub=document.getElementById("authSubmitBtn");
+  if(lb) lb.classList.toggle("active", authMode==="login");
+  if(sb) sb.classList.toggle("active", authMode==="signup");
+  if(sub) sub.textContent=t(authMode==="signup"?"signupBtn":"loginBtn");
+}
+document.querySelectorAll("[data-atab]").forEach(function(b){ b.addEventListener("click", function(){ authMode=b.getAttribute("data-atab"); showAuthMsg("",false); renderAuthScreen(); }); });
+var authEye=document.getElementById("authEyeBtn");
+if(authEye) authEye.addEventListener("click", function(){ var inp=document.getElementById("authPass"); if(inp.type==="password"){ inp.type="text"; this.textContent=t("hide"); } else { inp.type="password"; this.textContent=t("show"); } });
+function finishLogin(email){
+  renderAccount();
+  return syncOnLogin().then(function(result){
+    renderAccount();
+    if(result==="restored") showAuthMsg(t("restoredMsg"), false);
+    else if(result==="pushed") showAuthMsg(t("firstSyncMsg"), false);
+    showTab("settings");
+  });
+}
+function doEmailAuth(){
+  if(!firebaseReady()){ showAuthMsg(t("accountsOff"), true); return; }
+  var email=document.getElementById("authEmail").value.trim();
+  var pass=document.getElementById("authPass").value;
+  var btn=document.getElementById("authSubmitBtn");
+  if(!email||!pass){ showAuthMsg(t("authNeedFields"), true); return; }
+  btn.disabled=true; var oldLbl=btn.textContent; btn.textContent=t("authWorking"); showAuthMsg("",false);
+  var path=authMode==="signup"?"/accounts:signUp":"/accounts:signInWithPassword";
+  fbAuthPost(path,{email:email,password:pass,returnSecureToken:true}).then(function(data){
+    storeSessionFromAuth(data, email);
+    return finishLogin(email);
+  }).catch(function(e){
+    showAuthMsg(fbErrMsg(e&&e.fbCode?e.fbCode:(e&&e.message)), true);
+  }).then(function(){ btn.disabled=false; btn.textContent=oldLbl; });
+}
+document.getElementById("authSubmitBtn").addEventListener("click", doEmailAuth);
+document.getElementById("authPass").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); doEmailAuth(); } });
+document.getElementById("forgotBtn").addEventListener("click", function(){
+  if(!firebaseReady()){ showAuthMsg(t("accountsOff"), true); return; }
+  var email=document.getElementById("authEmail").value.trim();
+  if(!email){ showAuthMsg(t("resetNeedEmail"), true); document.getElementById("authEmail").focus(); return; }
+  fbAuthPost("/accounts:sendOobCode",{requestType:"PASSWORD_RESET",email:email}).then(function(){
+    showAuthMsg(t("resetSent"), false);
+  }).catch(function(e){ showAuthMsg(fbErrMsg(e&&e.fbCode?e.fbCode:(e&&e.message)), true); });
+});
+function loadScriptOnce(src, id){
+  return new Promise(function(resolve, reject){
+    if(document.getElementById(id)) return resolve();
+    var s=document.createElement("script"); s.id=id; s.src=src; s.onload=function(){ resolve(); }; s.onerror=function(){ reject(new Error("load-failed")); };
+    document.head.appendChild(s);
+  });
+}
+document.getElementById("googleBtn").addEventListener("click", function(){
+  if(!firebaseReady()){ showAuthMsg(t("accountsOff"), true); return; }
+  var btn=this; btn.disabled=true; showAuthMsg(t("authWorking"), false);
+  loadScriptOnce("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","fb-app-compat").then(function(){
+    return loadScriptOnce("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js","fb-auth-compat");
+  }).then(function(){
+    if(!window.firebase||!firebase.auth) throw new Error("no-firebase");
+    var cfg={apiKey:FIREBASE_CONFIG.apiKey, authDomain:FIREBASE_CONFIG.authDomain||(FIREBASE_CONFIG.projectId+".firebaseapp.com"), projectId:FIREBASE_CONFIG.projectId};
+    var app;
+    try{ app=firebase.app(); }catch(e){ app=firebase.initializeApp(cfg); }
+    var provider=new firebase.auth.GoogleAuthProvider();
+    return firebase.auth(app).signInWithPopup(provider);
+  }).then(function(result){
+    var user=result&&result.user; if(!user) throw new Error("no-user");
+    return user.getIdToken().then(function(idTok){
+      authSession={idToken:idTok, refreshToken:user.refreshToken||"", localId:user.uid||"", email:user.email||"", expiresAt:Date.now()+50*60*1000};
+      saveAuthSession();
+      return finishLogin(user.email||"");
+    });
+  }).catch(function(){
+    showAuthMsg(t("googleFail"), true);
+  }).then(function(){ btn.disabled=false; });
+});
+
+/* Init */
+if(!getActiveThread()) createThread(null);
+applyLanguage();
+autoGrow();
+/* Returning signed-in user: if this device looks fresh (e.g. after reinstall)
+   pull the cloud copy back; otherwise push local state up. Never blocks guest use. */
+if(firebaseReady() && isLoggedIn()){
+  var hasMsgs=false; threads.forEach(function(th){ if(th.messages&&th.messages.length) hasMsgs=true; });
+  var looksFresh = !hasMsgs && !projects.length && !skills.length && connectedCount()===0;
+  if(looksFresh){ syncOnLogin().then(function(){ renderAccount(); }); }
+  else { scheduleCloudSync(); }
+}
+</script>
+</body>
+</html>
