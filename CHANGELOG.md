@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v1.10 (web preview — APK build follows later, in one go)
+- The ⋮ chat-menu button moved to the right side of the header (top bar, next to the app name)
+- Rename and delete are now per-chat: every chat in the history list has its own small ⋮ that opens that chat's rename field and delete button (the menu's single rename field and big delete button were removed)
+
 ## v1.9
 - Chat history moved out of the big dropdown row into a ⋮ (three-dot) menu at the top of the chat — the chat screen is cleaner
 - The ⋮ menu also has: rename the current chat, and delete the current chat (two-tap confirm)

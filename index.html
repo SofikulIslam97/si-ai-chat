@@ -78,6 +78,7 @@ nav.tabbar button.active::before{content:"";position:absolute;top:0;left:50%;tra
 .thread-bar select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface3);color:var(--ink);padding:9px 11px;font-size:13px;font-family:inherit;font-weight:600}
 .dots-btn{flex:0 0 auto;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
 .dots-btn svg{width:20px;height:20px}
+header .dots-btn{margin-left:auto;border:0;box-shadow:none;background:transparent;width:42px;height:42px;color:var(--ink2)}
 .chat-menu{flex:0 0 auto;margin:10px 16px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px}
 .cm-label{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:2px 2px 8px}
 .hist-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
@@ -90,6 +91,18 @@ nav.tabbar button.active::before{content:"";position:absolute;top:0;left:50%;tra
 .cm-rename input{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--surface3);color:var(--ink);padding:9px 11px;font-size:13.5px;font-family:inherit}
 .cm-del{margin-top:10px;width:100%;border:1px solid var(--danger);color:var(--danger);background:var(--danger-soft);border-radius:10px;padding:9px;font-weight:700;font-family:inherit;font-size:13.5px;cursor:pointer}
 .cm-del.arm{background:var(--danger);color:#fff}
+.hist-item{border-radius:12px}
+.hist-item.open{background:var(--surface2)}
+.hist-rowflex{display:flex;align-items:center}
+.hist-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;padding:10px 8px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.hist-main .h-title{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-main .h-sub{flex:0 0 auto;font-size:11.5px;color:var(--muted);font-weight:600}
+.hist-main .h-check{flex:0 0 auto;color:var(--teal);font-weight:800}
+.row-dots{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.row-dots svg{width:16px;height:16px}
+.hist-actions{display:none;padding:2px 8px 10px}
+.hist-item.open .hist-actions{display:block}
+.hist-actions .cm-del{margin-top:8px}
 .proj-badge{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--accent-soft);border:1px solid var(--teal);border-radius:999px;padding:5px 10px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
 .ctx-chips{flex:0 0 auto;display:none;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
 .ctx-chips.show{display:flex}
@@ -309,21 +322,17 @@ body.lang-bn .menu-row{text-align:left}
   <div class="titles">
     <h1>SI <span>AI Chat</span></h1>
   </div>
+  <button class="dots-btn" id="chatMenuBtn" type="button" aria-label="Chat menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
 </header>
 <main>
   <section class="view active" id="view-chat">
     <div class="chat-tools">
       <select id="modeSelect" aria-label="Provider mode"></select>
       <button class="newchat-btn" id="newChatBtn" type="button" data-i18n="newChat">+ New chat</button>
-      <button class="dots-btn" id="chatMenuBtn" type="button" aria-label="Chat menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     </div>
     <div class="chat-menu" id="chatMenu" style="display:none">
       <div class="cm-label" data-i18n="historyTitle">Chat history</div>
       <div id="historyList"></div>
-      <div class="cm-sep"></div>
-      <div class="cm-label" data-i18n="renameTitle">Rename this chat</div>
-      <div class="cm-rename"><input type="text" id="renameInput" maxlength="60"><button type="button" class="small-btn" id="renameBtn" data-i18n="saveBtn">Save</button></div>
-      <button type="button" class="cm-del" id="delThreadBtn" data-i18n="delChat">Delete this chat</button>
     </div>
     <div class="notice" id="noKeyNotice">
       <span data-i18n="noKeyNotice">You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.</span>
@@ -457,7 +466,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 1.9</span>
+        <span class="ver" data-i18n="version">Version 1.10</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -528,7 +537,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 1.9", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 1.10", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -542,7 +551,7 @@ en:{
   autoMode:"Auto (follows chain, switches automatically)", onlyPrefix:"Only ",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete this chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
+  thinking:"Thinking", answeredBy:"Answered by", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -610,7 +619,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ১.৯", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ১.১০", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -624,7 +633,7 @@ bn:{
   autoMode:"অটো (চেইন অনুযায়ী নিজে বদলাবে)", onlyPrefix:"শুধু ",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"এই চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -1237,18 +1246,19 @@ function renderThreadBar(){
   list.innerHTML="";
   sortedThreads().forEach(function(x){
     var pr=x.projectId?getProject(x.projectId):null;
-    var b=document.createElement("button"); b.type="button"; b.className="hist-row";
-    b.innerHTML='<span class="h-title">'+esc(threadTitle(x))+'</span><span class="h-sub">'+esc(pr?pr.name:t("standalone"))+'</span>'+(th&&x.id===th.id?'<span class="h-check">✓</span>':'');
-    b.addEventListener("click", function(){ activeThreadId=x.id; saveThreads(); var cm=document.getElementById("chatMenu"); if(cm) cm.style.display="none"; renderThreadBar(); renderChat(); });
-    list.appendChild(b);
+    var item=document.createElement("div"); item.className="hist-item";
+    item.innerHTML='<div class="hist-rowflex"><button type="button" class="hist-main"><span class="h-title">'+esc(threadTitle(x))+'</span><span class="h-sub">'+esc(pr?pr.name:t("standalone"))+'</span>'+(th&&x.id===th.id?'<span class="h-check">✓</span>':'')+'</button><button type="button" class="row-dots" aria-label="Chat options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div><div class="hist-actions"><div class="cm-rename"><input type="text" maxlength="60" value="'+esc(x.title||"")+'"><button type="button" class="small-btn act-rename">'+esc(t("saveBtn"))+'</button></div><button type="button" class="cm-del act-del">'+esc(t("delChat"))+'</button></div>';
+    item.querySelector(".hist-main").addEventListener("click", function(){ activeThreadId=x.id; saveThreads(); var cm=document.getElementById("chatMenu"); if(cm) cm.style.display="none"; renderThreadBar(); renderChat(); });
+    item.querySelector(".row-dots").addEventListener("click", function(){ var was=item.classList.contains("open"); list.querySelectorAll(".hist-item.open").forEach(function(o){ o.classList.remove("open"); }); if(!was) item.classList.add("open"); });
+    item.querySelector(".act-rename").addEventListener("click", function(){ var v=item.querySelector(".cm-rename input").value.trim(); if(!v) return; x.title=v; x.updatedAt=Date.now(); saveThreads(); renderThreadBar(); toast(t("renamedOk")); });
+    var delBtn=item.querySelector(".act-del");
+    delBtn.addEventListener("click", function(){ armButton(delBtn,"delChat", function(){ var wasActive=th&&x.id===th.id; threads=threads.filter(function(y){ return y.id!==x.id; }); if(!threads.length){ createThread(null); } else if(wasActive){ activeThreadId=sortedThreads()[0].id; } saveThreads(); renderThreadBar(); if(wasActive) renderChat(); }); });
+    list.appendChild(item);
   });
-  var ri=document.getElementById("renameInput"); if(ri&&th) ri.value=th.title||"";
 }
 var chatMenuEl=document.getElementById("chatMenu");
-document.getElementById("chatMenuBtn").addEventListener("click", function(){ var open=chatMenuEl.style.display!=="none"; chatMenuEl.style.display=open?"none":"block"; if(!open) renderThreadBar(); });
+document.getElementById("chatMenuBtn").addEventListener("click", function(){ var open=chatMenuEl.style.display!=="none"; if(open){ chatMenuEl.style.display="none"; } else { showTab("chat"); chatMenuEl.style.display="block"; renderThreadBar(); } });
 document.addEventListener("click", function(e){ if(chatMenuEl.style.display!=="none"&&!chatMenuEl.contains(e.target)&&!document.getElementById("chatMenuBtn").contains(e.target)) chatMenuEl.style.display="none"; });
-document.getElementById("renameBtn").addEventListener("click", function(){ var th=getActiveThread(); if(!th) return; var v=document.getElementById("renameInput").value.trim(); if(!v) return; th.title=v; th.updatedAt=Date.now(); saveThreads(); renderThreadBar(); toast(t("renamedOk")); });
-document.getElementById("delThreadBtn").addEventListener("click", function(){ var btn=this; armButton(btn,"delChat", function(){ var th=getActiveThread(); if(!th) return; threads=threads.filter(function(x){ return x.id!==th.id; }); if(!threads.length){ createThread(null); } else { activeThreadId=sortedThreads()[0].id; } saveThreads(); chatMenuEl.style.display="none"; renderThreadBar(); renderChat(); }); });
 function renderCtxChips(){
   var box=document.getElementById("ctxChips"); if(!box) return;
   var html="";
