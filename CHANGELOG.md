@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.10 (web preview — APK build follows later, in one go)
+- **Free / Pro naming (owner's model):** the two tiers now have names in the app. Every signed-in user's Account page shows their plan — **"Free — with ads"** (with a line telling them to send their user ID to the owner to get Pro) or **"Pro ✓ — no ads"**. The admin panel's exemption list is renamed **"Pro accounts (no ads)"** — adding a user's ID there makes them Pro
+
 ## v2.9 (web preview — APK build follows later, in one go)
 - **Ads are in (Adsterra, owner's codes):** a slim 320×50 banner strip sits above the bottom tab bar and the Social Bar script is loaded — both only when ads are allowed for the current user (see below), and the banner strip stays hidden if the ad script can't load (ad-block/offline), so it never leaves an empty gap
 - **Admin panel:** a shield entry appears on the More page **only for the owner's account**. It reads/writes a `config/ads` document in Firestore: a global ads on/off switch and a **no-ads list** — accounts whose user ID is on the list never see ads. Every signed-in user can now see (and copy) **their own user ID** on the Account page, so they can send it to the owner to be exempted. One console step remains: the Firestore rules need the `config/ads` block added (owner does this in the Firebase console; until then the panel can open but saving will fail with a clear message). Note: Adsterra codes are issued for the website — they serve on the web app; whether they also fill inside the future APK (different origin) is Adsterra's call and will be checked at APK time
