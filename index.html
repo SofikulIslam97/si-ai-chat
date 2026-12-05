@@ -251,6 +251,12 @@ header .dots-btn{margin-left:-8px;border:0;box-shadow:none;background:transparen
 .bubble img.att-img{max-width:190px;max-height:190px;border-radius:12px;display:block;margin:0 0 7px}
 .bubble .file-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(127,127,127,.16);border-radius:9px;padding:5px 9px;font-size:12.5px;font-weight:600;margin:0 4px 7px 0}
 .bubble .file-chip svg{width:15px;height:15px;flex:0 0 auto}
+#adSlot{display:none;flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line);text-align:center;padding:4px 0;line-height:0}
+#adSlot.show{display:block}
+#adSlot iframe{max-width:100%}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.uid-box{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.uid-box code{flex:1;font-size:12px;word-break:break-all;color:var(--ink2)}
 .update-gate{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 .update-gate[hidden]{display:none}
 .ug-card{max-width:340px;text-align:center}
@@ -525,6 +531,7 @@ body.lang-bn .menu-row{text-align:left}
       <button class="menu-row" type="button" data-goto="providers"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreProviders">Providers / API Keys</span><span class="m-sub" style="display:block" data-i18n="moreProvidersSub">Add your free API keys for 14 providers</span></span><span class="chev">›</span></button>
       <button class="menu-row" type="button" data-goto="chain"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreChain">Fallback chain</span><span class="m-sub" style="display:block" data-i18n="moreChainSub">Choose the order providers are tried in Auto mode</span></span><span class="chev">›</span></button>
       <button class="menu-row" type="button" data-goto="settings"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreSettings">Settings &amp; About</span><span class="m-sub" style="display:block" data-i18n="moreSettingsSub">Language, erase keys, about this app</span></span><span class="chev">›</span></button>
+      <button class="menu-row" type="button" data-goto="admin" id="adminRow" style="display:none"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="m-main"><span class="m-title" data-i18n="adminTitle">Admin panel</span><span class="m-sub" style="display:block" data-i18n="adminSub">Ads on/off and no-ads accounts</span></span><span class="chev">›</span></button>
     </div>
   </section>
 
@@ -557,7 +564,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.8</span>
+        <span class="ver" data-i18n="version">Version 2.9</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -596,6 +603,16 @@ body.lang-bn .menu-row{text-align:left}
     </div>
   </section>
 
+  <section class="view" id="view-admin">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="more">← <span data-i18n="back">Back</span></button>
+      <div class="set-card">
+        <h2 data-i18n="adminTitle">Admin panel</h2>
+        <div id="adminBody"><p class="hint" style="margin:0" data-i18n="adminLoading">Loading…</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-auth">
     <div class="scroll">
       <button class="back-btn" type="button" data-goto="account">← <span data-i18n="back">Back</span></button>
@@ -616,6 +633,8 @@ body.lang-bn .menu-row{text-align:left}
     </div>
   </section>
 </main>
+
+<div id="adSlot" aria-hidden="true"></div>
 
 <nav class="tabbar" aria-label="Main menu">
   <button type="button" data-tab="chat" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="tabChat">Chat</span></button>
@@ -664,7 +683,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.8";
+var APP_VERSION="2.9";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -681,6 +700,67 @@ function checkForUpdate(){
   }).catch(function(){ /* a failed check (offline etc.) must never lock the user out */ });
 }
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) checkForUpdate(); });
+var ADMIN_UID="2mFodqgkiLN0oZ8pmJu9mVvOUaO2";
+var AD_BANNER_KEY="329e646bc950672852a2c3b4e909d2e6";
+var AD_SOCIAL_SRC="https://bauval.org/14/0b2c3ba9832b50c0d2b25d02f1172324";
+var adsCfg=null, adsCfgLoaded=false, adsStarted=false;
+function isAdmin(){ return isLoggedIn() && authSession.localId===ADMIN_UID; }
+function adsConfigUrl(){ return "https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(FIREBASE_CONFIG.projectId)+"/databases/(default)/documents/config/ads"; }
+function fetchAdsConfig(){
+  return fetch(adsConfigUrl(), {cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(doc){
+    var cfg={enabled:true, noAds:[]};
+    if(doc&&doc.fields){
+      if(doc.fields.enabled&&typeof doc.fields.enabled.booleanValue==="boolean") cfg.enabled=doc.fields.enabled.booleanValue;
+      var arr=doc.fields.noAds&&doc.fields.noAds.arrayValue&&doc.fields.noAds.arrayValue.values;
+      if(arr) cfg.noAds=arr.map(function(v){ return v.stringValue; }).filter(Boolean);
+    }
+    adsCfg=cfg; adsCfgLoaded=true; return cfg;
+  }).catch(function(){ adsCfg={enabled:true, noAds:[]}; adsCfgLoaded=true; return adsCfg; });
+}
+function userIsExempt(){ return !!(isLoggedIn() && adsCfg && adsCfg.noAds.indexOf(authSession.localId)>-1); }
+function applyAds(){
+  if(!adsCfgLoaded) return;
+  var slot=document.getElementById("adSlot");
+  var allowed=adsCfg.enabled && !userIsExempt();
+  if(!allowed){ if(slot) slot.classList.remove("show"); return; }
+  if(adsStarted){ if(slot) slot.classList.add("show"); return; }
+  adsStarted=true;
+  if(slot){
+    var s1=document.createElement("script"); s1.textContent="atOptions = {'key':'"+AD_BANNER_KEY+"','format':'iframe','height':50,'width':320,'params':{}};";
+    var s2=document.createElement("script"); s2.setAttribute("data-cfasync","false"); s2.src="https://bauval.org/22/"+AD_BANNER_KEY;
+    s2.onload=function(){ slot.classList.add("show"); };
+    slot.appendChild(s1); slot.appendChild(s2);
+  }
+  var sb=document.createElement("script"); sb.setAttribute("data-cfasync","false"); sb.src=AD_SOCIAL_SRC; document.body.appendChild(sb);
+}
+function saveAdsConfig(){
+  return getValidIdToken().then(function(tok){
+    var payload={fields:{enabled:{booleanValue:!!adsCfg.enabled}, noAds:{arrayValue:{values:adsCfg.noAds.map(function(u){ return {stringValue:u}; })}}}};
+    return fetch(adsConfigUrl()+"?updateMask.fieldPaths=enabled&updateMask.fieldPaths=noAds",{method:"PATCH",headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(res){ if(!res.ok) throw new Error("ads-save-"+res.status); return res.json(); });
+  });
+}
+function renderAdmin(){
+  var box=document.getElementById("adminBody"); if(!box) return;
+  if(!isAdmin()){ box.innerHTML='<p class="hint" style="margin:0">'+esc(t("adminLoading"))+'</p>'; return; }
+  var persist=function(){
+    saveAdsConfig().then(function(){ draw(); var m=document.getElementById("adminMsg"); if(m) m.textContent=t("adminSaved"); applyAds(); }).catch(function(){ draw(); var m=document.getElementById("adminMsg"); if(m){ m.textContent=t("adminSaveFailed"); m.style.color="var(--danger)"; } });
+  };
+  var draw=function(){
+    var h="";
+    h+='<div class="switch-row"><div><div style="font-weight:700">'+esc(t("adsToggleTitle"))+'</div><div class="hint" style="margin:2px 0 0">'+esc(t("adsToggleHint"))+'</div></div><button type="button" class="plain-btn" id="adsToggleBtn">'+(adsCfg.enabled?esc(t("onWord")):esc(t("offWord")))+'</button></div>';
+    h+='<h3 style="margin:18px 0 4px;font-size:15px">'+esc(t("noAdsTitle"))+'</h3><p class="hint" style="margin:0">'+esc(t("noAdsHint"))+'</p>';
+    h+='<div class="key-row" style="margin-top:10px"><input type="text" id="noAdsInput" placeholder="'+esc(t("noAdsPh"))+'"/><button type="button" class="plain-btn" id="noAdsAddBtn">'+esc(t("addBtn"))+'</button></div>';
+    h+='<div style="margin-top:10px;display:grid;gap:8px">';
+    if(!adsCfg.noAds.length) h+='<p class="hint" style="margin:0">'+esc(t("noAdsEmpty"))+'</p>';
+    adsCfg.noAds.forEach(function(u){ h+='<div class="uid-box"><code>'+esc(u)+'</code><button type="button" class="plain-btn" data-del-uid="'+esc(u)+'">'+esc(t("removeBtn"))+'</button></div>'; });
+    h+='</div><p class="hint" id="adminMsg" style="margin:10px 0 0"></p>';
+    box.innerHTML=h;
+    var tb=document.getElementById("adsToggleBtn"); if(tb) tb.addEventListener("click", function(){ adsCfg.enabled=!adsCfg.enabled; persist(); });
+    var ab=document.getElementById("noAdsAddBtn"); if(ab) ab.addEventListener("click", function(){ var inp=document.getElementById("noAdsInput"); var v=inp?(inp.value||"").trim():""; if(v&&adsCfg.noAds.indexOf(v)<0){ adsCfg.noAds.push(v); persist(); } });
+    box.querySelectorAll("[data-del-uid]").forEach(function(b){ b.addEventListener("click", function(){ var u=b.getAttribute("data-del-uid"); adsCfg.noAds=adsCfg.noAds.filter(function(x){ return x!==u; }); persist(); }); });
+  };
+  if(adsCfgLoaded) draw(); else fetchAdsConfig().then(function(){ draw(); });
+}
 function firebaseReady(){ return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey!=="PASTE_HERE" && FIREBASE_CONFIG.projectId); }
 var AUTH_LS_KEY = "si_auth_v1";
 var authSession = null;
@@ -699,7 +779,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.8", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.9", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -748,6 +828,7 @@ en:{
   moreSettings:"Settings & About", moreSettingsSub:"Language, appearance, erase keys, about this app",
   moreAccount:"Account", moreAccountSub:"Log in or sign up — sync your chats and keys",
   updateTitle:"Update required", updateBtn:"Update now", updateDefaultMsg:"A new version of SI AI Chat is available. Please update to keep using the app.",
+  adminTitle:"Admin panel", adminSub:"Ads on/off and no-ads accounts", adminLoading:"Loading…", adsToggleTitle:"Show ads", adsToggleHint:"Turn ads off for every user at once.", onWord:"ON", offWord:"OFF", noAdsTitle:"No-ads accounts", noAdsHint:"Users on this list never see ads. A user finds their ID on their own Account page.", noAdsPh:"Paste a user ID (UID)", addBtn:"Add", removeBtn:"Remove", noAdsEmpty:"No accounts exempted yet.", adminSaved:"Saved ✓", adminSaveFailed:"Could not save — the Firebase rules step is still needed (ask Muse).", yourUidLabel:"Your user ID:", copyBtn:"Copy", copiedMsg:"Copied ✓",
   appearanceTitle:"Appearance", themeHint:"App mode — follow the phone, or fix it to dark or light.", themeSystem:"System", themeDark:"Dark", themeLight:"Light", accentTitle:"Accent colour", accentHint:"Changes buttons, links and highlights across the app.",
   activeSkillsLabel:"Active skills",
   freeTab:"Free", paidTab:"Paid", freeConnected:"Free connected", paidConnected:"Paid connected",
@@ -785,7 +866,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.৮", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.৯", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -834,6 +915,7 @@ bn:{
   moreSettings:"সেটিংস ও পরিচিতি", moreSettingsSub:"ভাষা, চেহারা, key মোছা, অ্যাপ সম্পর্কে",
   moreAccount:"অ্যাকাউন্ট", moreAccountSub:"লগইন বা সাইন আপ — চ্যাট আর key সিঙ্ক করুন",
   updateTitle:"আপডেট দরকার", updateBtn:"এখনই আপডেট করুন", updateDefaultMsg:"SI AI Chat-এর নতুন সংস্করণ এসেছে। অ্যাপটি ব্যবহার চালিয়ে যেতে আপডেট করুন।",
+  adminTitle:"অ্যাডমিন প্যানেল", adminSub:"বিজ্ঞাপন on/off আর বিজ্ঞাপন-মুক্ত অ্যাকাউন্ট", adminLoading:"লোড হচ্ছে…", adsToggleTitle:"বিজ্ঞাপন দেখাও", adsToggleHint:"একবারে সব ইউজারের জন্য বিজ্ঞাপন বন্ধ করে দিন।", onWord:"চালু", offWord:"বন্ধ", noAdsTitle:"বিজ্ঞাপন-মুক্ত অ্যাকাউন্ট", noAdsHint:"এই তালিকার ইউজাররা কখনো বিজ্ঞাপন দেখবে না। ইউজার নিজের ID তার Account পেজে পাবে।", noAdsPh:"ইউজারের ID (UID) বসান", addBtn:"যোগ করুন", removeBtn:"সরান", noAdsEmpty:"এখনো কাউকে ছাড় দেওয়া হয়নি।", adminSaved:"সেভ হয়েছে ✓", adminSaveFailed:"সেভ হয়নি — Firebase rules-এর ধাপটা বাকি আছে (Muse-কে বলুন)।", yourUidLabel:"আপনার ইউজার ID:", copyBtn:"কপি", copiedMsg:"কপি হয়েছে ✓",
   appearanceTitle:"চেহারা", themeHint:"অ্যাপের মোড — ফোনের সাথে মিলিয়ে চলবে, অথবা ডার্ক/লাইট নির্দিষ্ট করে দিন।", themeSystem:"সিস্টেম", themeDark:"ডার্ক", themeLight:"লাইট", accentTitle:"অ্যাকসেন্ট রং", accentHint:"অ্যাপজুড়ে বোতাম, লিংক আর হাইলাইটের রং বদলাবে।",
   activeSkillsLabel:"চালু স্কিল",
   freeTab:"ফ্রি / Free", paidTab:"পেইড / Paid", freeConnected:"ফ্রি যুক্ত", paidConnected:"পেইড যুক্ত",
@@ -986,8 +1068,8 @@ function buildSystemPrompt(){
 }
 
 /* Tabs */
-var ALL_VIEWS=["chat","projects","project-detail","skills","connect","more","providers","chain","settings","account","auth"];
-var TAB_OF={chat:"chat",projects:"projects","project-detail":"projects",skills:"skills",connect:"connect",more:"more",providers:"more",chain:"more",settings:"more",account:"more",auth:"more"};
+var ALL_VIEWS=["chat","projects","project-detail","skills","connect","more","providers","chain","settings","account","admin","auth"];
+var TAB_OF={chat:"chat",projects:"projects","project-detail":"projects",skills:"skills",connect:"connect",more:"more",providers:"more",chain:"more",settings:"more",account:"more",admin:"more",auth:"more"};
 var tabBtns=document.querySelectorAll("nav.tabbar button");
 function showTab(name){
   tabBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===TAB_OF[name]); });
@@ -997,6 +1079,7 @@ function showTab(name){
   if(name==="skills") renderSkills();
   if(name==="connect") renderGithub();
   if((name==="settings"||name==="account") && typeof renderAccount==="function") renderAccount();
+  if(name==="admin" && typeof renderAdmin==="function") renderAdmin();
 }
 tabBtns.forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); }); });
 document.querySelectorAll("[data-goto]").forEach(function(el){ el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto")); }); });
@@ -1009,7 +1092,7 @@ function applyLanguage(){
   document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
   document.querySelectorAll("[data-setlang]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-setlang")===lang); });
-  buildProviders(); refreshStatus(); renderChat(); renderProjects(); renderSkills(); renderGithub(); renderSoon(); if(typeof renderAccount==="function") renderAccount(); if(typeof renderAuthScreen==="function") renderAuthScreen(); checkForUpdate();
+  buildProviders(); refreshStatus(); renderChat(); renderProjects(); renderSkills(); renderGithub(); renderSoon(); if(typeof renderAccount==="function") renderAccount(); if(typeof renderAuthScreen==="function") renderAuthScreen(); checkForUpdate(); fetchAdsConfig().then(function(){ applyAds(); if(typeof renderAccount==="function") renderAccount(); });
 }
 function setLang(l){ lang=l; try{ localStorage.setItem(LANG_KEY,l); }catch(e){} if(typeof scheduleCloudSync==="function") scheduleCloudSync(); applyLanguage(); }
 document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); }); });
@@ -1864,6 +1947,7 @@ function renderAccount(){
     h+='<div class="acct-actions"><button type="button" class="primary-btn" data-auth-go="login">'+esc(t("loginBtn"))+'</button><button type="button" class="plain-btn" data-auth-go="signup">'+esc(t("signupBtn"))+'</button></div>';
   } else {
     h+='<p class="hint" style="margin:0">'+esc(t("signedInAs"))+'</p><div class="acct-email">'+esc(authSession.email||"")+'</div>';
+    h+='<div class="uid-box" style="margin-top:10px"><span class="hint" style="margin:0;flex:0 0 auto">'+esc(t("yourUidLabel"))+'</span><code>'+esc(authSession.localId)+'</code><button type="button" class="plain-btn" id="copyUidBtn">'+esc(t("copyBtn"))+'</button></div>';
     h+='<p class="hint" style="margin:8px 0 0">'+esc(t("cloudSavingLine"))+'</p>';
     var cls=syncStatus==="saved"?"ok":syncStatus==="saving"?"busy":syncStatus==="failed"?"fail":"";
     var lbl=syncStatus==="saved"?t("syncSaved"):syncStatus==="saving"?t("syncSaving"):syncStatus==="failed"?t("syncFailed"):t("syncIdle");
@@ -1874,11 +1958,14 @@ function renderAccount(){
   box.innerHTML=h;
   box.querySelectorAll("[data-auth-go]").forEach(function(b){ b.addEventListener("click", function(){ authMode=b.getAttribute("data-auth-go")==="signup"?"signup":"login"; renderAuthScreen(); showTab("auth"); }); });
   var sn=document.getElementById("syncNowBtn"); if(sn) sn.addEventListener("click", function(){ accountNote=""; pushCloudState(); });
+  var cu=document.getElementById("copyUidBtn"); if(cu) cu.addEventListener("click", function(){ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(authSession.localId); cu.textContent=t("copiedMsg"); });
   var lo=document.getElementById("logoutBtn"); if(lo) lo.addEventListener("click", function(){
     if(syncTimer){ clearTimeout(syncTimer); syncTimer=null; }
     authSession=null; saveAuthSession(); syncStatus="idle"; accountNote=""; renderAccount();
   });
   var mr=document.getElementById("moreAccountSub"); if(mr){ mr.textContent=logged?(authSession.email||t("moreAccountSub")):t("moreAccountSub"); }
+  var ar=document.getElementById("adminRow"); if(ar) ar.style.display=isAdmin()?"":"none";
+  if(adsCfgLoaded) applyAds();
 }
 function showAuthMsg(text, isErr){
   var el=document.getElementById("authMsg"); if(!el) return;

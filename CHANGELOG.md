@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.9 (web preview — APK build follows later, in one go)
+- **Ads are in (Adsterra, owner's codes):** a slim 320×50 banner strip sits above the bottom tab bar and the Social Bar script is loaded — both only when ads are allowed for the current user (see below), and the banner strip stays hidden if the ad script can't load (ad-block/offline), so it never leaves an empty gap
+- **Admin panel:** a shield entry appears on the More page **only for the owner's account**. It reads/writes a `config/ads` document in Firestore: a global ads on/off switch and a **no-ads list** — accounts whose user ID is on the list never see ads. Every signed-in user can now see (and copy) **their own user ID** on the Account page, so they can send it to the owner to be exempted. One console step remains: the Firestore rules need the `config/ads` block added (owner does this in the Firebase console; until then the panel can open but saving will fail with a clear message). Note: Adsterra codes are issued for the website — they serve on the web app; whether they also fill inside the future APK (different origin) is Adsterra's call and will be checked at APK time
+
 ## v2.8 (web preview — APK build follows later, in one go)
 - **Bug fix (from v2.6):** tapping Account on the More page showed a blank screen — the new Account view was never registered in the app's view list (ALL_VIEWS / TAB_OF), so the tab switcher turned every view off and the new one never on. Registered now, and the Account page re-renders its content each time it opens. Sorry about that
 
