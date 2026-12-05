@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.7 (web preview — APK build follows later, in one go)
+- **Forced-update gate (owner's spec):** the app now checks a small `version.json` we control on the app's own site at startup (and whenever the app returns to the foreground). When we release a new version and raise `minVersion` in that file, every older install gets a full-screen message — in the user's language, with our custom wording — and **cannot use the app until they update**. The **Update now** button takes them to the address we set in the same file (wherever the app is published / the download link lives — changeable any time without touching the app). Today's file blocks nobody (`minVersion: 1.0`). A failed check (no internet) never locks anyone out. Note: the gate exists from v2.7 onward — installs older than that (including the current phone APK, v1.9) cannot be force-updated retroactively
+
 ## v2.6 (web preview — APK build follows later, in one go)
 - Login / Sign up is OUT of Settings: the More page now starts with its own **Account** entry (shows your email when signed in), opening a dedicated Account page — customers find it in one tap instead of digging through Settings. The login screen's Back button returns there too
 - Settings gains an **Appearance** card (owner's spec: language, mode, colour and the rest stay in Settings): app mode — System / Dark / Light — plus five accent colours (default teal-blue, violet, green, orange, rose) that recolour buttons, links and highlights everywhere; choices are saved on the device and sync with the account
