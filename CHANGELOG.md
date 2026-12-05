@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v1.5
+- Desktop/wide-screen layout fixed: header, chat area, message box and bottom tab bar now share one centered column (880px) with aligned edges — in browser "Desktop site" mode the bottom chat bar no longer sits misaligned with the rest of the app
+- Web version live on GitHub Pages: https://sofikulislam97.github.io/si-ai-chat/
+
 ## v1.4
 - Account mode activated with the owner's Firebase project: email/password and Google sign-in live, cloud sync of chats, projects, skills and keys via Firestore
 
