@@ -1,5 +1,10 @@
 # Changelog — SI AI Chat
 
+## v2.6 (web preview — APK build follows later, in one go)
+- Login / Sign up is OUT of Settings: the More page now starts with its own **Account** entry (shows your email when signed in), opening a dedicated Account page — customers find it in one tap instead of digging through Settings. The login screen's Back button returns there too
+- Settings gains an **Appearance** card (owner's spec: language, mode, colour and the rest stay in Settings): app mode — System / Dark / Light — plus five accent colours (default teal-blue, violet, green, orange, rose) that recolour buttons, links and highlights everywhere; choices are saved on the device and sync with the account
+- Small touch: the More menu rows now ease in with a soft rise animation
+
 ## v2.5 (web preview — APK build follows later, in one go)
 - The "SI" in the header wordmark now has a gentle living-gradient animation: the blue→violet gradient slowly flows back and forth across the letters (CSS-only, 4.5s ease, and it stops for users who prefer reduced motion)
 

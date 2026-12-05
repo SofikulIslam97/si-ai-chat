@@ -24,7 +24,7 @@
   --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:22px;
 }
 @media(prefers-color-scheme:dark){
-  :root{
+  html:not([data-theme="light"]){
     --bg:#0b1220; --surface:#111c2e; --surface2:#1a2a42; --surface3:#16233a;
     --ink:#f1f5f9; --ink2:#cbd5e1; --muted:#94a3b8; --muted2:#64748b;
     --line:#1e344d; --line2:#2a4562;
@@ -35,6 +35,46 @@
     --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --shadow-lg:0 4px 12px rgba(0,0,0,.35),0 16px 40px rgba(0,0,0,.3);
   }
 }
+html[data-theme="dark"]{
+  --bg:#0b1220; --surface:#111c2e; --surface2:#1a2a42; --surface3:#16233a;
+  --ink:#f1f5f9; --ink2:#cbd5e1; --muted:#94a3b8; --muted2:#64748b;
+  --line:#1e344d; --line2:#2a4562;
+  --accent:#2dd4bf; --accent-soft:#0f2e2a;
+  --danger:#f87171; --danger-soft:#2a1515; --warn:#fbbf24; --warn-soft:#2a2110; --warn-line:#554411;
+  --ok:#34d399; --off:#334155;
+  --user-bub:#0f766e; --ai-bub:#16233a;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --shadow-lg:0 4px 12px rgba(0,0,0,.35),0 16px 40px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+html[data-theme="dark"] a{color:#60a5fa}
+html[data-theme="dark"] .ctx-chip{background:#052e22;color:#6ee7b7;border-color:#065f46}
+html[data-theme="dark"] .status.on{background:#052e22;border-color:#065f46}
+html[data-theme="dark"] .nokey-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}
+html[data-theme="dark"] .import-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}
+html[data-theme="dark"] .paid-tag{background:#2a2110;color:#fbbf24;border-color:#554411}
+html[data-theme="dark"] .free-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}
+html[data-theme="dark"] .auth-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}
+html[data-theme="light"]{
+  --bg:#f4f7f9; --surface:#ffffff; --surface2:#eef3f6; --surface3:#f8fafc;
+  --ink:#0f1e2e; --ink2:#334155; --muted:#64748b; --muted2:#94a3b8;
+  --line:#e2e8f0; --line2:#cbd5e1;
+  --accent:#0e7490; --accent-soft:#e0f2f1;
+  --danger:#dc2626; --danger-soft:#fef2f2; --warn:#92400e; --warn-soft:#fffbeb; --warn-line:#fde68a;
+  --ok:#059669; --off:#cbd5e1;
+  --user-bub:#0f766e; --ai-bub:#fff;
+  --shadow-sm:0 1px 2px rgba(15,30,46,.05); --shadow:0 1px 3px rgba(15,30,46,.06),0 8px 24px rgba(15,30,46,.06); --shadow-lg:0 4px 12px rgba(15,30,46,.08),0 16px 40px rgba(15,30,46,.08);
+  color-scheme:light;
+}
+html[data-accent="violet"]{--teal:#7c3aed;--blue:#8b5cf6;--accent:#7c3aed}
+html[data-accent="green"]{--teal:#059669;--blue:#16a34a;--accent:#059669}
+html[data-accent="orange"]{--teal:#ea580c;--blue:#f59e0b;--accent:#c2410c}
+html[data-accent="rose"]{--teal:#e11d48;--blue:#db2777;--accent:#be123c}
+.accent-row{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.swatch{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--sw);cursor:pointer;padding:0;flex:0 0 auto}
+.swatch.active{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.menu-row{animation:cardIn .45s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.menu-row{animation:none}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -42,7 +82,7 @@ body.lang-bn{font-family:"Hind Siliguri","Inter",system-ui,sans-serif}
 body.lang-en{font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 button{font-family:inherit;cursor:pointer}
 a{color:var(--blue)}
-@media(prefers-color-scheme:dark){a{color:#60a5fa}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) a{color:#60a5fa}}
 header{flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:5}
 .logo-badge{width:58px;height:58px;flex:0 0 auto;border-radius:26%;overflow:hidden;box-shadow:0 4px 14px rgba(37,99,235,.35)}
 .logo-badge svg,.logo-badge img{width:100%;height:100%;display:block}
@@ -155,7 +195,7 @@ header .dots-btn{margin-left:-8px;border:0;box-shadow:none;background:transparen
 .ctx-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
 .ctx-chip.proj{background:var(--accent-soft);color:var(--accent);border-color:var(--teal)}
 .ctx-chip.gh{background:var(--surface2);color:var(--ink2);border-color:var(--line2)}
-@media(prefers-color-scheme:dark){.ctx-chip{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .ctx-chip{background:#052e22;color:#6ee7b7;border-color:#065f46}}
 .notice{margin:10px 16px 0;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;display:none}
 .notice.show{display:block}
 .notice button{margin-top:8px;border:0;border-radius:9px;background:var(--ink);color:var(--surface);font-weight:700;font-size:13px;padding:8px 12px}
@@ -231,7 +271,7 @@ header .dots-btn{margin-left:-8px;border:0;box-shadow:none;background:transparen
 .status{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;white-space:nowrap}
 .status .dot{width:7px;height:7px;border-radius:50%;background:var(--off)}
 .status.on{color:var(--ok);background:#ecfdf5;border-color:#a7f3d0}
-@media(prefers-color-scheme:dark){.status.on{background:#052e22;border-color:#065f46}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .status.on{background:#052e22;border-color:#065f46}}
 .status.on .dot{background:var(--ok)}
 .field{margin-top:12px}
 .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -248,7 +288,7 @@ body.lang-bn .field label{text-transform:none;letter-spacing:0;font-size:13px}
 .test-result{font-size:13px;font-weight:700}
 .test-result.ok{color:var(--ok)}.test-result.bad{color:var(--danger)}
 .nokey-tag{display:inline-block;font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:3px 8px;margin-top:6px}
-@media(prefers-color-scheme:dark){.nokey-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .nokey-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}}
 .chain-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px}
 .chain-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .chain-row .c-name{flex:1 1 auto;font-weight:600;font-size:14.5px;min-width:0}
@@ -321,15 +361,15 @@ body.lang-bn .menu-row{text-align:left}
 .import-msg.show{display:block}
 .import-msg.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
 .import-msg.err{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger)}
-@media(prefers-color-scheme:dark){.import-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .import-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}}
 .prov-tabs{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
 .prov-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;padding:11px 8px;border-radius:10px;line-height:1.2}
 .prov-tabs button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
 .prov-tabs button .cnt{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
 .paid-tag{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:3px 8px;margin-top:6px;margin-right:6px}
-@media(prefers-color-scheme:dark){.paid-tag{background:#2a2110;color:#fbbf24;border-color:#554411}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .paid-tag{background:#2a2110;color:#fbbf24;border-color:#554411}}
 .free-tag{display:inline-block;font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:3px 8px;margin-top:6px}
-@media(prefers-color-scheme:dark){.free-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .free-tag{background:#052e22;color:#6ee7b7;border-color:#065f46}}
 .custom-card{border:1.5px dashed var(--line2);background:var(--surface3)}
 .summary-dual{display:flex;gap:18px;flex-wrap:wrap}
 .summary-dual .lbl{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
@@ -355,7 +395,7 @@ body.lang-bn .menu-row{text-align:left}
 .auth-msg.show{display:block}
 .auth-msg.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
 .auth-msg.err{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger)}
-@media(prefers-color-scheme:dark){.auth-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .auth-msg.ok{background:#052e22;color:#6ee7b7;border-color:#065f46}}
 .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:12px;font-weight:700;font-size:14.5px;padding:12px 14px;box-shadow:var(--shadow-sm)}
 .google-btn svg{width:20px;height:20px;flex:0 0 auto}
 .auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted2);font-size:12px;font-weight:700;margin:16px 0}
@@ -473,6 +513,7 @@ body.lang-bn .menu-row{text-align:left}
   <section class="view" id="view-more">
     <div class="scroll">
       <div class="page-head"><h2 data-i18n="moreTitle">More</h2></div>
+      <button class="menu-row" type="button" data-goto="account"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreAccount">Account</span><span class="m-sub" style="display:block" data-i18n="moreAccountSub" id="moreAccountSub">Log in or sign up — sync your chats and keys</span></span><span class="chev">›</span></button>
       <button class="menu-row" type="button" data-goto="providers"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreProviders">Providers / API Keys</span><span class="m-sub" style="display:block" data-i18n="moreProvidersSub">Add your free API keys for 14 providers</span></span><span class="chev">›</span></button>
       <button class="menu-row" type="button" data-goto="chain"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreChain">Fallback chain</span><span class="m-sub" style="display:block" data-i18n="moreChainSub">Choose the order providers are tried in Auto mode</span></span><span class="chev">›</span></button>
       <button class="menu-row" type="button" data-goto="settings"><span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="m-main"><span class="m-title" data-i18n="moreSettings">Settings &amp; About</span><span class="m-sub" style="display:block" data-i18n="moreSettingsSub">Language, erase keys, about this app</span></span><span class="chev">›</span></button>
@@ -505,20 +546,30 @@ body.lang-bn .menu-row{text-align:left}
   <section class="view" id="view-settings">
     <div class="scroll">
       <button class="back-btn" type="button" data-goto="more">← <span data-i18n="back">Back</span></button>
-      <div class="set-card" id="accountCard">
-        <h2 data-i18n="accountTitle">Account</h2>
-        <div id="accountBody"></div>
-      </div>
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.5</span>
+        <span class="ver" data-i18n="version">Version 2.6</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
         <h2 data-i18n="languageTitle">Language / ভাষা</h2>
         <p class="hint" style="margin:0" data-i18n="languageHint">Choose the app language. Your choice is saved on this device.</p>
         <div class="lang-set"><button type="button" data-setlang="en">English</button><button type="button" data-setlang="bn">বাংলা</button></div>
+      </div>
+      <div class="set-card">
+        <h2 data-i18n="appearanceTitle">Appearance</h2>
+        <p class="hint" style="margin:0" data-i18n="themeHint">App mode — follow the phone, or fix it to dark or light.</p>
+        <div class="lang-set"><button type="button" data-settheme="system" data-i18n="themeSystem">System</button><button type="button" data-settheme="dark" data-i18n="themeDark">Dark</button><button type="button" data-settheme="light" data-i18n="themeLight">Light</button></div>
+        <p class="hint" style="margin:14px 0 0" data-i18n="accentTitle">Accent colour</p>
+        <div class="accent-row">
+          <button type="button" class="swatch" data-setaccent="default" style="--sw:linear-gradient(135deg,#0d9488,#2563eb)" aria-label="Default"></button>
+          <button type="button" class="swatch" data-setaccent="violet" style="--sw:linear-gradient(135deg,#7c3aed,#8b5cf6)" aria-label="Violet"></button>
+          <button type="button" class="swatch" data-setaccent="green" style="--sw:linear-gradient(135deg,#059669,#16a34a)" aria-label="Green"></button>
+          <button type="button" class="swatch" data-setaccent="orange" style="--sw:linear-gradient(135deg,#ea580c,#f59e0b)" aria-label="Orange"></button>
+          <button type="button" class="swatch" data-setaccent="rose" style="--sw:linear-gradient(135deg,#e11d48,#db2777)" aria-label="Rose"></button>
+        </div>
+        <p class="hint" style="margin:10px 0 0" data-i18n="accentHint">Changes buttons, links and highlights across the app.</p>
       </div>
       <div class="set-card"><h2 data-i18n="howTitle">How it works</h2><p class="hint" style="margin:0" data-i18n="howText">This app has no server of its own. Your keys and chat history stay only in this browser (localStorage). When you send a message, it goes directly to the AI provider you selected — no one in between can see it.</p></div>
       <div class="set-card"><h2 data-i18n="eraseKeysTitle">Erase all keys</h2><p class="hint" style="margin:0" data-i18n="eraseKeysText">All provider keys will be removed from this device. You'll need to add them again later.</p><button class="danger-btn" id="eraseKeysBtn" type="button" data-i18n="eraseKeysBtn">Erase all keys</button></div>
@@ -527,9 +578,19 @@ body.lang-bn .menu-row{text-align:left}
     </div>
   </section>
 
+  <section class="view" id="view-account">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="more">← <span data-i18n="back">Back</span></button>
+      <div class="set-card" id="accountCard">
+        <h2 data-i18n="accountTitle">Account</h2>
+        <div id="accountBody"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-auth">
     <div class="scroll">
-      <button class="back-btn" type="button" data-goto="settings">← <span data-i18n="back">Back</span></button>
+      <button class="back-btn" type="button" data-goto="account">← <span data-i18n="back">Back</span></button>
       <div class="page-head"><h2 data-i18n="authTitle">Account</h2><p data-i18n="authHint">Log in to save everything to the cloud. After reinstalling the app, log in again and all your chats, projects, skills and keys come back.</p></div>
       <div class="auth-msg" id="authMsg" role="status"></div>
       <button type="button" class="google-btn" id="googleBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span data-i18n="googleBtn">Sign in with Google</span></button>
@@ -604,7 +665,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.5", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.6", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -650,7 +711,9 @@ en:{
   soonExplainer:"Facebook, Instagram, YouTube, Gmail and TikTok connections need each company's official developer approval and a secure sign-in flow — so they are not faked here. They will arrive in a later step, done properly.",
   moreTitle:"More", moreProviders:"Providers / API Keys", moreProvidersSub:"Free and paid providers — two separate lists",
   moreChain:"Fallback chain", moreChainSub:"Choose the order providers are tried in Auto mode",
-  moreSettings:"Settings & About", moreSettingsSub:"Language, erase keys, about this app",
+  moreSettings:"Settings & About", moreSettingsSub:"Language, appearance, erase keys, about this app",
+  moreAccount:"Account", moreAccountSub:"Log in or sign up — sync your chats and keys",
+  appearanceTitle:"Appearance", themeHint:"App mode — follow the phone, or fix it to dark or light.", themeSystem:"System", themeDark:"Dark", themeLight:"Light", accentTitle:"Accent colour", accentHint:"Changes buttons, links and highlights across the app.",
   activeSkillsLabel:"Active skills",
   freeTab:"Free", paidTab:"Paid", freeConnected:"Free connected", paidConnected:"Paid connected",
   paidNote:"This provider charges per use — the key needs balance.",
@@ -687,7 +750,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.৫", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.৬", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -733,7 +796,9 @@ bn:{
   soonExplainer:"Facebook, Instagram, YouTube, Gmail আর TikTok-এর সংযোগের জন্য প্রতিটা কোম্পানির অফিসিয়াল ডেভেলপার অনুমোদন আর নিরাপদ সাইন-ইন পদ্ধতি লাগে — তাই এখানে সেগুলো ভুয়া করে দেখানো হয়নি। পরের ধাপে ঠিকমতো করেই আসবে।",
   moreTitle:"আরও", moreProviders:"প্রোভাইডার / API Keys", moreProvidersSub:"ফ্রি ও পেইড প্রোভাইডার — দুটো আলাদা লিস্ট",
   moreChain:"ফলব্যাক চেইন", moreChainSub:"অটো মোডে কোন প্রোভাইডার আগে চেষ্টা হবে, সেই ক্রম",
-  moreSettings:"সেটিংস ও পরিচিতি", moreSettingsSub:"ভাষা, key মোছা, অ্যাপ সম্পর্কে",
+  moreSettings:"সেটিংস ও পরিচিতি", moreSettingsSub:"ভাষা, চেহারা, key মোছা, অ্যাপ সম্পর্কে",
+  moreAccount:"অ্যাকাউন্ট", moreAccountSub:"লগইন বা সাইন আপ — চ্যাট আর key সিঙ্ক করুন",
+  appearanceTitle:"চেহারা", themeHint:"অ্যাপের মোড — ফোনের সাথে মিলিয়ে চলবে, অথবা ডার্ক/লাইট নির্দিষ্ট করে দিন।", themeSystem:"সিস্টেম", themeDark:"ডার্ক", themeLight:"লাইট", accentTitle:"অ্যাকসেন্ট রং", accentHint:"অ্যাপজুড়ে বোতাম, লিংক আর হাইলাইটের রং বদলাবে।",
   activeSkillsLabel:"চালু স্কিল",
   freeTab:"ফ্রি / Free", paidTab:"পেইড / Paid", freeConnected:"ফ্রি যুক্ত", paidConnected:"পেইড যুক্ত",
   paidNote:"এই প্রোভাইডারে ব্যবহার অনুযায়ী টাকা কাটে — key-তে ব্যালেন্স থাকতে হয়।",
@@ -802,9 +867,9 @@ var PAID_IDS=PAID_PROVIDERS.map(function(p){return p.id;});
 var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","opencode","cloudflare","pollinations","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
 var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply in Bengali). Keep answers clear and useful.";
 
-var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1"};
+var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",theme:"si_theme_v1",accent:"si_accent_v1"};
 function loadJSON(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
-var SYNC_KEYS=["fac_keys_v1","fac_models_v1","fac_chain_v1","fac_mode_v1","si_projects_v1","si_threads_v1","si_active_thread_v1","si_skills_v1","si_github_v1","si_custom_providers_v1","si_model_sel_v1"];
+var SYNC_KEYS=["fac_keys_v1","fac_models_v1","fac_chain_v1","fac_mode_v1","si_projects_v1","si_threads_v1","si_active_thread_v1","si_skills_v1","si_github_v1","si_custom_providers_v1","si_model_sel_v1","si_theme_v1","si_accent_v1"];
 function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} if(SYNC_KEYS.indexOf(k)>-1 && typeof scheduleCloudSync==="function") scheduleCloudSync(); }
 var customProviders=loadJSON(LS.custom,[]);
 if(!Array.isArray(customProviders)) customProviders=[];
@@ -820,6 +885,17 @@ PROVIDERS.forEach(function(p){if(chain.indexOf(p.id)===-1)chain.push(p.id);});
 chain=chain.filter(function(id,i){ var known=PROVIDERS.some(function(p){return p.id===id;}); return known&&chain.indexOf(id)===i; });
 var mode=loadJSON(LS.mode,"auto"), sending=false;
 var modelSel=loadJSON(LS.modelSel,null);
+var themeSel=loadJSON(LS.theme,"system"), accentSel=loadJSON(LS.accent,"default");
+function applyAppearance(){
+  var de=document.documentElement;
+  if(themeSel&&themeSel!=="system") de.setAttribute("data-theme",themeSel); else de.removeAttribute("data-theme");
+  if(accentSel&&accentSel!=="default") de.setAttribute("data-accent",accentSel); else de.removeAttribute("data-accent");
+  document.querySelectorAll("[data-settheme]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-settheme")===themeSel); });
+  document.querySelectorAll("[data-setaccent]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-setaccent")===accentSel); });
+}
+document.querySelectorAll("[data-settheme]").forEach(function(b){ b.addEventListener("click", function(){ themeSel=b.getAttribute("data-settheme"); saveJSON(LS.theme,themeSel); applyAppearance(); }); });
+document.querySelectorAll("[data-setaccent]").forEach(function(b){ b.addEventListener("click", function(){ accentSel=b.getAttribute("data-setaccent"); saveJSON(LS.accent,accentSel); applyAppearance(); }); });
+applyAppearance();
 function byId(id){for(var i=0;i<PROVIDERS.length;i++)if(PROVIDERS[i].id===id)return PROVIDERS[i];return null;}
 function getModel(p){return models[p.id]||p.defaultModel;}
 function isConnected(p){if(p.noKey)return true;if(!keys[p.id])return false;if(p.type==="cloudflare")return !!keys["cloudflare_account"];return true;}
@@ -1766,6 +1842,7 @@ function renderAccount(){
     if(syncTimer){ clearTimeout(syncTimer); syncTimer=null; }
     authSession=null; saveAuthSession(); syncStatus="idle"; accountNote=""; renderAccount();
   });
+  var mr=document.getElementById("moreAccountSub"); if(mr){ mr.textContent=logged?(authSession.email||t("moreAccountSub")):t("moreAccountSub"); }
 }
 function showAuthMsg(text, isErr){
   var el=document.getElementById("authMsg"); if(!el) return;
