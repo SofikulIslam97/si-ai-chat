@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.12 (web preview — APK build follows later, in one go)
+- **Admin lists as tabs (owner's request):** the Free and Pro user lists are now two switchable tabs — tap **Free users** to see the free accounts, tap **Pro users** to see the Pro accounts (before, both lists were stacked in one scroll)
+- **Plan on the More page:** the Account row now shows the signed-in user's plan right after their email (e.g. "email · Free" / "email · Pro"), matching the plan box on the Account page
+
 ## v2.11 (web preview — APK build follows later, in one go)
 - **User lists in the Admin panel (owner's request):** the panel now shows **Free users** and **Pro users** as two separate lists — each person with email + user ID and a one-tap **Make Pro** / **Remove Pro** button (no more copying UIDs by hand; the manual paste box stays as a backup). This works through a small `registry` collection: each signed-in user's app quietly registers their own email + ID there (existing users appear after they open this version once; new sign-ups appear automatically). Needs one more Firebase rules addition from the owner (the `registry` block — owner can read all entries, each user can write only their own)
 

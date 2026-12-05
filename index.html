@@ -564,7 +564,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.11</span>
+        <span class="ver" data-i18n="version">Version 2.12</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -683,7 +683,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.11";
+var APP_VERSION="2.12";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -703,7 +703,7 @@ document.addEventListener("visibilitychange", function(){ if(!document.hidden) c
 var ADMIN_UID="2mFodqgkiLN0oZ8pmJu9mVvOUaO2";
 var AD_BANNER_KEY="329e646bc950672852a2c3b4e909d2e6";
 var AD_SOCIAL_SRC="https://bauval.org/14/0b2c3ba9832b50c0d2b25d02f1172324";
-var adsCfg=null, adsCfgLoaded=false, adsStarted=false;
+var adsCfg=null, adsCfgLoaded=false, adsStarted=false, adminListTab="free";
 function isAdmin(){ return isLoggedIn() && authSession.localId===ADMIN_UID; }
 function adsConfigUrl(){ return "https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(FIREBASE_CONFIG.projectId)+"/databases/(default)/documents/config/ads"; }
 function fetchAdsConfig(){
@@ -785,12 +785,15 @@ function renderAdmin(){
     h+='<div class="switch-row"><div><div style="font-weight:700">'+esc(t("adsToggleTitle"))+'</div><div class="hint" style="margin:2px 0 0">'+esc(t("adsToggleHint"))+'</div></div><button type="button" class="plain-btn" id="adsToggleBtn">'+(adsCfg.enabled?esc(t("onWord")):esc(t("offWord")))+'</button></div>';
     h+='<h3 style="margin:18px 0 4px;font-size:15px">'+esc(t("noAdsTitle"))+'</h3><p class="hint" style="margin:0">'+esc(t("noAdsHint"))+'</p>';
     h+='<div class="key-row" style="margin-top:10px"><input type="text" id="noAdsInput" placeholder="'+esc(t("noAdsPh"))+'"/><button type="button" class="plain-btn" id="noAdsAddBtn">'+esc(t("addBtn"))+'</button></div>';
-    h+='<h3 style="margin:20px 0 6px;font-size:15px">'+esc(t("freeUsersTitle"))+'</h3><div id="regFreeList" style="display:grid;gap:8px"><p class="hint" style="margin:0">'+esc(t("adminLoading"))+'</p></div>';
-    h+='<h3 style="margin:18px 0 6px;font-size:15px">'+esc(t("proUsersTitle"))+'</h3><div id="regProList" style="display:grid;gap:8px"><p class="hint" style="margin:0">'+esc(t("adminLoading"))+'</p></div>';
+    h+='<div class="lang-set" style="margin-top:20px"><button type="button" id="tabFreeUsers" class="'+(adminListTab==="pro"?"":"on")+'">'+esc(t("freeUsersTitle"))+'</button><button type="button" id="tabProUsers" class="'+(adminListTab==="pro"?"on":"")+'">'+esc(t("proUsersTitle"))+'</button></div>';
+    h+='<div id="regFreeList" style="display:'+(adminListTab==="pro"?"none":"grid")+';gap:8px;margin-top:10px"><p class="hint" style="margin:0">'+esc(t("adminLoading"))+'</p></div>';
+    h+='<div id="regProList" style="display:'+(adminListTab==="pro"?"grid":"none")+';gap:8px;margin-top:10px"><p class="hint" style="margin:0">'+esc(t("adminLoading"))+'</p></div>';
     h+='<p class="hint" id="adminMsg" style="margin:10px 0 0"></p>';
     box.innerHTML=h;
     var tb=document.getElementById("adsToggleBtn"); if(tb) tb.addEventListener("click", function(){ adsCfg.enabled=!adsCfg.enabled; persist(); });
     var ab=document.getElementById("noAdsAddBtn"); if(ab) ab.addEventListener("click", function(){ var inp=document.getElementById("noAdsInput"); var v=inp?(inp.value||"").trim():""; if(v&&adsCfg.noAds.indexOf(v)<0){ adsCfg.noAds.push(v); persist(); } });
+    var tf=document.getElementById("tabFreeUsers"); if(tf) tf.addEventListener("click", function(){ adminListTab="free"; draw(); });
+    var tp=document.getElementById("tabProUsers"); if(tp) tp.addEventListener("click", function(){ adminListTab="pro"; draw(); });
     loadRegistryLists(persist);
   };
   if(adsCfgLoaded) draw(); else fetchAdsConfig().then(function(){ draw(); });
@@ -813,7 +816,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.11", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.12", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -900,7 +903,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.১১", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.১২", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -2000,7 +2003,7 @@ function renderAccount(){
     if(syncTimer){ clearTimeout(syncTimer); syncTimer=null; }
     authSession=null; saveAuthSession(); syncStatus="idle"; accountNote=""; renderAccount();
   });
-  var mr=document.getElementById("moreAccountSub"); if(mr){ mr.textContent=logged?(authSession.email||t("moreAccountSub")):t("moreAccountSub"); }
+  var mr=document.getElementById("moreAccountSub"); if(mr){ var mt=logged?(authSession.email||t("moreAccountSub")):t("moreAccountSub"); if(logged&&adsCfgLoaded&&adsCfg) mt+=" · "+(adsCfg.noAds.indexOf(authSession.localId)>-1?"Pro":"Free"); mr.textContent=mt; }
   var ar=document.getElementById("adminRow"); if(ar) ar.style.display=isAdmin()?"":"none";
   if(logged && typeof registerSelf==="function") registerSelf();
   if(adsCfgLoaded) applyAds();
