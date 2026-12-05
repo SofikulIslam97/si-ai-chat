@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v1.7
+- New official logo (owner-supplied artwork): replaces the old drawn SI badge everywhere — app header, empty states, About screen, browser favicon, and the Android launcher icon
+
 ## v1.6
 - Header simplified: only the logo and app name at the top, shown bigger — the language switch and connected-count chip were removed from the header
 - Language now lives only in Settings (More → Settings & About → Language), where it already had a full English/বাংলা chooser
