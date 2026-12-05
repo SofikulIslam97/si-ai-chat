@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v1.9
+- Chat history moved out of the big dropdown row into a ⋮ (three-dot) menu at the top of the chat — the chat screen is cleaner
+- The ⋮ menu also has: rename the current chat, and delete the current chat (two-tap confirm)
+
 ## v1.8
 - Chat box now has an attach (📎) button: File (any type), Photo, Video and Camera options, plus a microphone button for voice typing
 - Photos/camera images are really sent to the AI (vision) — Gemini and other vision models can see them; text files (.txt, .md, .json, .csv, code…) are read and sent as text; other files (video, PDF, zip…) are attached with their name/type noted to the AI, which will honestly say it cannot open those
