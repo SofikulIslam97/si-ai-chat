@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v1.4
+- Account mode activated with the owner's Firebase project: email/password and Google sign-in live, cloud sync of chats, projects, skills and keys via Firestore
+
 ## v1.3
 - Dual mode added: Guest mode + Account mode (Firebase email/password & Google sign-in, cloud sync of chats, projects, skills and keys; account activates when the owner's Firebase config is added)
 
