@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.2 (web preview — APK build follows later, in one go)
+- Header layout (owner's spec): the ⋮ three-dot stays in the left corner exactly as it was; the big "+ New chat" button under the header is gone — new chat is now a small pencil icon in the right corner of the header, at the end of the logo/name row (the sidebar keeps its own New chat button too)
+
 ## v2.1 (web preview — APK build follows later, in one go)
 - Chat box rebuilt like the reference layout: one rounded box with a big, full-width writing area on top (borderless, roomy, grows up to 150px) and a neat control row inside the bottom — attach, model pill, mic, send. The old single-row layout squeezed the writing area into a tall narrow strip once the model pill was added; that is fixed
 

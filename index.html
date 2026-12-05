@@ -71,8 +71,6 @@ nav.tabbar button{flex:1 1 0;background:none;border:0;color:var(--muted);padding
 nav.tabbar button svg{width:22px;height:22px}
 nav.tabbar button.active{color:var(--teal)}
 nav.tabbar button.active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--blue))}
-.chat-tools{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:12px 16px 4px}
-.chat-tools select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 12px;font-size:13.5px;font-family:inherit;font-weight:600;box-shadow:var(--shadow-sm)}
 .newchat-btn{flex:0 0 auto;border:0;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;font-size:13.5px;padding:10px 14px;box-shadow:0 4px 12px rgba(37,99,235,.25)}
 .thread-bar{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:8px 16px 0}
 .thread-bar select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface3);color:var(--ink);padding:9px 11px;font-size:13px;font-family:inherit;font-weight:600}
@@ -373,12 +371,10 @@ body.lang-bn .menu-row{text-align:left}
   <div class="titles">
     <h1>SI <span>AI Chat</span></h1>
   </div>
+  <button class="dots-btn" id="headerNewChat" type="button" aria-label="New chat" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
 </header>
 <main>
   <section class="view active" id="view-chat">
-    <div class="chat-tools">
-      <button class="newchat-btn" id="newChatBtn" type="button" data-i18n="newChat">+ New chat</button>
-    </div>
     <div class="notice" id="noKeyNotice">
       <span data-i18n="noKeyNotice">You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.</span>
       <br/><button type="button" id="goProvidersBtn" data-i18n="goProviders">Go to Providers</button>
@@ -514,7 +510,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.1</span>
+        <span class="ver" data-i18n="version">Version 2.2</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -606,7 +602,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.1", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.2", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -689,7 +685,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.১", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.২", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -1592,7 +1588,7 @@ if(micBtn) micBtn.addEventListener("click", startVoice);
 inputEl.addEventListener("keydown", function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendMessage(); } });
 function autoGrow(){ inputEl.style.height="auto"; inputEl.style.height=Math.min(Math.max(inputEl.scrollHeight,56),150)+"px"; }
 inputEl.addEventListener("input", autoGrow);
-document.getElementById("newChatBtn").addEventListener("click", function(){ var th=getActiveThread(); createThread(th?th.projectId:null); renderThreadBar(); renderChat(); inputEl.focus(); });
+document.getElementById("headerNewChat").addEventListener("click", function(){ var th=getActiveThread(); createThread(th?th.projectId:null); showTab("chat"); renderThreadBar(); renderChat(); inputEl.focus(); });
 
 /* Settings */
 function armButton(btn,labelKey,action){
