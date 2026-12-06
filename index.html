@@ -566,7 +566,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.15</span>
+        <span class="ver" data-i18n="version">Version 2.16</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -685,7 +685,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.15";
+var APP_VERSION="2.16";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -818,7 +818,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.15", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.16", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -905,7 +905,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.১৫", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.১৬", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -1598,6 +1598,53 @@ moonshot:[["moonshot-v1-8k","Moonshot v1 8K",8000],["moonshot-v1-32k","Moonshot 
 };
 function fmtCtx(n){ if(!n) return "\u2014"; if(n>=1000) return Math.floor(n/1000)+"K"; return ""+n; }
 function catalogEntry(pid,mid){ var c=MODEL_CATALOG[pid]||[]; for(var i=0;i<c.length;i++) if(c[i][0]===mid) return c[i]; return null; }
+/* Live model catalog from models.dev — the same public catalog OpenCode uses.
+   Refreshes picker model names + context sizes in the background every 3 days;
+   the built-in lists above stay as the offline fallback. Providers not mapped
+   here (GitHub Models, Pollinations) keep their built-in lists. */
+var MD_MAP={gemini:"google",groq:"groq",openrouter:"openrouter",mistral:"mistral",cerebras:"cerebras",cohere:"cohere",nvidia:"nvidia",huggingface:"huggingface",cloudflare:"cloudflare-workers-ai",sambanova:"sambanova",zhipu:"zhipuai",opencode:"opencode",openai:"openai",anthropic:"anthropic",deepseek:"deepseek",xai:"xai",perplexity:"perplexity",together:"togetherai",fireworks:"fireworks-ai",moonshot:"moonshotai"};
+var MD_CACHE_KEY="si_mdcat_v1";
+function mdSlim(data){
+  var out={};
+  Object.keys(MD_MAP).forEach(function(pid){
+    var prov=data[MD_MAP[pid]]; if(!prov||!prov.models) return;
+    var rows=[];
+    Object.keys(prov.models).forEach(function(mid){
+      var m=prov.models[mid]; if(!m) return;
+      var outs=(m.modalities&&m.modalities.output)||[];
+      if(outs.indexOf("text")<0) return;
+      if(/embedding|rerank|moderation|whisper|transcri|speech|tts|deep-research|detection/i.test(mid)) return;
+      rows.push([mid, m.name||mid, (m.limit&&m.limit.context)||null]);
+    });
+    rows.sort(function(a,b){
+      var fa=/:free$|-free$/i.test(a[0])?0:1, fb=/:free$|-free$/i.test(b[0])?0:1;
+      if(fa!==fb) return fa-fb;
+      return a[1].toLowerCase()<b[1].toLowerCase()?-1:1;
+    });
+    if(rows.length) out[pid]=rows.slice(0,400);
+  });
+  return out;
+}
+function mdApply(cat){
+  if(!cat) return;
+  Object.keys(cat).forEach(function(pid){ if(cat[pid]&&cat[pid].length) MODEL_CATALOG[pid]=cat[pid]; });
+  renderModelPill();
+  var sh=document.getElementById("modelSheet");
+  if(sh&&sh.classList.contains("open")) renderModelList(document.getElementById("modelSearch").value);
+}
+function loadMdCatalog(){
+  try{
+    var raw=localStorage.getItem(MD_CACHE_KEY);
+    if(raw){ var c=JSON.parse(raw); if(c&&c.cat) mdApply(c.cat); if(c&&c.at&&Date.now()-c.at<259200000) return; }
+  }catch(e){}
+  if(navigator&&navigator.onLine===false) return;
+  fetch("https://models.dev/api.json").then(function(r){ return r.ok?r.json():null; }).then(function(data){
+    if(!data) return;
+    var cat=mdSlim(data); if(!Object.keys(cat).length) return;
+    mdApply(cat);
+    try{ localStorage.setItem(MD_CACHE_KEY, JSON.stringify({at:Date.now(), cat:cat})); }catch(e){}
+  }).catch(function(){});
+}
 function setModelSel(sel){
   modelSel=sel; saveJSON(LS.modelSel, modelSel);
   mode=sel?sel.pid:"auto"; saveJSON(LS.mode, mode);
@@ -1664,6 +1711,7 @@ document.getElementById("modelOverlay").addEventListener("click", closeModelShee
 document.getElementById("modelSheetClose").addEventListener("click", closeModelSheet);
 document.getElementById("modelSearch").addEventListener("input", function(){ renderModelList(this.value); });
 renderModelPill();
+loadMdCatalog();
 function renderCtxChips(){
   var box=document.getElementById("ctxChips"); if(!box) return;
   var html="";

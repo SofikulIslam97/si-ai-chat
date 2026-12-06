@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.16 (web preview — APK build follows later, in one go)
+- **Live model catalog (models.dev):** the model picker now refreshes its model names and context sizes from **models.dev** — the same public catalog OpenCode uses — in the background every 3 days, for 20 of the providers (GitHub Models and Pollinations keep their built-in lists). New models appear on their own and removed models stop being offered, so a provider retiring a model (like OpenRouter did in v2.15) no longer needs an app update to fix the picker. The built-in lists remain as the offline fallback, free models are listed first where a provider marks them, and your own typed/saved model always stays selectable
+
 ## v2.15 (web preview — APK build follows later, in one go)
 - **Fix — OpenRouter Test failed with HTTP 404:** OpenRouter has removed the app's old free models (Llama 3.3 70B :free, DeepSeek V3 :free, DeepSeek R1 :free — verified against OpenRouter's live model list, which now has only 12 free models). Defaults and the model-picker catalog now use models that exist today: **Gemma 4 31B (Free)** as default, **Nemotron 3.5 Lightning (Free)** as fallback, plus Gemma 4 26B and Nemotron 3 Ultra in the picker. Note: a model name you typed yourself in a provider card stays as typed — if your OpenRouter card still shows the old Llama name, replace it with the new default
 
