@@ -76,8 +76,10 @@ provider selection + automatic FREE fallback **within the same capability only**
   transcribes attached files and honestly declines creation requests (still no free
   browser route). Normal chat additionally auto-routes by intent (attachments first, then
   keyword rules for video/image/translation), with a small routed note on the reply;
-  a manually selected mode always wins. The v3.0 studio pages remain in the code but are
-  no longer routed to (Utilities tools page unchanged).
+  a manually selected mode always wins. The v3.0 studio pages remain fully reachable
+  alongside: the Image/Audio/Documents/Translate category pages carry an "Open as a
+  separate tool" button opening the classic studio view (Utilities rows open the tools
+  page directly, as before).
 - Still honestly unavailable: video generation (all real services are paid-credit based,
   no free browser API) and true autonomous agents (need to run programs/browse, beyond a
   web app). Voice cloning, music generation, background removal, OCR, Excel/PowerPoint
