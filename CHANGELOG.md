@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.22 (web preview — APK build follows later, in one go)
+- **More detailed, better-organised answers:** the built-in instruction now tells every model that when a question calls for detail (like "what can you do" or "explain in detail") it should give a complete answer organised into clear sections with headings and bullet lists instead of a short summary — while short questions still get short answers
+- **Share and Listen buttons on every reply**, next to the existing Copy button: **Share** sends the answer through the phone's share sheet (or copies it if sharing isn't available), and **Listen** reads the answer aloud with the phone's free built-in voice in the app's language (tap again to stop)
+
 ## v2.21 (web preview — APK build follows later, in one go)
 - **Faster failover:** if a provider produces no answer within 15 seconds, the app now leaves it and moves straight to the next provider — it no longer waits out the full timeout, and it no longer retries the same slow provider a second way (this was the "33 seconds on one provider" problem)
 - **Cleaner language in answers:** the built-in instruction to every model is now strict — reply only in the user's language and script, never mix in fragments of other languages, never invent broken mixed words. Also, OpenRouter's free Nemotron Lightning model (the one that mixed Russian/Korean/Kannada words into Bengali answers) is removed from the automatic fallback path, and if it was saved as your OpenRouter model it is switched back to Gemma automatically. Honest note: a weak free model can still slip occasionally — this reduces it, it cannot guarantee it never happens
