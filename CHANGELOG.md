@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.19 (web preview — APK build follows later, in one go)
+- **You can now see what the app is doing while you wait:** the "Thinking" bubble shows live progress — which provider it is trying (e.g. "Trying OpenRouter (2/5)") and how many seconds have passed — instead of a silent spinner
+- **No more endless waiting:** each provider attempt in Auto mode now has a 25-second limit (90 seconds when a single model is pinned). A slow provider (for example AI Horde's queue) can no longer block the whole chain forever — the app moves on, and the reply note / error message now says "timed out" for that provider
+
 ## v2.18 (web preview — APK build follows later, in one go)
 - **Two new keyless providers — OVH AI Endpoints and AI Horde** (both verified live before adding): no account, no key, ready to use like Pollinations, and both join the Auto fallback chain automatically (existing users included). **OVH** runs real hosted models (GPT-OSS 120B, Llama 3.3 70B, Mistral…) with a low anonymous limit (~2 requests/minute), so it can occasionally be busy. **AI Horde** is a community service run by volunteers — replies can be slow and quality varies; its card carries a "don't send private information" note. Their model lists are picked up by the same per-key discovery as every other provider
 - **Parallel was checked and NOT added:** in FreeLLMAPI it is a web-search tool, not a chat model provider (verified in FreeLLMAPI's own source — it is a search-only provider), so it cannot answer chats

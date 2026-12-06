@@ -302,6 +302,7 @@ body.lang-bn .field label{text-transform:none;letter-spacing:0;font-size:13px}
 .model-pick-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--ink);padding:10px 12px;cursor:pointer}
 .model-pick-btn .mpb-name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .model-pick-btn .mpb-sub{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.typing-status{margin-top:5px;font-size:12px;color:var(--muted);font-weight:600;min-height:14px}
 .test-btn:disabled{opacity:.55}
 .get-key{font-size:13px;font-weight:600;text-decoration:none;padding:6px 0}
 .test-result{font-size:13px;font-weight:700}
@@ -569,7 +570,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.18</span>
+        <span class="ver" data-i18n="version">Version 2.19</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -688,7 +689,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.18";
+var APP_VERSION="2.19";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -821,7 +822,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.18", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.19", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -837,7 +838,7 @@ en:{
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
   thinking:"Thinking", answeredBy:"Answered by", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
-  limitEnded:"limit reached", failedWord:"failed", failoverSuffix:" — so this reply came from ",
+  limitEnded:"limit reached", failedWord:"failed", timeoutWord:"timed out", timeoutSuffix:" (timed out)", tryingPrefix:"Trying ", secSuffix:"s", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
   limitSuffix:" (limit reached)", keyWrongSuffix:" (wrong key / no permission)",
@@ -908,7 +909,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.১৮", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.১৯", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -924,7 +925,7 @@ bn:{
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
   thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
-  limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", failoverSuffix:" — তাই ",
+  limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", timeoutWord:" সময় শেষ", timeoutSuffix:" (সময় শেষ)", tryingPrefix:"চেষ্টা চলছে: ", secSuffix:" সেকেন্ড", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
   limitSuffix:" (সীমা শেষ)", keyWrongSuffix:" (key ভুল/অনুমতি নেই)",
@@ -1235,6 +1236,7 @@ function buildCustomForm(){
 
 /* API */
 function httpError(s){ var e=new Error("HTTP "+s); e.status=s; return e; }
+function withTimeout(promise,ms){ return Promise.race([promise, new Promise(function(_,rej){ setTimeout(function(){ var e=new Error("timeout"); e.status=408; rej(e); },ms); })]); }
 function fmtSize(n){ if(n==null) return ""; if(n<1024) return n+" B"; if(n<1048576) return (n/1024).toFixed(1)+" KB"; return (n/1048576).toFixed(1)+" MB"; }
 function attTextExtra(m){
   var extra="";
@@ -1837,7 +1839,7 @@ function renderChat(){
   scrollChat();
 }
 function showErrorBubble(text){ var wrap=document.createElement("div"); wrap.className="msg error"; wrap.innerHTML='<div class="bubble">'+esc(text)+'</div>'; msgsEl.appendChild(wrap); scrollChat(); }
-function showTyping(){ var wrap=document.createElement("div"); wrap.className="msg ai typing"; wrap.id="typingRow"; wrap.innerHTML='<div class="bubble">'+esc(t("thinking"))+' <span class="dots"><i></i><i></i><i></i></span></div>'; msgsEl.appendChild(wrap); scrollChat(); }
+function showTyping(){ var wrap=document.createElement("div"); wrap.className="msg ai typing"; wrap.id="typingRow"; wrap.innerHTML='<div class="bubble">'+esc(t("thinking"))+' <span class="dots"><i></i><i></i><i></i></span><div class="typing-status" id="typingStatus"></div></div>'; msgsEl.appendChild(wrap); scrollChat(); }
 function hideTyping(){ var tt=document.getElementById("typingRow"); if(tt) tt.remove(); }
 function candidates(){ if(mode!=="auto"){ var p=byId(mode); if(p&&isConnected(p)) return [p]; } var out=[]; chain.forEach(function(id){ var p=byId(id); if(p&&isConnected(p)) out.push(p); }); return out; }
 function sendMessage(){
@@ -1853,18 +1855,23 @@ function sendMessage(){
   inputEl.value=""; autoGrow(); renderChat(); showTyping();
   var history=th.messages.filter(function(m){ return m.role==="user"||m.role==="assistant"; }).slice(-20).map(function(m){ var o={role:m.role,content:m.content}; if(m.atts) o.atts=m.atts; return o; });
   var failures=[], result=null, seq=Promise.resolve();
-  cands.forEach(function(p){ seq=seq.then(function(){ if(result) return null; return tryProvider(p,history,(modelSel&&modelSel.pid===p.id)?modelSel.model:null).then(function(r){ result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ failures.push({provider:p,status:e&&e.status}); return null; }); }); });
+  var startedAt=Date.now(), curLabel="";
+  function paintStatus(){ var el=document.getElementById("typingStatus"); if(el) el.textContent=curLabel+" · "+fmtNum(Math.floor((Date.now()-startedAt)/1000))+t("secSuffix"); }
+  clearInterval(window.__typeT); window.__typeT=setInterval(paintStatus,1000);
+  var attemptMs=cands.length===1?90000:25000;
+  cands.forEach(function(p,idx){ seq=seq.then(function(){ if(result) return null; curLabel=t("tryingPrefix")+p.name+(cands.length>1?" ("+fmtNum(idx+1)+"/"+fmtNum(cands.length)+")":""); paintStatus(); return withTimeout(tryProvider(p,history,(modelSel&&modelSel.pid===p.id)?modelSel.model:null),attemptMs).then(function(r){ result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ failures.push({provider:p,status:e&&e.status}); return null; }); }); });
   seq.then(function(){
+    clearInterval(window.__typeT);
     hideTyping();
     if(result){
       var note="";
       if(failures.length){
-        if(lang==="bn"){ note=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitEnded"):t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+" দিয়ে উত্তর দেওয়া হলো।"; }
-        else { note=failures.map(function(f){ return f.provider.name+(f.status===429?" "+t("limitEnded"):" "+t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+"."; }
+        if(lang==="bn"){ note=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitEnded"):f.status===408?t("timeoutWord"):t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+" দিয়ে উত্তর দেওয়া হলো।"; }
+        else { note=failures.map(function(f){ return f.provider.name+(f.status===429?" "+t("limitEnded"):f.status===408?" "+t("timeoutWord"):" "+t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+"."; }
       }
       th.messages.push({role:"assistant",content:result.text,providerName:result.provider.name,model:result.model,note:note,usage:result.usage||null}); th.updatedAt=Date.now(); saveThreads(); renderChat();
     } else {
-      var names=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitSuffix"):f.status===401||f.status===403?t("keyWrongSuffix"):""); }).join(", ");
+      var names=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitSuffix"):f.status===408?t("timeoutSuffix"):f.status===401||f.status===403?t("keyWrongSuffix"):""); }).join(", ");
       showErrorBubble(t("allFailedPrefix")+names+t("allFailedSuffix"));
     }
   }).then(function(){ sending=false; sendBtn.disabled=false; inputEl.focus(); });
