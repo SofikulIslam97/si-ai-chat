@@ -468,6 +468,8 @@ body.lang-bn .menu-row{text-align:left}
 .bar-chip{display:none;align-items:center;gap:8px;margin:8px 16px 0;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink)}
 .bar-chip.show{display:flex}
 .bar-chip .bar-x{margin-left:auto;border:0;background:none;font-size:17px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px}
+.bar-chip select.mode-sel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12.5px;font-family:inherit;max-width:110px}
+.bubble img.gen-img{max-width:100%;border-radius:10px;display:block}
 .studio-img{width:100%;border-radius:14px;margin-top:12px;border:1px solid var(--line)}
 .thumb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .thumb-row img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--line);cursor:pointer}
@@ -507,7 +509,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <button type="button" data-att="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span data-i18n="attVideo">Video</span></button>
       <button type="button" data-att="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n="attCamera">Camera</span></button>
     </div>
-    <div class="bar-chip" id="presetBar"><span id="presetBarName"></span><button type="button" class="bar-x" id="presetBarX" aria-label="Clear preset">&times;</button></div>
+    <div class="bar-chip" id="modeBar"><span id="modeBarName"></span><span id="modeBarExtra" style="display:none;align-items:center;gap:6px"><select id="modeFrom" class="mode-sel" aria-label="From"></select><span aria-hidden="true">→</span><select id="modeTo" class="mode-sel" aria-label="To"></select></span><button type="button" class="bar-x" id="modeBarX" aria-label="Clear mode">&times;</button></div>
     <div class="bar-chip" id="docBar"><span id="docBarName"></span><button type="button" class="bar-x" id="docBarX" aria-label="Clear document">&times;</button></div>
     <form class="composer" id="composer">
       <textarea id="input" rows="1" data-i18n-ph="inputPh" placeholder="Message SI AI Chat…" aria-label="Your message"></textarea>
@@ -779,7 +781,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 3.0</span>
+        <span class="ver" data-i18n="version">Version 3.1</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -899,7 +901,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="3.0";
+var APP_VERSION="3.1";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -1032,7 +1034,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 3.0",
+  version:"Version 3.1",
   platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
   genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
   transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
@@ -1063,7 +1065,7 @@ en:{
   autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
+  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", timeoutWord:"timed out", timeoutSuffix:" (timed out)", tryingPrefix:"Trying ", secSuffix:"s", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -1135,7 +1137,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ৩.০",
+  version:"সংস্করণ ৩.১",
   platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
   genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
   transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
@@ -1166,7 +1168,7 @@ bn:{
   autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", timeoutWord:" সময় শেষ", timeoutSuffix:" (সময় শেষ)", tryingPrefix:"চেষ্টা চলছে: ", secSuffix:" সেকেন্ড", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -2167,9 +2169,11 @@ function renderChat(){
   chat.forEach(function(m,mi){
     var wrap=document.createElement("div");
     if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+attsHtml(m)+esc(m.content)+'</div>'; }
+    else if(m.kind==="image"){ wrap.className="msg ai"; var ih=""; if(m.note) ih+='<div class="failover">'+esc(m.note)+'</div>'; var isrc=m.src||(m.id&&typeof imgSessionSrc!=="undefined"?imgSessionSrc[m.id]:null); if(isrc) ih+='<div class="bubble"><img class="gen-img" src="'+esc(isrc)+'" alt=""></div>'; else ih+='<div class="bubble">'+esc(t("imgGone"))+'</div>'; ih+='<div class="meta"><span class="meta-txt">'+esc(t("createdBy"))+': '+esc(m.providerName||"")+'</span><button type="button" class="copy-btn" data-dl-img="'+mi+'">'+DL_SVG+esc(t("downloadWord"))+'</button><button type="button" class="copy-btn" data-again-img="'+mi+'">'+esc(t("anotherWord"))+'</button></div>'; wrap.innerHTML=ih; }
     else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+mdHtml(m.content)+'</div>'; h+='<div class="meta">'+(m.providerName?'<span class="meta-txt">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+(m.usage?' · '+fmtNum(m.usage)+' '+esc(t("tokensWord")):'')+'</span>':'<span class="meta-txt"></span>')+'<button type="button" class="copy-btn" data-copy-msg="'+mi+'">'+COPY_SVG+esc(t("copyWord"))+'</button><button type="button" class="copy-btn" data-share-msg="'+mi+'">'+SHARE_SVG+esc(t("shareWord"))+'</button><button type="button" class="copy-btn" data-listen-msg="'+mi+'">'+SOUND_SVG+esc(t("listenWord"))+'</button></div>'; wrap.innerHTML=h; }
     msgsEl.appendChild(wrap);
   });
+  msgsEl.querySelectorAll("img.gen-img").forEach(function(im){ im.addEventListener("error", function(){ var b=document.createElement("div"); b.className="bubble"; b.textContent=t("imgGone"); im.replaceWith(b); }); });
   scrollChat();
 }
 function showErrorBubble(text){ var wrap=document.createElement("div"); wrap.className="msg error"; wrap.innerHTML='<div class="bubble">'+esc(text)+'</div>'; msgsEl.appendChild(wrap); scrollChat(); }
@@ -2178,9 +2182,17 @@ function hideTyping(){ var tt=document.getElementById("typingRow"); if(tt) tt.re
 var COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 var SOUND_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 function legacyCopy(txt){ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); }
 function copyText(txt){ function done(){ toast(t("copiedOk")); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){ legacyCopy(txt); done(); }); } else { legacyCopy(txt); done(); } }
 msgsEl.addEventListener("click", function(e){ var b=e.target&&e.target.closest?e.target.closest("[data-copy-msg]"):null; if(!b) return; var th=getActiveThread(); if(!th) return; var m=th.messages[+b.getAttribute("data-copy-msg")]; if(m) copyText(m.content||""); });
+msgsEl.addEventListener("click", function(e){
+  if(!e.target||!e.target.closest) return;
+  var db=e.target.closest("[data-dl-img]");
+  if(db){ var th=getActiveThread(); if(!th) return; var m=th.messages[+db.getAttribute("data-dl-img")]; if(!m) return; var src=m.src||(m.id?imgSessionSrc[m.id]:null); if(src) downloadImageSrc(src); else toast(t("imgGone")); return; }
+  var ab=e.target.closest("[data-again-img]");
+  if(ab){ var th2=getActiveThread(); if(!th2) return; var m2=th2.messages[+ab.getAttribute("data-again-img")]; if(m2&&m2.prompt&&!sending) runImagePool(m2.prompt, null); return; }
+});
 var speakingBtn=null, speakingIdx=-1;
 function resetListenBtn(){ if(speakingBtn){ speakingBtn.innerHTML=SOUND_SVG+esc(t("listenWord")); speakingBtn=null; speakingIdx=-1; } }
 function stripMd(s){ return String(s||"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*#`>]/g,""); }
@@ -2209,6 +2221,9 @@ msgsEl.addEventListener("click", function(e){
 function candidates(){ if(mode!=="auto"){ var p=byId(mode); if(p&&isConnected(p)) return [p]; } var out=[]; chain.forEach(function(id){ var p=byId(id); if(p&&isConnected(p)) out.push(p); }); return out; }
 function sendMessage(){
   var text=inputEl.value.trim(); if(sending) return; if(!text&&!pendingAtts.length) return;
+  if(typeof activeMode!=="undefined"&&activeMode){
+    if(activeMode.kind!=="preset"&&modeSend(text)) return;
+  } else if(!suppressRoute&&routeSend(text)) return;
   var th=getActiveThread(); if(!th){ th=createThread(null); }
   var cands=candidates(); if(!cands.length){ showErrorBubble(t("noProviderError")); return; }
   sending=true; sendBtn.disabled=true;
@@ -2243,6 +2258,7 @@ function sendMessage(){
         if(lang==="bn"){ note=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitEnded"):f.status===408?t("timeoutWord"):t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+" দিয়ে উত্তর দেওয়া হলো।"; }
         else { note=failures.map(function(f){ return f.provider.name+(f.status===429?" "+t("limitEnded"):f.status===408?" "+t("timeoutWord"):" "+t("failedWord")); }).join(", ")+t("failoverSuffix")+result.provider.name+"."; }
       }
+      if(pendingRouteNote){ note=pendingRouteNote+(note?(" · "+note):""); pendingRouteNote=null; }
       th.messages.push({role:"assistant",content:result.text,providerName:result.provider.name,model:result.model,note:note,usage:result.usage||null}); th.updatedAt=Date.now(); saveThreads(); renderChat();
     } else {
       var names=failures.map(function(f){ return f.provider.name+(f.status===429?t("limitSuffix"):f.status===408?t("timeoutSuffix"):f.status===401||f.status===403?t("keyWrongSuffix"):""); }).join(", ");
@@ -2306,7 +2322,7 @@ function addFiles(files){
       r.onerror=function(){ toast(t("attReadFail")); };
       r.readAsText(f);
     }
-    else { pendingAtts.push({kind:"file",name:f.name,mime:f.type||"",size:f.size}); renderAttTray(); }
+    else { pendingAtts.push({kind:"file",name:f.name,mime:f.type||"",size:f.size,file:f}); renderAttTray(); }
   });
 }
 var pickerEl=document.getElementById("filePicker");
@@ -2641,32 +2657,32 @@ var CATEGORIES=[
  {id:"video",icon:'<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',en:"AI Video",bn:"এআই ভিডিও",
   why_en:"Video generation services (Kling, Runway, Luma, Pika, fal.ai) run on paid credits — none offers a free API that works from a browser, so generation is not available yet. Free tools that do work are listed below.",
   why_bn:"ভিডিও তৈরির সার্ভিসগুলো (Kling, Runway, Luma, Pika, fal.ai) পেইড ক্রেডিটে চলে — ব্রাউজার থেকে কাজ করে এমন ফ্রি API কেউ দেয় না, তাই ভিডিও তৈরি এখনো চালু নয়। যেসব ফ্রি টুল কাজ করে সেগুলো নিচে আছে।",subs:[
-   {en:"Text to Video",bn:"লেখা থেকে ভিডিও",st:"no"},
-   {en:"Image to Video",bn:"ছবি থেকে ভিডিও",st:"no"},
-   {en:"Cartoon Video",bn:"কার্টুন ভিডিও",st:"no"},
-   {en:"Lip Sync Video",bn:"লিপ সিঙ্ক ভিডিও",st:"no"},
-   {en:"Talking Avatar",bn:"টকিং অ্যাভাটার",st:"no"},
-   {en:"Video Editing",bn:"ভিডিও এডিটিং",st:"no"},
-   {en:"Video Upscaling",bn:"ভিডিও আপস্কেলিং",st:"no"},
-   {en:"Captions & Subtitles",bn:"ক্যাপশন ও সাবটাইটেল",st:"key",act:{k:"tool",v:"audio"}},
-   {en:"Video Summarization",bn:"ভিডিও সারাংশ",st:"no"} ]},
+   {en:"Text to Video",bn:"লেখা থেকে ভিডিও",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Image to Video",bn:"ছবি থেকে ভিডিও",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Cartoon Video",bn:"কার্টুন ভিডিও",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Lip Sync Video",bn:"লিপ সিঙ্ক ভিডিও",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Talking Avatar",bn:"টকিং অ্যাভাটার",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Video Editing",bn:"ভিডিও এডিটিং",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Video Upscaling",bn:"ভিডিও আপস্কেলিং",st:"no",act:{k:"mode",m:"video"}},
+   {en:"Captions & Subtitles",bn:"ক্যাপশন ও সাবটাইটেল",st:"key",act:{k:"mode",m:"video"}},
+   {en:"Video Summarization",bn:"ভিডিও সারাংশ",st:"no",act:{k:"mode",m:"video"}} ]},
  {id:"image",icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',en:"AI Image",bn:"এআই ছবি",subs:[
-   {en:"Text to Image",bn:"লেখা থেকে ছবি",st:"ok",act:{k:"tool",v:"image"}},
-   {en:"Logo Design",bn:"লোগো ডিজাইন",st:"ok",act:{k:"imgtpl",tpl:"professional logo design for a small business, minimal, vector style: "}},
-   {en:"Thumbnail Design",bn:"থাম্বনেইল ডিজাইন",st:"ok",act:{k:"imgtpl",tpl:"eye-catching YouTube thumbnail, bold colours, dramatic: "}},
-   {en:"Poster Design",bn:"পোস্টার ডিজাইন",st:"ok",act:{k:"imgtpl",tpl:"beautiful event poster design: "}},
-   {en:"Cartoon Character",bn:"কার্টুন চরিত্র",st:"ok",act:{k:"imgtpl",tpl:"cute 2D cartoon character, flat colours: "}},
-   {en:"AI Portrait",bn:"AI পোর্ট্রেট",st:"ok",act:{k:"imgtpl",tpl:"studio portrait photo of "}},
+   {en:"Text to Image",bn:"লেখা থেকে ছবি",st:"ok",act:{k:"mode",m:"image"}},
+   {en:"Logo Design",bn:"লোগো ডিজাইন",st:"ok",act:{k:"mode",m:"image",tpl:"professional logo design for a small business, minimal, vector style: "}},
+   {en:"Thumbnail Design",bn:"থাম্বনেইল ডিজাইন",st:"ok",act:{k:"mode",m:"image",tpl:"eye-catching YouTube thumbnail, bold colours, dramatic: "}},
+   {en:"Poster Design",bn:"পোস্টার ডিজাইন",st:"ok",act:{k:"mode",m:"image",tpl:"beautiful event poster design: "}},
+   {en:"Cartoon Character",bn:"কার্টুন চরিত্র",st:"ok",act:{k:"mode",m:"image",tpl:"cute 2D cartoon character, flat colours: "}},
+   {en:"AI Portrait",bn:"AI পোর্ট্রেট",st:"ok",act:{k:"mode",m:"image",tpl:"studio portrait photo of "}},
    {en:"Image Understanding",bn:"ছবি বোঝা",st:"ok",act:{k:"chat"}},
    {en:"Background Removal",bn:"ব্যাকগ্রাউন্ড সরানো",st:"no"},
    {en:"Image Upscaling",bn:"ছবি আপস্কেলিং",st:"no"},
    {en:"Photo Restoration",bn:"ছবি পুনরুদ্ধার",st:"no"},
    {en:"Object Removal",bn:"অবজেক্ট সরানো",st:"no"} ]},
  {id:"audio",icon:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',en:"AI Audio",bn:"এআই অডিও",subs:[
-   {en:"Text to Speech",bn:"লেখা থেকে কথা",st:"ok",act:{k:"tool",v:"audio"}},
-   {en:"Speech to Text (file)",bn:"কথা থেকে লেখা (ফাইল)",st:"key",act:{k:"tool",v:"audio"}},
+   {en:"Text to Speech",bn:"লেখা থেকে কথা",st:"ok",act:{k:"mode",m:"audio",sub:"tts"}},
+   {en:"Speech to Text (file)",bn:"কথা থেকে লেখা (ফাইল)",st:"key",act:{k:"mode",m:"audio",sub:"stt"}},
    {en:"Voice Conversation",bn:"ভয়েস কথোপকথন",st:"ok",act:{k:"chat"}},
-   {en:"Audio Summarizer",bn:"অডিও সারাংশ",st:"key",act:{k:"tool",v:"audio"}},
+   {en:"Audio Summarizer",bn:"অডিও সারাংশ",st:"key",act:{k:"mode",m:"audio",sub:"stt-sum"}},
    {en:"Voice Cloning",bn:"ভয়েস ক্লোনিং",st:"no"},
    {en:"Music Generation",bn:"গান তৈরি",st:"no"},
    {en:"Voice Changer",bn:"ভয়েস চেঞ্জার",st:"no"},
@@ -2686,15 +2702,15 @@ var CATEGORIES=[
    {en:"Web Search",bn:"ওয়েব সার্চ",st:"key",act:{k:"preset",p:"research"}},
    {en:"Deep Research",bn:"ডিপ রিসার্চ",st:"key",act:{k:"preset",p:"research"}},
    {en:"Fact Checking",bn:"তথ্য যাচাই",st:"ok",act:{k:"preset",p:"factcheck"}},
-   {en:"Website Reader",bn:"ওয়েবসাইট রিডার",st:"ok",act:{k:"tool",v:"docs"}},
-   {en:"Article Summarizer",bn:"আর্টিকেল সারাংশ",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"Website Reader",bn:"ওয়েবসাইট রিডার",st:"ok",act:{k:"mode",m:"doc"}},
+   {en:"Article Summarizer",bn:"আর্টিকেল সারাংশ",st:"ok",act:{k:"mode",m:"doc"}},
    {en:"News Research",bn:"খবর গবেষণা",st:"key",act:{k:"preset",p:"research"}},
    {en:"Source Comparison",bn:"সূত্র তুলনা",st:"ok",act:{k:"preset",p:"research"}} ]},
  {id:"docs",icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',en:"AI Documents",bn:"এআই ডকুমেন্ট",subs:[
-   {en:"PDF Reader",bn:"PDF রিডার",st:"ok",act:{k:"tool",v:"docs"}},
-   {en:"PDF Summarizer",bn:"PDF সারাংশ",st:"ok",act:{k:"tool",v:"docs"}},
-   {en:"PDF Q&A",bn:"PDF প্রশ্নোত্তর",st:"ok",act:{k:"tool",v:"docs"}},
-   {en:"Word Reader",bn:"Word রিডার",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"PDF Reader",bn:"PDF রিডার",st:"ok",act:{k:"mode",m:"doc"}},
+   {en:"PDF Summarizer",bn:"PDF সারাংশ",st:"ok",act:{k:"mode",m:"doc"}},
+   {en:"PDF Q&A",bn:"PDF প্রশ্নোত্তর",st:"ok",act:{k:"mode",m:"doc"}},
+   {en:"Word Reader",bn:"Word রিডার",st:"ok",act:{k:"mode",m:"doc"}},
    {en:"Document Translation",bn:"ডকুমেন্ট অনুবাদ",st:"ok",act:{k:"tool",v:"translate"}},
    {en:"Document Generator",bn:"ডকুমেন্ট জেনারেটর",st:"ok",act:{k:"preset",p:"business"}},
    {en:"Excel Analyzer",bn:"Excel বিশ্লেষক",st:"no"},
@@ -2702,10 +2718,10 @@ var CATEGORIES=[
    {en:"OCR Scanner",bn:"OCR স্ক্যানার",st:"no"},
    {en:"Handwriting Recognition",bn:"হাতের লেখা শনাক্তকরণ",st:"no"} ]},
  {id:"translate",icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',en:"AI Translate",bn:"এআই অনুবাদ",subs:[
-   {en:"Bengali ↔ English",bn:"বাংলা ↔ ইংরেজি",st:"ok",act:{k:"tool",v:"translate"}},
-   {en:"Multilingual Translation",bn:"বহুভাষী অনুবাদ",st:"ok",act:{k:"tool",v:"translate"}},
-   {en:"Document Translation",bn:"ডকুমেন্ট অনুবাদ",st:"ok",act:{k:"tool",v:"translate"}},
-   {en:"Voice Translation",bn:"ভয়েস অনুবাদ",st:"ok",act:{k:"tool",v:"audio"}},
+   {en:"Bengali ↔ English",bn:"বাংলা ↔ ইংরেজি",st:"ok",act:{k:"mode",m:"translate"}},
+   {en:"Multilingual Translation",bn:"বহুভাষী অনুবাদ",st:"ok",act:{k:"mode",m:"translate"}},
+   {en:"Document Translation",bn:"ডকুমেন্ট অনুবাদ",st:"ok",act:{k:"mode",m:"translate"}},
+   {en:"Voice Translation",bn:"ভয়েস অনুবাদ",st:"ok",act:{k:"mode",m:"audio",sub:"tts"}},
    {en:"Image Text Translation",bn:"ছবির লেখা অনুবাদ",st:"no"},
    {en:"Live Conversation Translation",bn:"লাইভ কথোপকথন অনুবাদ",st:"no"} ]},
  {id:"agents",icon:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>',en:"AI Agents",bn:"এআই এজেন্ট",
@@ -2735,7 +2751,7 @@ var CATEGORIES=[
    {en:"Advertisement Generator",bn:"বিজ্ঞাপন জেনারেটর",st:"ok",act:{k:"preset",p:"business"}},
    {en:"Invoice Generator",bn:"ইনভয়েস জেনারেটর",st:"ok",act:{k:"preset",p:"business",chip:"Make an invoice: "}},
    {en:"Customer Support Bot",bn:"কাস্টমার সাপোর্ট বট",st:"ok",act:{k:"preset",p:"business"}},
-   {en:"Business Data Analysis",bn:"ব্যবসায়িক ডেটা বিশ্লেষণ",st:"ok",act:{k:"tool",v:"docs"}} ]},
+   {en:"Business Data Analysis",bn:"ব্যবসায়িক ডেটা বিশ্লেষণ",st:"ok",act:{k:"mode",m:"doc"}} ]},
  {id:"utils",icon:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',en:"AI Utilities",bn:"এআই টুলস",subs:[
    {en:"QR Code Generator",bn:"QR কোড জেনারেটর",st:"ok",act:{k:"tool",v:"utils"}},
    {en:"Word Counter",bn:"শব্দ গণনা",st:"ok",act:{k:"tool",v:"utils"}},
@@ -2772,7 +2788,7 @@ function renderCat(id){
     if(freeOnly&&s.st==="no") return;
     var row=document.createElement("button"); row.type="button"; row.className="sub-row"+(s.st==="no"?" off":"");
     row.innerHTML='<span class="sub-name">'+esc(lang==="bn"?s.bn:s.en)+'</span>'+badgeHtml(s.st);
-    if(s.st!=="no"&&s.act) row.addEventListener("click", function(){ runSubAction(s.act); });
+    if(s.act) row.addEventListener("click", function(){ runSubAction(s.act); });
     box.appendChild(row);
   });
 }
@@ -2782,6 +2798,7 @@ function runSubAction(act){
   else if(act.k==="tab") showTab(act.v);
   else if(act.k==="tool") showTab(act.v);
   else if(act.k==="preset") openPreset(act.p, act.chip);
+  else if(act.k==="mode") openMode(act);
   else if(act.k==="imgtpl") openImageWithTemplate(act.tpl);
 }
 function paintPlatform(){ renderHome(); if(currentCat) renderCat(currentCat); paintHeads(); }
@@ -2789,25 +2806,289 @@ function paintHeads(){
   var map={imgHead:"image",audHead:"audio",docHead:"docs",trHead:"translate",utHead:"utils"};
   Object.keys(map).forEach(function(elId){ var el=document.getElementById(elId); var c=catById(map[elId]); if(el&&c) el.textContent=lang==="bn"?c.bn:c.en; });
 }
-/* Preset + document chip bars */
-function paintPresetBar(){
-  var bar=document.getElementById("presetBar"); if(!bar) return;
-  if(activePreset&&PRESETS[activePreset]){ document.getElementById("presetBarName").textContent=(lang==="bn"?PRESETS[activePreset].bn:PRESETS[activePreset].en); bar.classList.add("show"); }
-  else bar.classList.remove("show");
-}
+/* Mode bar (unified: presets + image/doc/translate/audio/video modes) */
+function paintPresetBar(){ paintModeBar(); }
 function paintDocBar(){
   var bar=document.getElementById("docBar"); if(!bar) return;
-  if(docContext){ document.getElementById("docBarName").textContent="📄 "+docContext.title; bar.classList.add("show"); }
+  if(docContext&&!(typeof activeMode!=="undefined"&&activeMode&&activeMode.kind==="doc")){ document.getElementById("docBarName").textContent="📄 "+docContext.title; bar.classList.add("show"); }
   else bar.classList.remove("show");
+  if(typeof paintModeBar==="function") paintModeBar();
 }
 function openPreset(id, chipText){
-  activePreset=id; paintPresetBar(); showTab("chat");
+  setMode({kind:"preset",id:id}); showTab("chat");
   if(chipText){ inputEl.value=chipText; autoGrow(); }
   inputEl.focus();
 }
-document.getElementById("presetBarX").addEventListener("click", function(){ activePreset=null; paintPresetBar(); });
+document.getElementById("modeBarX").addEventListener("click", function(){ if(activeMode&&activeMode.kind==="doc"){ docContext=null; paintDocBar(); } setMode(null); });
 document.getElementById("docBarX").addEventListener("click", function(){ docContext=null; paintDocBar(); });
 document.getElementById("freeOnlyToggle").addEventListener("change", function(){ freeOnly=this.checked; if(currentCat) renderCat(currentCat); });
+
+/* ===== Chat modes (v3.1): every category works inside the chat ===== */
+var activeMode=null;
+var pendingRouteNote=null;
+var suppressRoute=false;
+var imgSessionSrc={};
+var modeLangBuilt=false;
+var MODE_KEYS={image:"modeImage",doc:"modeDoc",translate:"modeTranslate",audio:"modeAudio",video:"modeVideo"};
+function modeLabel(){
+  if(!activeMode) return "";
+  if(activeMode.kind==="preset"){ var p=PRESETS[activeMode.id]; return p?(lang==="bn"?p.bn:p.en):""; }
+  var lab=t(MODE_KEYS[activeMode.kind]||"modeImage");
+  if(activeMode.kind==="doc"&&docContext) lab+=" — "+docContext.title;
+  return lab;
+}
+function setMode(m){
+  activeMode=m;
+  activePreset=(m&&m.kind==="preset")?m.id:null;
+  paintModeBar();
+}
+function buildModeLangSelects(){
+  if(modeLangBuilt) return; modeLangBuilt=true;
+  var from=document.getElementById("modeFrom"), to=document.getElementById("modeTo"); if(!from||!to) return;
+  var ao=document.createElement("option"); ao.value="auto"; ao.textContent="Auto detect"; from.appendChild(ao);
+  TLANGS.forEach(function(L){ var o1=document.createElement("option"); o1.value=L[0]; o1.textContent=L[1]; from.appendChild(o1); var o2=document.createElement("option"); o2.value=L[0]; o2.textContent=L[1]; to.appendChild(o2); });
+  from.value="auto"; to.value=(lang==="bn"?"bn":"en");
+}
+function paintModeBar(){
+  var bar=document.getElementById("modeBar"); if(!bar) return;
+  if(!activeMode){ bar.classList.remove("show"); return; }
+  document.getElementById("modeBarName").textContent=modeLabel();
+  var ex=document.getElementById("modeBarExtra");
+  if(activeMode.kind==="translate"){ buildModeLangSelects(); ex.style.display="flex"; } else ex.style.display="none";
+  bar.classList.add("show");
+}
+function openMode(act){
+  var m={kind:act.m}; if(act.sub) m.sub=act.sub;
+  setMode(m); showTab("chat");
+  if(act.tpl){ inputEl.value=act.tpl; autoGrow(); }
+  if(act.m==="doc"&&!docContext&&!window.__docHintShown){ window.__docHintShown=true; toast(t("attachDocHint")); }
+  inputEl.focus();
+}
+/* Shared message helpers for mode flows */
+function pushUserMsg(text, atts){
+  var th=getActiveThread(); if(!th) th=createThread(null);
+  var m={role:"user",content:text||""}; if(atts&&atts.length) m.atts=atts;
+  th.messages.push(m); th.updatedAt=Date.now();
+  if(!th.title) th.title=((text||"")||(atts&&atts.length?atts[0].name:"")).slice(0,42);
+  saveThreads(); renderChat(); return th;
+}
+function pushAssistantMsg(obj){
+  var th=getActiveThread(); if(!th) return;
+  if(!obj.role) obj.role="assistant";
+  th.messages.push(obj); th.updatedAt=Date.now(); saveThreads(); renderChat();
+}
+function cleanAtts(atts){ return (atts||[]).map(function(a){ var c={}; for(var k in a){ if(k!=="file") c[k]=a[k]; } return c; }); }
+function takeCleanAtts(){ var a=cleanAtts(pendingAtts); pendingAtts=[]; renderAttTray(); return a; }
+function mediaAtts(){ return pendingAtts.filter(function(a){ return a.kind==="file"&&a.file&&(((a.mime||"").indexOf("audio/")===0||(a.mime||"").indexOf("video/")===0)||/\.(mp3|m4a|wav|ogg|opus|webm|mp4|mov|mkv|3gp)$/i.test(a.name||"")); }); }
+function isDocAtt(a){ if(a.kind==="text") return true; return a.kind==="file"&&a.file&&/\.(pdf|docx|txt|md)$/i.test(a.name||""); }
+/* Generic text chain (context cleared during the call, like the translate studio) */
+function chatChainText(msgs, timeoutMs){
+  var cands=candidates(); if(!cands.length) return Promise.resolve(null);
+  var savedPreset=activePreset, savedDoc=docContext; activePreset=null; docContext=null;
+  var seq=Promise.resolve(), result=null;
+  cands.forEach(function(p){ seq=seq.then(function(){ if(result) return null; return withTimeout(tryProvider(p,msgs),timeoutMs||60000).then(function(r){ result=r; }).catch(function(){ return null; }); }); });
+  return seq.then(function(){ activePreset=savedPreset; docContext=savedDoc; paintModeBar(); paintDocBar(); return result?result.text:null; });
+}
+function translateTextPromise(txt, fromCode, toCode){
+  var fromName=fromCode==="auto"?"the source language (auto-detect it)":langName(fromCode);
+  return chatChainText([{role:"user",content:"Translate the following text from "+fromName+" to "+langName(toCode)+". Reply with only the translation.\n\n"+txt}],45000);
+}
+/* --- Image pool: Gemini image -> HF FLUX -> Pollinations (best quality first) --- */
+function geminiImage(prompt){
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":keys.gemini},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})}).then(function(r){ if(!r.ok) throw httpError(r.status); return r.json(); }).then(function(d){
+    var cand=d.candidates&&d.candidates[0]; var parts=cand&&cand.content&&cand.content.parts;
+    if(parts){ for(var i=0;i<parts.length;i++){ var id=parts[i].inlineData||parts[i].inline_data; if(id&&id.data) return "data:"+(id.mimeType||id.mime_type||"image/png")+";base64,"+id.data; } }
+    throw new Error("no image in response");
+  });
+}
+function hfImage(prompt){
+  return fetch("https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",{method:"POST",headers:{"Authorization":"Bearer "+keys.huggingface,"Content-Type":"application/json"},body:JSON.stringify({inputs:prompt})}).then(function(r){ if(!r.ok) throw httpError(r.status); return r.blob(); }).then(function(b){ if(!b.type||b.type.indexOf("image/")!==0) throw new Error("not an image"); return URL.createObjectURL(b); });
+}
+function pollinationsImage(prompt){
+  return new Promise(function(res,rej){
+    var url=pollinationsUrl(prompt, Math.floor(Math.random()*1000000));
+    var img=new Image(), done=false;
+    var to=setTimeout(function(){ if(!done){ done=true; rej(new Error("timeout")); } },60000);
+    img.onload=function(){ if(!done){ done=true; clearTimeout(to); res(url); } };
+    img.onerror=function(){ if(!done){ done=true; clearTimeout(to); rej(new Error("image load failed")); } };
+    img.src=url;
+  });
+}
+function storeImageSrc(m, src){
+  if(src.indexOf("https://image.pollinations.ai/")===0){ m.src=src; return; }
+  if(src.indexOf("data:")===0&&src.length<600000){ m.src=src; return; }
+  m.ephemeral=true; m.id=uid(); imgSessionSrc[m.id]=src;
+}
+function downloadImageSrc(src){
+  function save(u){ var a=document.createElement("a"); a.href=u; a.download="si-ai-image.jpg"; document.body.appendChild(a); a.click(); a.remove(); }
+  if(src.indexOf("data:")===0||src.indexOf("blob:")===0){ save(src); return; }
+  fetch(src).then(function(r){ return r.blob(); }).then(function(b){ var u=URL.createObjectURL(b); save(u); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }).catch(function(){ window.open(src,"_blank"); });
+}
+function runImagePool(prompt, noteText){
+  var th=getActiveThread(); if(!th) return;
+  sending=true; sendBtn.disabled=true; showTyping();
+  var startedAt=Date.now(), curLabel="";
+  function paintStatus(){ var el=document.getElementById("typingStatus"); if(el) el.textContent=curLabel+" · "+fmtNum(Math.floor((Date.now()-startedAt)/1000))+t("secSuffix"); }
+  clearInterval(window.__typeT); window.__typeT=setInterval(paintStatus,1000);
+  var attempts=[];
+  if(keys.gemini) attempts.push({name:"Google Gemini", run:function(){ return geminiImage(prompt); }});
+  if(keys.huggingface) attempts.push({name:"Hugging Face FLUX", run:function(){ return hfImage(prompt); }});
+  attempts.push({name:"Pollinations", run:function(){ return pollinationsImage(prompt); }});
+  var seq=Promise.resolve(), result=null;
+  attempts.forEach(function(a){ seq=seq.then(function(){ if(result) return null; curLabel=t("tryingPrefix")+a.name; paintStatus(); return withTimeout(a.run(),65000).then(function(src){ result={src:src,providerName:a.name}; }).catch(function(){ return null; }); }); });
+  seq.then(function(){
+    clearInterval(window.__typeT); hideTyping(); sending=false; sendBtn.disabled=false;
+    if(result){ var m={role:"assistant",kind:"image",content:"",prompt:prompt,providerName:result.providerName}; if(noteText) m.note=noteText; storeImageSrc(m,result.src); th.messages.push(m); th.updatedAt=Date.now(); saveThreads(); renderChat(); }
+    else pushAssistantMsg({role:"assistant",content:t("imgAllFailed"),note:noteText||undefined});
+    inputEl.focus();
+  });
+}
+function sendImageFlow(text, noteText){
+  pendingAtts=[]; renderAttTray();
+  pushUserMsg(text,null);
+  inputEl.value=""; autoGrow();
+  runImagePool(text, noteText||null);
+}
+/* --- Translate flow (chat) --- */
+function sendTranslateFlow(text, toOverride, noteText, workText){
+  pushUserMsg(text,null);
+  inputEl.value=""; autoGrow();
+  sending=true; sendBtn.disabled=true; showTyping();
+  var from="auto", to=(lang==="bn"?"bn":"en");
+  if(activeMode&&activeMode.kind==="translate"){ var mf=document.getElementById("modeFrom"), mt=document.getElementById("modeTo"); if(mf) from=mf.value; if(mt) to=mt.value; }
+  if(toOverride) to=toOverride;
+  translateTextPromise(workText||text, from, to).then(function(res){
+    hideTyping(); sending=false; sendBtn.disabled=false;
+    pushAssistantMsg({role:"assistant",content:res||t("transFail"),note:noteText||undefined});
+    inputEl.focus();
+  });
+}
+/* --- Audio: TTS + Groq transcription (shared with the audio studio) --- */
+function speakText(txt){
+  if(!("speechSynthesis" in window)){ toast(t("voiceUnavailable")); return; }
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(stripMd(txt));
+  u.lang=/[\u0980-\u09FF]/.test(txt)?"bn-BD":"en-US";
+  try{ var vs=window.speechSynthesis.getVoices(); for(var i=0;i<vs.length;i++){ if(vs[i].lang&&vs[i].lang.indexOf(u.lang.slice(0,2))===0){ u.voice=vs[i]; break; } } }catch(e){}
+  window.speechSynthesis.speak(u);
+}
+function groqTranscribe(f){
+  var fd=new FormData(); fd.append("file",f); fd.append("model","whisper-large-v3");
+  return fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{"Authorization":"Bearer "+keys.groq},body:fd}).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(d){ return (d&&d.text)||""; });
+}
+function transcribeFailText(){ return lang==="bn"?"লেখা তোলা যায়নি — আবার চেষ্টা করুন":"Could not transcribe — please try again."; }
+function sendTranscribeFlow(media, summarize, noteText){
+  var f=media[0].file, fsize=media[0].size||(f?f.size:0);
+  pushUserMsg(inputEl.value.trim(), takeCleanAtts());
+  inputEl.value=""; autoGrow();
+  if(!keys.groq){ pushAssistantMsg({role:"assistant",content:t("needGroq"),note:noteText||undefined}); return; }
+  if(!f){ pushAssistantMsg({role:"assistant",content:t("attReadFail"),note:noteText||undefined}); return; }
+  if(fsize>25*1024*1024){ pushAssistantMsg({role:"assistant",content:t("fileTooBig"),note:noteText||undefined}); return; }
+  sending=true; sendBtn.disabled=true; showTyping();
+  groqTranscribe(f).then(function(txt){
+    if(!txt) throw new Error("empty transcript");
+    if(summarize){
+      return chatChainText([{role:"user",content:"Summarize the following transcript clearly, keeping the key points:\n\n"+txt}],60000).then(function(sum){ return sum||txt; });
+    }
+    return txt;
+  }).then(function(finalText){
+    hideTyping(); sending=false; sendBtn.disabled=false;
+    pushAssistantMsg({role:"assistant",content:finalText,note:noteText||undefined});
+    inputEl.focus();
+  }).catch(function(){
+    hideTyping(); sending=false; sendBtn.disabled=false;
+    pushAssistantMsg({role:"assistant",content:transcribeFailText(),note:noteText||undefined});
+  });
+}
+function sendTtsFlow(text){
+  pushUserMsg(text,null);
+  inputEl.value=""; autoGrow();
+  pushAssistantMsg({role:"assistant",content:text});
+  speakText(text);
+  inputEl.focus();
+}
+/* --- Document parsing in chat (shared extraction) --- */
+function extractDocText(att){
+  if(att.kind==="text"&&att.text!=null) return Promise.resolve({text:att.text, title:att.name||"Document"});
+  var f=att.file; if(!f) return Promise.reject(new Error("no file"));
+  var name=f.name||att.name||"Document", lower=name.toLowerCase();
+  if(/\.(txt|md)$/.test(lower)||(f.type&&f.type.indexOf("text/")===0)) return f.text().then(function(txt){ return {text:txt,title:name}; });
+  if(/\.docx$/.test(lower)) return f.arrayBuffer().then(function(buf){ return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js").then(function(){ return mammoth.extractRawText({arrayBuffer:buf}); }); }).then(function(r){ return {text:r.value,title:name}; });
+  if(/\.pdf$/.test(lower)) return f.arrayBuffer().then(function(buf){ return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; return pdfjsLib.getDocument({data:buf}).promise; }).then(pdfText); }).then(function(txt){ return {text:txt,title:name}; });
+  return Promise.reject(new Error("unsupported file"));
+}
+function startDocParse(docs, routeNote){
+  sending=true; sendBtn.disabled=true;
+  pendingAtts=pendingAtts.filter(function(a){ return docs.indexOf(a)<0; }); renderAttTray();
+  extractDocText(docs[0]).then(function(r){ setDoc(r.text, r.title); }).catch(function(){ toast(t("readerFail")); }).then(function(){
+    sending=false; sendBtn.disabled=false; paintModeBar();
+    if(routeNote) pendingRouteNote=routeNote;
+    if(inputEl.value.trim()||pendingAtts.length){ suppressRoute=true; sendMessage(); suppressRoute=false; }
+    else if(routeNote){ inputEl.value=(lang==="bn"?"এই ডকুমেন্টটির সারাংশ লিখুন":"Summarize this document"); suppressRoute=true; sendMessage(); suppressRoute=false; }
+  });
+}
+/* --- Mode send dispatcher (called from sendMessage when a mode is active) --- */
+function modeSend(text){
+  var k=activeMode.kind;
+  if(k==="image"){ if(!text) return false; sendImageFlow(text,null); return true; }
+  if(k==="translate"){ if(!text) return false; sendTranslateFlow(text,null,null); return true; }
+  if(k==="audio"){
+    var media=mediaAtts();
+    if(media.length){ sendTranscribeFlow(media, activeMode.sub==="stt-sum", null); return true; }
+    if(activeMode.sub==="tts"&&text){ sendTtsFlow(text); return true; }
+    return false;
+  }
+  if(k==="video"){
+    var vmedia=mediaAtts();
+    if(vmedia.length){ sendTranscribeFlow(vmedia,false,null); return true; }
+    if(text){ pushUserMsg(text, takeCleanAtts()); inputEl.value=""; autoGrow(); pushAssistantMsg({role:"assistant",content:t("videoNotFree")}); inputEl.focus(); return true; }
+    return false;
+  }
+  if(k==="doc"){
+    var docs=pendingAtts.filter(isDocAtt);
+    if(docs.length){ startDocParse(docs,null); return true; }
+    return false;
+  }
+  return false;
+}
+/* --- Smart auto-routing in normal chat (no mode active; a mode always wins) --- */
+function routeIntent(text){
+  var media=mediaAtts();
+  if(media.length) return {kind:"audio"};
+  var docs=pendingAtts.filter(isDocAtt);
+  if(docs.length) return {kind:"doc"};
+  if(!text) return {kind:null};
+  var low=text.toLowerCase();
+  var videoKeys=["ভিডিও বানাও","ভিডিও তৈরি","ভিডিও বানিয়ে","make a video","create a video","make video","create video"];
+  for(var i=0;i<videoKeys.length;i++) if(low.indexOf(videoKeys[i])>-1) return {kind:"video"};
+  var imageKeys=["ছবি বানাও","ছবি তৈরি","ছবি বানিয়ে","ছবি আঁক","লোগো বানাও","লোগো তৈরি","থাম্বনেইল","পোস্টার বানাও","পোস্টার তৈরি","make an image","create an image","generate an image","generate image","make image","create image","logo design","thumbnail","draw"];
+  for(var j=0;j<imageKeys.length;j++) if(low.indexOf(imageKeys[j])>-1) return {kind:"image"};
+  var tr=detectTranslate(text);
+  if(tr) return {kind:"translate",text:tr.text,to:tr.to};
+  return {kind:null};
+}
+function targetCodeEn(w){ w=String(w||"").toLowerCase(); if(w==="english") return "en"; if(w==="bangla"||w==="bengali") return "bn"; if(w==="hindi") return "hi"; if(w==="urdu") return "ur"; if(w==="arabic") return "ar"; return null; }
+function detectTranslate(text){
+  var m=text.match(/translate\s+(.+?)\s+to\s+(english|bangla|bengali|hindi|urdu|arabic)/i);
+  if(m) return {text:m[1].trim(), to:targetCodeEn(m[2])};
+  var bnMap={"ইংরেজিতে":"en","বাংলায়":"bn","হিন্দিতে":"hi","উর্দুতে":"ur","আরবিতে":"ar"};
+  var m2=text.match(/(ইংরেজিতে|বাংলায়|হিন্দিতে|উর্দুতে|আরবিতে)\s*(বলো|লিখো|অনুবাদ|করো)/);
+  if(m2){ var rest=text.replace(m2[0],"").replace(/অনুবাদ\s*(করে)?\s*(দাও|বলো)?/g,"").trim(); if(rest.length>=2) return {text:rest, to:bnMap[m2[1]]}; }
+  if(text.indexOf("অনুবাদ")>-1||/translate/i.test(text)){
+    var rest2=text.replace(/অনুবাদ/g,"").replace(/translate/gi,"").replace(/(করে|করো|দাও|করুন)/g,"").trim();
+    if(rest2.length>=2){ var to2=/ইংরেজি/.test(text)?"en":(/বাংলা/.test(text)?"bn":(lang==="bn"?"bn":"en")); return {text:rest2, to:to2}; }
+  }
+  return null;
+}
+function routeSend(text){
+  var r=routeIntent(text);
+  if(r.kind==="audio"){ sendTranscribeFlow(mediaAtts(), false, t("routedAudio")); return true; }
+  if(r.kind==="doc"){ startDocParse(pendingAtts.filter(isDocAtt), t("routedDoc")); return true; }
+  if(r.kind==="video"){ pushUserMsg(text, takeCleanAtts()); inputEl.value=""; autoGrow(); pushAssistantMsg({role:"assistant",content:t("videoNotFree")}); inputEl.focus(); return true; }
+  if(r.kind==="image"){ sendImageFlow(text, t("routedImage")); return true; }
+  if(r.kind==="translate"){ sendTranslateFlow(text, r.to, t("routedTranslate"), r.text); return true; }
+  return false;
+}
 
 /* Studios: shared helpers */
 var __loadedScripts={};
@@ -2845,11 +3126,7 @@ document.getElementById("imgDlBtn").addEventListener("click", downloadImage);
 function speakStudio(){
   var txt=document.getElementById("ttsText").value.trim(); if(!txt){ toast(t("noTextWord")); return; }
   if(!("speechSynthesis" in window)){ toast(t("voiceUnavailable")); return; }
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(stripMd(txt));
-  u.lang=/[\u0980-\u09FF]/.test(txt)?"bn-BD":"en-US";
-  try{ var vs=window.speechSynthesis.getVoices(); for(var i=0;i<vs.length;i++){ if(vs[i].lang&&vs[i].lang.indexOf(u.lang.slice(0,2))===0){ u.voice=vs[i]; break; } } }catch(e){}
-  window.speechSynthesis.speak(u);
+  speakText(txt);
 }
 document.getElementById("ttsSpeakBtn").addEventListener("click", speakStudio);
 document.getElementById("ttsStopBtn").addEventListener("click", function(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); });
@@ -2861,8 +3138,7 @@ function transcribeFile(){
   if(!f){ st.textContent=t("noTextWord"); return; }
   if(f.size>25*1024*1024){ st.textContent=t("fileTooBig"); return; }
   btn.disabled=true; st.textContent=t("workingWord");
-  var fd=new FormData(); fd.append("file",f); fd.append("model","whisper-large-v3");
-  fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{"Authorization":"Bearer "+keys.groq},body:fd}).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(d){ sttText=(d&&d.text)||""; out.style.display="block"; out.textContent=sttText; st.textContent=""; }).catch(function(){ st.textContent=lang==="bn"?"লেখা তোলা যায়নি — আবার চেষ্টা করুন":"Could not transcribe — please try again."; }).then(function(){ btn.disabled=false; });
+  groqTranscribe(f).then(function(txt){ sttText=txt||""; out.style.display="block"; out.textContent=sttText; st.textContent=""; }).catch(function(){ st.textContent=transcribeFailText(); }).then(function(){ btn.disabled=false; });
 }
 document.getElementById("sttBtn").addEventListener("click", transcribeFile);
 document.getElementById("sttCopyBtn").addEventListener("click", function(){ if(sttText) copyText(sttText); });
@@ -2875,6 +3151,7 @@ function setDoc(text, title){
   document.getElementById("docMeta").textContent=fmtNum(docContext.text.length)+(lang==="bn"?" অক্ষর":" characters");
   document.getElementById("docPreview").textContent=docContext.text.slice(0,1500);
   paintDocBar();
+  if(typeof paintModeBar==="function") paintModeBar();
 }
 function readUrl(){
   var url=document.getElementById("docUrl").value.trim(); if(!url) return;
@@ -2890,12 +3167,7 @@ function pdfText(pdf){
 }
 function readDocFile(f){
   var st=document.getElementById("docStatus"); st.textContent=t("workingWord");
-  var name=f.name||"Document"; var lower=name.toLowerCase();
-  function fail(){ st.textContent=t("readerFail"); }
-  if(/\.(txt|md)$/.test(lower)||(f.type&&f.type.indexOf("text/")===0)){ f.text().then(function(txt){ st.textContent=""; setDoc(txt,name); }).catch(fail); }
-  else if(/\.docx$/.test(lower)){ f.arrayBuffer().then(function(buf){ return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js").then(function(){ return mammoth.extractRawText({arrayBuffer:buf}); }); }).then(function(r){ st.textContent=""; setDoc(r.value,name); }).catch(fail); }
-  else if(/\.pdf$/.test(lower)){ f.arrayBuffer().then(function(buf){ return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; return pdfjsLib.getDocument({data:buf}).promise; }).then(pdfText); }).then(function(txt){ st.textContent=""; setDoc(txt,name); }).catch(fail); }
-  else fail();
+  extractDocText({kind:"file",name:f.name,file:f}).then(function(r){ st.textContent=""; setDoc(r.text, r.title); }).catch(function(){ st.textContent=t("readerFail"); });
 }
 document.getElementById("docFetchBtn").addEventListener("click", readUrl);
 document.getElementById("docFile").addEventListener("change", function(){ if(this.files&&this.files[0]) readDocFile(this.files[0]); });
@@ -2914,19 +3186,12 @@ function langName(code){ for(var i=0;i<TLANGS.length;i++) if(TLANGS[i][0]===code
 function translateNow(){
   var txt=document.getElementById("trText").value.trim(); if(!txt){ toast(t("noTextWord")); return; }
   var from=document.getElementById("trFrom").value, to=document.getElementById("trTo").value;
-  var fromName=from==="auto"?"the source language (auto-detect it)":langName(from);
-  var msgs=[{role:"user",content:"Translate the following text from "+fromName+" to "+langName(to)+". Reply with only the translation.\n\n"+txt}];
   var out=document.getElementById("trOut"), st=document.getElementById("trStatus"), btn=document.getElementById("trBtn");
-  var cands=candidates();
-  if(!cands.length){ out.style.display="block"; out.textContent=t("transFail"); return; }
+  if(!candidates().length){ out.style.display="block"; out.textContent=t("transFail"); return; }
   btn.disabled=true; st.textContent=t("workingWord"); out.style.display="none";
-  var savedPreset=activePreset, savedDoc=docContext; activePreset=null; docContext=null;
-  var seq=Promise.resolve(), result=null;
-  cands.forEach(function(p){ seq=seq.then(function(){ if(result) return null; return withTimeout(tryProvider(p,msgs),45000).then(function(r){ result=r; }).catch(function(){ return null; }); }); });
-  seq.then(function(){
-    activePreset=savedPreset; docContext=savedDoc; paintPresetBar(); paintDocBar();
+  translateTextPromise(txt, from, to).then(function(res){
     btn.disabled=false; st.textContent="";
-    out.style.display="block"; out.textContent=result?result.text:t("transFail");
+    out.style.display="block"; out.textContent=res||t("transFail");
   });
 }
 document.getElementById("trBtn").addEventListener("click", translateNow);

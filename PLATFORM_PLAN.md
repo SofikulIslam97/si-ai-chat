@@ -17,6 +17,13 @@ provider selection + automatic FREE fallback **within the same capability only**
 4. For credit/time-limited work (video, image), before moving to another service,
    confirm that service is genuinely free too.
 5. Every category gets a Free Only filter.
+6. **Chat-centric modes (added 2026-12-06, v3.1):** selecting any category service takes
+   the user into the CHAT with that mode automatically active — no separate studio pages.
+   Each mode has its own pool of capable free services, best-quality first, automatic
+   fallback within the same capability only. In normal chat (no mode picked), the app
+   also auto-routes by intent: attachments and recognised requests (image creation,
+   translation, transcription, document reading, video creation) go to the right flow
+   automatically. A manually picked mode always overrides the automatic routing.
 
 ## Categories and sub-services
 1. **AI Chat** — General, Reasoning, Deep Research, Multimodal, Long Context, Memory Chat,
@@ -59,6 +66,18 @@ provider selection + automatic FREE fallback **within the same capability only**
   Utilities (QR, word counter, password generator, unit converter, age calculator — all
   on-device). Chat presets (Reasoning, Coding, Research, Fact Check, Tutor, Business)
   power the Coding, Education and Business categories.
+- **v3.1 SHIPPED (2026-12-06):** the platform is now chat-centric. Every category service
+  opens the chat with its mode active (unified mode bar replaces the preset chip):
+  Image mode runs a quality-first pool (Gemini image model → Hugging Face FLUX →
+  Pollinations) and posts pictures in the chat with Download / Another one; Document mode
+  parses PDF/Word/text attachments in the chat (shared extraction with the docs studio);
+  Translate mode adds From/To pickers to the mode bar; Audio mode transcribes attached
+  recordings via Groq Whisper (with a summarise variant) and speaks typed text; Video mode
+  transcribes attached files and honestly declines creation requests (still no free
+  browser route). Normal chat additionally auto-routes by intent (attachments first, then
+  keyword rules for video/image/translation), with a small routed note on the reply;
+  a manually selected mode always wins. The v3.0 studio pages remain in the code but are
+  no longer routed to (Utilities tools page unchanged).
 - Still honestly unavailable: video generation (all real services are paid-credit based,
   no free browser API) and true autonomous agents (need to run programs/browse, beyond a
   web app). Voice cloning, music generation, background removal, OCR, Excel/PowerPoint
