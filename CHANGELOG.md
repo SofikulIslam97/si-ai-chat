@@ -1,5 +1,12 @@
 # Changelog — SI AI Chat
 
+## v2.20 (web preview — APK build follows later, in one go)
+- **Replies are now formatted properly (Markdown rendering):** bold text shows bold, lists and numbered lists are real lists, headings and dividers render cleanly, code blocks get their own panel — the raw `**`, `***` and `*` marks no longer appear in answers. (The renderer was tested against real model replies, including Bengali numbered lists; a cross-line bold bug found in testing was fixed before release)
+- **Copy button on every reply:** one tap copies the whole answer (built for exactly the "write me a script I can copy" case)
+- **Streaming answers:** replies now appear word-by-word as the model writes them, instead of all at once after a long wait. Works on Gemini and OpenAI-style providers; providers without streaming fall back to the previous whole-answer mode automatically
+- **"Answered by" line tidied:** the dot and text now stay together on one tidy line
+- **Reading room:** the message box shrinks when you tap outside it (tap the conversation to read), and grows back when you tap the box to type
+
 ## v2.19 (web preview — APK build follows later, in one go)
 - **You can now see what the app is doing while you wait:** the "Thinking" bubble shows live progress — which provider it is trying (e.g. "Trying OpenRouter (2/5)") and how many seconds have passed — instead of a silent spinner
 - **No more endless waiting:** each provider attempt in Auto mode now has a 25-second limit (90 seconds when a single model is pinned). A slow provider (for example AI Horde's queue) can no longer block the whole chain forever — the app moves on, and the reply note / error message now says "timed out" for that provider

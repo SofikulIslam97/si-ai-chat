@@ -303,6 +303,25 @@ body.lang-bn .field label{text-transform:none;letter-spacing:0;font-size:13px}
 .model-pick-btn .mpb-name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .model-pick-btn .mpb-sub{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
 .typing-status{margin-top:5px;font-size:12px;color:var(--muted);font-weight:600;min-height:14px}
+.msg.ai .bubble{white-space:normal}
+.bubble p{margin:0 0 9px}
+.bubble p:last-child{margin-bottom:0}
+.bubble ul,.bubble ol{margin:2px 0 9px;padding-left:20px}
+.bubble li{margin:2px 0}
+.bubble h3{font-size:16px;margin:10px 0 5px}
+.bubble h4{font-size:15px;margin:9px 0 4px}
+.bubble h3:first-child,.bubble h4:first-child{margin-top:0}
+.bubble hr{border:none;border-top:1px solid var(--line);margin:10px 0}
+.bubble code{background:rgba(127,127,127,.18);border-radius:5px;padding:1px 5px;font-size:13px}
+.md-pre{background:#0b1220;color:#e5e7eb;border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:12.5px;line-height:1.55;margin:6px 0 9px;white-space:pre;font-family:ui-monospace,Menlo,Consolas,monospace}
+.md-pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.bubble blockquote{border-left:3px solid var(--line);margin:6px 0;padding-left:10px;color:var(--muted)}
+.meta{align-items:flex-start}
+.meta::before{flex:0 0 auto;margin-top:3px}
+.meta-txt{flex:1 1 auto;min-width:0;line-height:1.45}
+.copy-btn{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.copy-btn svg{width:12px;height:12px}
+.composer.compact{padding-top:6px;padding-bottom:8px}
 .test-btn:disabled{opacity:.55}
 .get-key{font-size:13px;font-weight:600;text-decoration:none;padding:6px 0}
 .test-result{font-size:13px;font-weight:700}
@@ -570,7 +589,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.19</span>
+        <span class="ver" data-i18n="version">Version 2.20</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -689,7 +708,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.19";
+var APP_VERSION="2.20";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -822,7 +841,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.19", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.20", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -837,7 +856,7 @@ en:{
   autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
+  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", timeoutWord:"timed out", timeoutSuffix:" (timed out)", tryingPrefix:"Trying ", secSuffix:"s", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -909,7 +928,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.১৯", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.২০", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -924,7 +943,7 @@ bn:{
   autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", timeoutWord:" সময় শেষ", timeoutSuffix:" (সময় শেষ)", tryingPrefix:"চেষ্টা চলছে: ", secSuffix:" সেকেন্ড", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -1284,6 +1303,30 @@ function tryProvider(p,msgs,override){
   var m1=getModel(p);
   return callProvider(p,msgs,m1).then(function(r){ return {text:r.text, model:m1, usage:r.usage}; }).catch(function(e1){ if(p.fallbackModel&&p.fallbackModel!==m1){ return callProvider(p,msgs,p.fallbackModel).then(function(r){ return {text:r.text, model:p.fallbackModel, usage:r.usage}; }).catch(function(e2){ throw e2; }); } throw e1; });
 }
+function noStreamErr(){ var e=new Error("nostream"); e.nostream=true; return e; }
+function ssePump(res,onJson){
+  var reader=res.body.getReader(); var dec=new TextDecoder(); var buf="";
+  function step(){ return reader.read().then(function(rd){ if(rd.done) return null; buf+=dec.decode(rd.value,{stream:true}); var parts=buf.split("\n"); buf=parts.pop(); parts.forEach(function(line){ line=line.trim(); if(line.indexOf("data:")===0){ var d=line.slice(5).trim(); if(d&&d!=="[DONE]"){ try{ onJson(JSON.parse(d)); }catch(e){} } } }); return step(); }); }
+  return step();
+}
+function callGeminiStream(p,msgs,model,onChunk){
+  var contents=msgs.map(function(m){ return {role:m.role==="assistant"?"model":"user",parts:geminiParts(m)}; });
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":streamGenerateContent?alt=sse",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":keys[p.id]},body:JSON.stringify({systemInstruction:{parts:[{text:buildSystemPrompt()}]},contents:contents,generationConfig:{maxOutputTokens:2048}})}).then(function(res){ if(!res.ok) throw httpError(res.status); if(!res.body||!res.body.getReader) throw noStreamErr(); var full="", usage=null; return ssePump(res,function(d){ var cand=d.candidates&&d.candidates[0]; var parts=cand&&cand.content&&cand.content.parts; if(parts){ var tx=parts.map(function(x){ return x.text||""; }).join(""); if(tx){ full+=tx; onChunk(tx); } } if(d.usageMetadata) usage=d.usageMetadata.totalTokenCount||usage; }).then(function(){ if(!full) throw new Error("empty"); return {text:full, usage:usage}; }); });
+}
+function callOpenAIStyleStream(p,msgs,model,onChunk){
+  var url=p.base, headers={"Content-Type":"application/json"};
+  if(p.type!=="pollinations"){ var kk=p.fixedKey||keys[p.id]; if(kk) headers["Authorization"]="Bearer "+kk; }
+  var full=[{role:"system",content:buildSystemPrompt()}].concat(msgs.map(function(m){ return openaiMsg(p,m); }));
+  return fetch(url,{method:"POST",headers:headers,body:JSON.stringify({model:model,messages:full,stream:true})}).then(function(res){ if(!res.ok) throw httpError(res.status); if(!res.body||!res.body.getReader) throw noStreamErr(); var text="", usage=null; return ssePump(res,function(d){ var ch=d.choices&&d.choices[0]; var dl=ch&&ch.delta; var tx=dl?(dl.content||""):""; if(tx){ text+=tx; onChunk(tx); } if(d.usage) usage=d.usage.total_tokens||usage; }).then(function(){ if(!text) throw new Error("empty"); return {text:text, usage:usage}; }); });
+}
+function tryProviderStream(p,msgs,override,onChunk){
+  if(p.type!=="gemini"&&p.type!=="openai"&&p.type!=="pollinations") return Promise.reject(noStreamErr());
+  var used=0; function wrap(t){ used++; onChunk(t); }
+  function go(model){ var pr=p.type==="gemini"?callGeminiStream(p,msgs,model,wrap):callOpenAIStyleStream(p,msgs,model,wrap); return pr.then(function(r){ return {text:r.text, model:model, usage:r.usage}; }); }
+  if(override) return go(override);
+  var m1=getModel(p);
+  return go(m1).catch(function(e1){ if(used===0&&p.fallbackModel&&p.fallbackModel!==m1) return go(p.fallbackModel); throw e1; });
+}
 function testProvider(id,btn){
   var p=byId(id); if(!p) return; var out=document.querySelector('[data-test-result="'+id+'"]');
   if(!p.noKey&&!isConnected(p)){ out.className="test-result bad"; out.textContent=t("addKeyFirst"); return; }
@@ -1549,6 +1592,7 @@ document.getElementById("ghConnectBtn").addEventListener("click", function(){
 
 /* Chat: threads, chips, messages */
 var msgsEl=document.getElementById("messages"), inputEl=document.getElementById("input"), sendBtn=document.getElementById("sendBtn"), threadSel=document.getElementById("threadSelect");
+var composerEl=document.getElementById("composer");
 function buildModeOptions(){ renderModelPill(); }
 function sortedThreads(){ return threads.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); }); }
 function renderThreadBar(){
@@ -1819,6 +1863,38 @@ function renderCtxChips(){
   box.innerHTML=html; box.classList.toggle("show", !!html);
 }
 function scrollChat(){ msgsEl.scrollTop=msgsEl.scrollHeight; }
+function mdHtml(src){
+  var blocks=[];
+  var s=String(src||"").replace(/```[a-zA-Z0-9]*\n?([\s\S]*?)(?:```|$)/g, function(m,c){ blocks.push(c.replace(/\n$/,"")); return "\u0001"+(blocks.length-1)+"\u0001"; });
+  s=esc(s);
+  s=s.replace(/`([^`\n]+)`/g,"<code>$1</code>");
+  s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s=s.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/__([^_\n]+)__/g,"<strong>$1</strong>");
+  s=s.replace(/(^|[^*\w])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+  var lines=s.split("\n"), out=[], list=null, para=[];
+  function flushPara(){ if(para.length){ out.push("<p>"+para.join("<br>")+"</p>"); para=[]; } }
+  function closeList(){ if(list){ out.push(list==="ul"?"</ul>":"</ol>"); list=null; } }
+  lines.forEach(function(ln){
+    var tx=ln.trim();
+    var ph=/^\u0001(\d+)\u0001$/.exec(tx);
+    if(ph){ flushPara(); closeList(); out.push("\u0002"+ph[1]+"\u0002"); return; }
+    if(!tx){ flushPara(); closeList(); return; }
+    if(/^(-{3,}|\*{3,}|_{3,})$/.test(tx)){ flushPara(); closeList(); out.push("<hr>"); return; }
+    var hm=/^(#{1,4})\s+(.*)$/.exec(tx);
+    if(hm){ flushPara(); closeList(); var lvl=hm[1].length<=2?3:4; out.push("<h"+lvl+">"+hm[2]+"</h"+lvl+">"); return; }
+    if(/^&gt;\s?/.test(tx)){ flushPara(); closeList(); out.push("<blockquote>"+tx.replace(/^&gt;\s?/,"")+"</blockquote>"); return; }
+    var um=/^[-*•]\s+(.*)$/.exec(tx);
+    if(um){ flushPara(); if(list!=="ul"){ closeList(); out.push("<ul>"); list="ul"; } out.push("<li>"+um[1]+"</li>"); return; }
+    var om=/^[0-9০-৯]+[.)]\s+(.*)$/.exec(tx);
+    if(om){ flushPara(); if(list!=="ol"){ closeList(); out.push("<ol>"); list="ol"; } out.push("<li>"+om[1]+"</li>"); return; }
+    closeList(); para.push(tx);
+  });
+  flushPara(); closeList();
+  var html=out.join("");
+  html=html.replace(/\u0002(\d+)\u0002/g, function(m,i){ return '<pre class="md-pre"><code>'+esc(blocks[+i]||"")+'</code></pre>'; });
+  return html;
+}
 function renderChat(){
   var th=getActiveThread(); var chat=th?th.messages:[];
   renderThreadBar(); renderCtxChips();
@@ -1830,10 +1906,10 @@ function renderChat(){
     d.querySelectorAll("[data-chip]").forEach(function(b){ b.addEventListener("click", function(){ inputEl.value=b.getAttribute("data-chip"); autoGrow(); inputEl.focus(); }); });
     return;
   }
-  chat.forEach(function(m){
+  chat.forEach(function(m,mi){
     var wrap=document.createElement("div");
     if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+attsHtml(m)+esc(m.content)+'</div>'; }
-    else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+esc(m.content)+'</div>'; if(m.providerName) h+='<div class="meta">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+(m.usage?' · '+fmtNum(m.usage)+' '+esc(t("tokensWord")):'')+'</div>'; wrap.innerHTML=h; }
+    else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+mdHtml(m.content)+'</div>'; h+='<div class="meta">'+(m.providerName?'<span class="meta-txt">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+(m.usage?' · '+fmtNum(m.usage)+' '+esc(t("tokensWord")):'')+'</span>':'<span class="meta-txt"></span>')+'<button type="button" class="copy-btn" data-copy-msg="'+mi+'">'+COPY_SVG+esc(t("copyWord"))+'</button></div>'; wrap.innerHTML=h; }
     msgsEl.appendChild(wrap);
   });
   scrollChat();
@@ -1841,6 +1917,10 @@ function renderChat(){
 function showErrorBubble(text){ var wrap=document.createElement("div"); wrap.className="msg error"; wrap.innerHTML='<div class="bubble">'+esc(text)+'</div>'; msgsEl.appendChild(wrap); scrollChat(); }
 function showTyping(){ var wrap=document.createElement("div"); wrap.className="msg ai typing"; wrap.id="typingRow"; wrap.innerHTML='<div class="bubble">'+esc(t("thinking"))+' <span class="dots"><i></i><i></i><i></i></span><div class="typing-status" id="typingStatus"></div></div>'; msgsEl.appendChild(wrap); scrollChat(); }
 function hideTyping(){ var tt=document.getElementById("typingRow"); if(tt) tt.remove(); }
+var COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+function legacyCopy(txt){ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); }
+function copyText(txt){ function done(){ toast(t("copiedOk")); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){ legacyCopy(txt); done(); }); } else { legacyCopy(txt); done(); } }
+msgsEl.addEventListener("click", function(e){ var b=e.target&&e.target.closest?e.target.closest("[data-copy-msg]"):null; if(!b) return; var th=getActiveThread(); if(!th) return; var m=th.messages[+b.getAttribute("data-copy-msg")]; if(m) copyText(m.content||""); });
 function candidates(){ if(mode!=="auto"){ var p=byId(mode); if(p&&isConnected(p)) return [p]; } var out=[]; chain.forEach(function(id){ var p=byId(id); if(p&&isConnected(p)) out.push(p); }); return out; }
 function sendMessage(){
   var text=inputEl.value.trim(); if(sending) return; if(!text&&!pendingAtts.length) return;
@@ -1859,7 +1939,15 @@ function sendMessage(){
   function paintStatus(){ var el=document.getElementById("typingStatus"); if(el) el.textContent=curLabel+" · "+fmtNum(Math.floor((Date.now()-startedAt)/1000))+t("secSuffix"); }
   clearInterval(window.__typeT); window.__typeT=setInterval(paintStatus,1000);
   var attemptMs=cands.length===1?90000:25000;
-  cands.forEach(function(p,idx){ seq=seq.then(function(){ if(result) return null; curLabel=t("tryingPrefix")+p.name+(cands.length>1?" ("+fmtNum(idx+1)+"/"+fmtNum(cands.length)+")":""); paintStatus(); return withTimeout(tryProvider(p,history,(modelSel&&modelSel.pid===p.id)?modelSel.model:null),attemptMs).then(function(r){ result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ failures.push({provider:p,status:e&&e.status}); return null; }); }); });
+  var streamRow=null, streamBubble=null, partial="", rafPending=false;
+  function paintStream(){ rafPending=false; if(streamBubble){ streamBubble.innerHTML=mdHtml(partial); scrollChat(); } }
+  function onChunk(txt){ if(!txt) return; if(!streamRow){ hideTyping(); streamRow=document.createElement("div"); streamRow.className="msg ai"; streamRow.innerHTML='<div class="bubble"></div>'; msgsEl.appendChild(streamRow); streamBubble=streamRow.querySelector(".bubble"); } partial+=txt; if(!rafPending){ rafPending=true; requestAnimationFrame(paintStream); } }
+  function resetStream(){ if(streamRow){ streamRow.remove(); streamRow=null; streamBubble=null; } partial=""; }
+  cands.forEach(function(p,idx){ seq=seq.then(function(){ if(result) return null; curLabel=t("tryingPrefix")+p.name+(cands.length>1?" ("+fmtNum(idx+1)+"/"+fmtNum(cands.length)+")":""); paintStatus(); resetStream();
+    var ovr=(modelSel&&modelSel.pid===p.id)?modelSel.model:null;
+    var att=tryProviderStream(p,history,ovr,onChunk).catch(function(e){ if(e&&(e.nostream||e.status)) return withTimeout(tryProvider(p,history,ovr),attemptMs); throw e; });
+    return withTimeout(att,cands.length===1?120000:60000).then(function(r){ result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ resetStream(); if(!document.getElementById("typingRow")) showTyping(); failures.push({provider:p,status:e&&e.status}); return null; });
+  }); });
   seq.then(function(){
     clearInterval(window.__typeT);
     hideTyping();
@@ -1971,8 +2059,13 @@ function startVoice(){
 }
 if(micBtn) micBtn.addEventListener("click", startVoice);
 inputEl.addEventListener("keydown", function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendMessage(); } });
-function autoGrow(){ inputEl.style.height="auto"; inputEl.style.height=Math.min(Math.max(inputEl.scrollHeight,56),150)+"px"; }
+function autoGrow(){ if(composerEl&&composerEl.classList.contains("compact")){ inputEl.style.height="30px"; return; } inputEl.style.height="auto"; inputEl.style.height=Math.min(Math.max(inputEl.scrollHeight,56),150)+"px"; }
 inputEl.addEventListener("input", autoGrow);
+function setCompact(on){ if(!composerEl) return; composerEl.classList.toggle("compact",on); autoGrow(); }
+inputEl.addEventListener("focus", function(){ setCompact(false); });
+inputEl.addEventListener("blur", function(){ setCompact(true); });
+msgsEl.addEventListener("click", function(e){ if(e.target&&e.target.closest&&e.target.closest("button,a")) return; if(document.activeElement===inputEl) inputEl.blur(); });
+setCompact(true);
 document.getElementById("headerNewChat").addEventListener("click", function(){ var th=getActiveThread(); createThread(th?th.projectId:null); showTab("chat"); renderThreadBar(); renderChat(); inputEl.focus(); });
 
 /* Settings */
