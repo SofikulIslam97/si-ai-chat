@@ -80,6 +80,11 @@ provider selection + automatic FREE fallback **within the same capability only**
   alongside: the Image/Audio/Documents/Translate category pages carry an "Open as a
   separate tool" button opening the classic studio view (Utilities rows open the tools
   page directly, as before).
+- **v3.6 (2026-12-06):** Audio — Cartesia joined the voiceover pool (Gemini TTS →
+  Cartesia → Pollinations → spoken fallback) as a key-gated voice service, with a
+  key field + voice picker in a new "Voice services" section of the Providers page.
+  Its free credits are limited, so it sits second in the pool; it is TTS-only and
+  deliberately stays out of the chat provider chain.
 - Still honestly unavailable: video generation (all real services are paid-credit based,
   no free browser API) and true autonomous agents (need to run programs/browse, beyond a
   web app). Voice cloning, music generation, background removal, OCR, Excel/PowerPoint

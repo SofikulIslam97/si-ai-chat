@@ -765,6 +765,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       </div>
       <div id="providerList"></div>
       <div id="customProviderBox"></div>
+      <div id="voiceServicesBox"></div>
     </div>
   </section>
 
@@ -783,7 +784,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 3.5</span>
+        <span class="ver" data-i18n="version">Version 3.6</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -903,7 +904,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="3.5";
+var APP_VERSION="3.6";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -1036,7 +1037,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 3.5",
+  version:"Version 3.6",
   platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
   genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
   transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
@@ -1067,7 +1068,7 @@ en:{
   autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", autoForProvider:"Auto — best model of this provider", modelsWord:"models", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", routedVoice:"🎙 Recognised as a voiceover request", voiceFileFail:"Couldn't create an audio file — playing it aloud instead", voiceNeedText:"Which text should I turn into voice? Send me the text.", audioGone:"This audio was from an earlier session — download copies stay on your device", stepTtsGemini:"Making audio with Gemini TTS…", stepTtsPollinations:"Trying Pollinations audio…", stepTranscribe:"Turning speech into text…", stepTranslate:"Translating…", stepDoc:"Reading your document…", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
+  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", routedVoice:"🎙 Recognised as a voiceover request", voiceFileFail:"Couldn't create an audio file — playing it aloud instead", voiceNeedText:"Which text should I turn into voice? Send me the text.", audioGone:"This audio was from an earlier session — download copies stay on your device", voiceServices:"Voice services", cartesiaNote:"Natural AI voices for voice-overs. Needs a free Cartesia API key; free credits are limited.", pickVoice:"Pick a voice", getKeyCartesia:"Get a free key from Cartesia", stepTtsGemini:"Making audio with Gemini TTS…", stepTtsCartesia:"Trying Cartesia voice…", stepTtsPollinations:"Trying Pollinations audio…", stepTranscribe:"Turning speech into text…", stepTranslate:"Translating…", stepDoc:"Reading your document…", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", timeoutWord:"timed out", timeoutSuffix:" (timed out)", tryingPrefix:"Trying ", secSuffix:"s", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -1139,7 +1140,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ৩.৫",
+  version:"সংস্করণ ৩.৬",
   platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
   genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
   transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
@@ -1170,7 +1171,7 @@ bn:{
   autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", autoForProvider:"Auto — এই provider-এর সেরা মডেল", modelsWord:"টি মডেল", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", routedVoice:"🎙 ভয়েস-ওভারের অনুরোধ হিসেবে চেনা হয়েছে", voiceFileFail:"অডিও ফাইল বানানো যায়নি — সরাসরি শোনানো হচ্ছে", voiceNeedText:"কোন লেখাটা কণ্ঠে রূপান্তর করব? লেখাটা লিখে পাঠান।", audioGone:"এই অডিওটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", stepTtsGemini:"Gemini TTS দিয়ে অডিও বানানো হচ্ছে…", stepTtsPollinations:"Pollinations দিয়ে চেষ্টা হচ্ছে…", stepTranscribe:"কথা থেকে লেখা তোলা হচ্ছে…", stepTranslate:"অনুবাদ করা হচ্ছে…", stepDoc:"আপনার ডকুমেন্ট পড়া হচ্ছে…", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", routedVoice:"🎙 ভয়েস-ওভারের অনুরোধ হিসেবে চেনা হয়েছে", voiceFileFail:"অডিও ফাইল বানানো যায়নি — সরাসরি শোনানো হচ্ছে", voiceNeedText:"কোন লেখাটা কণ্ঠে রূপান্তর করব? লেখাটা লিখে পাঠান।", audioGone:"এই অডিওটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", voiceServices:"ভয়েস সার্ভিস", cartesiaNote:"ভয়েস-ওভারের জন্য স্বাভাবিক AI কণ্ঠ। ফ্রি Cartesia API key লাগবে; ফ্রি ক্রেডিট সীমিত।", pickVoice:"কণ্ঠ বাছুন", getKeyCartesia:"Cartesia থেকে ফ্রি key নিন", stepTtsGemini:"Gemini TTS দিয়ে অডিও বানানো হচ্ছে…", stepTtsCartesia:"Cartesia কণ্ঠে চেষ্টা হচ্ছে…", stepTtsPollinations:"Pollinations দিয়ে চেষ্টা হচ্ছে…", stepTranscribe:"কথা থেকে লেখা তোলা হচ্ছে…", stepTranslate:"অনুবাদ করা হচ্ছে…", stepDoc:"আপনার ডকুমেন্ট পড়া হচ্ছে…", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", timeoutWord:" সময় শেষ", timeoutSuffix:" (সময় শেষ)", tryingPrefix:"চেষ্টা চলছে: ", secSuffix:" সেকেন্ড", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -1430,6 +1431,7 @@ function updateStatusPills(){
 /* Providers UI — two SEPARATE tabs: Free only / Paid only */
 var listEl=document.getElementById("providerList");
 var customBox=document.getElementById("customProviderBox");
+var voiceBox=document.getElementById("voiceServicesBox");
 function setProviderTab(tab){
   providerTab=tab;
   var fb=document.getElementById("ptabFree"), pb=document.getElementById("ptabPaid");
@@ -1463,6 +1465,7 @@ function buildProviders(){
   listEl.querySelectorAll("[data-del-custom]").forEach(function(btn){ btn.addEventListener("click", function(){ armDelete(btn, t("customDelete"), function(){ var id=btn.getAttribute("data-del-custom"); customProviders=customProviders.filter(function(x){return x.id!==id;}); saveCustomProviders(); for(var i=PROVIDERS.length-1;i>=0;i--){ if(PROVIDERS[i].id===id) PROVIDERS.splice(i,1); } delete keys[id]; delete models[id]; saveJSON(LS.keys,keys); saveJSON(LS.models,models); chain=chain.filter(function(c){return c!==id;}); saveJSON(LS.chain,chain); buildProviders(); refreshStatus(); }); }); });
   PROVIDERS.forEach(function(p){ if(isConnected(p)||p.noKey) discoverModels(p,false); });
   buildCustomForm();
+  buildVoiceServices();
   updateStatusPills();
 }
 function buildCustomForm(){
@@ -1491,6 +1494,62 @@ function buildCustomForm(){
     buildProviders(); refreshStatus();
     var m2=document.getElementById("custMsg"); if(m2){ m2.className="test-result ok"; m2.textContent=t("customAdded"); }
   });
+}
+
+/* Voice services — Cartesia (TTS specialist: joins the voiceover pool only, never the chat chain) */
+var cartesiaVoicesCache=null;
+function cartesiaHeaders(){ return {"X-API-Key":keys.cartesia||"","Cartesia-Version":"2025-04-16"}; }
+function fetchCartesiaVoices(force){
+  if(cartesiaVoicesCache&&!force) return Promise.resolve(cartesiaVoicesCache);
+  return fetch("https://api.cartesia.ai/voices",{headers:cartesiaHeaders()}).then(function(r){ if(!r.ok) throw httpError(r.status); return r.json(); }).then(function(d){
+    var arr=Array.isArray(d)?d:((d&&Array.isArray(d.data))?d.data:[]);
+    cartesiaVoicesCache=arr.filter(function(v){ return v&&v.id; }).map(function(v){ return {id:String(v.id),name:v.name||String(v.id),language:v.language||""}; });
+    return cartesiaVoicesCache;
+  });
+}
+function paintCartesiaStatus(){
+  var st=document.getElementById("cartesiaStatus"); if(!st) return;
+  var on=!!keys.cartesia;
+  st.classList.toggle("on", on);
+  var tx=st.querySelector("[data-cartesia-status-text]"); if(tx) tx.textContent=on?t("connectedShort"):t("noKey");
+}
+function updateCartesiaVoiceBtn(){
+  var nm=document.querySelector("[data-cartesia-voice-name]"); if(nm) nm.textContent=keys.cartesia_voice_name||t("pickVoice");
+}
+function buildVoiceServices(){
+  if(!voiceBox) return;
+  voiceBox.innerHTML="";
+  var head=document.createElement("div"); head.className="page-head"; head.style.marginTop="20px";
+  head.innerHTML="<h2>"+esc(t("voiceServices"))+"</h2>";
+  voiceBox.appendChild(head);
+  var card=document.createElement("div"); card.className="p-card";
+  var html="";
+  html+='<div class="p-head"><div class="p-tile" style="background:#e8590c">Ca</div><div class="p-main"><div class="p-name">Cartesia</div><div class="p-note">'+esc(t("cartesiaNote"))+'</div><span class="free-tag">'+esc(t("freeTag"))+'</span></div><div class="status" id="cartesiaStatus"><span class="dot"></span><span data-cartesia-status-text>'+esc(t("noKey"))+'</span></div></div>';
+  html+='<div class="field"><label for="key-cartesia">'+esc(t("apiKey"))+'</label><div class="key-row"><input type="password" id="key-cartesia" data-cartesia-key autocomplete="off" placeholder="'+esc(t("keyPh"))+'" value="'+esc(keys.cartesia||"")+'"/><button type="button" class="eye-btn" data-cartesia-eye>'+esc(t("show"))+'</button></div></div>';
+  html+='<div class="field"><label>'+esc(t("pickVoice"))+'</label><button type="button" class="model-pick-btn" data-cartesia-pickvoice><span class="mpb-name" data-cartesia-voice-name>'+esc(keys.cartesia_voice_name||t("pickVoice"))+'</span><span class="mpb-sub">'+esc(t("chooseModel"))+'</span></button></div>';
+  html+='<div class="p-actions"><button type="button" class="test-btn" data-cartesia-test>'+esc(t("test"))+'</button><span class="test-result" data-test-result="cartesia"></span><a class="get-key" href="https://play.cartesia.ai/console" target="_blank" rel="noopener">'+esc(t("getKeyCartesia"))+' ↗</a></div>';
+  card.innerHTML=html; voiceBox.appendChild(card);
+  var kinp=card.querySelector("[data-cartesia-key]");
+  kinp.addEventListener("input", function(){ keys.cartesia=kinp.value.trim(); cartesiaVoicesCache=null; saveJSON(LS.keys,keys); paintCartesiaStatus(); });
+  card.querySelector("[data-cartesia-eye]").addEventListener("click", function(){ var b=this; if(kinp.type==="password"){ kinp.type="text"; b.textContent=t("hide"); } else { kinp.type="password"; b.textContent=t("show"); } });
+  card.querySelector("[data-cartesia-pickvoice]").addEventListener("click", function(){ openCartesiaVoiceSheet(); });
+  card.querySelector("[data-cartesia-test]").addEventListener("click", function(){ testCartesia(this); });
+  paintCartesiaStatus();
+}
+function testCartesia(btn){
+  var out=document.querySelector('[data-test-result="cartesia"]'); if(!out) return;
+  if(!keys.cartesia){ out.className="test-result bad"; out.textContent=t("addKeyFirst"); return; }
+  btn.disabled=true; out.className="test-result"; out.textContent=t("testing");
+  fetchCartesiaVoices(true).then(function(vs){ out.className="test-result ok"; out.textContent=t("testOk")+" · "+fmtNum(vs.length)+(lang==="bn"?"টি কণ্ঠ":" voices"); }).catch(function(e){ out.className="test-result bad"; out.textContent=t("testFailPrefix")+(e&&e.status?" (HTTP "+e.status+")":"")+t("testFailSuffix"); }).then(function(){ btn.disabled=false; });
+}
+function openCartesiaVoiceSheet(){
+  sheetFor="cartesia-voices";
+  setSheetTitle(t("pickVoice"));
+  var sh=document.getElementById("modelSheet"), ov=document.getElementById("modelOverlay");
+  var inp=document.getElementById("modelSearch"); if(inp) inp.value="";
+  renderModelList("");
+  sh.classList.add("open"); ov.classList.add("show"); sh.setAttribute("aria-hidden","false");
+  if(keys.cartesia){ fetchCartesiaVoices(false).then(function(){ if(sheetFor==="cartesia-voices") renderModelList(""); }).catch(function(){ if(sheetFor==="cartesia-voices") renderModelList(""); }); }
 }
 
 /* API */
@@ -2084,6 +2143,20 @@ function closeModelSheet(){
 function renderModelList(q){
   var list=document.getElementById("modelList"); if(!list) return;
   list.innerHTML=""; q=(q||"").trim().toLowerCase();
+  if(sheetFor==="cartesia-voices"){
+    if(!keys.cartesia){ list.innerHTML='<div class="drawer-empty">'+esc(t("addKeyFirst"))+'</div>'; return; }
+    if(!cartesiaVoicesCache){ list.innerHTML='<div class="drawer-empty">'+esc(t("testing"))+'</div>'; return; }
+    var cvs=cartesiaVoicesCache.filter(function(v){ return !q||v.name.toLowerCase().indexOf(q)>-1||(v.language||"").toLowerCase().indexOf(q)>-1; });
+    cvs.forEach(function(v){
+      var selV=keys.cartesia_voice===v.id;
+      var vr=document.createElement("button"); vr.type="button"; vr.className="model-row"+(selV?" sel":"");
+      vr.innerHTML='<span class="m-main"><span class="m-name">'+esc(v.name)+'</span><span class="m-sub">'+esc(v.language||"")+'</span></span>'+(selV?'<span class="m-check">✓</span>':'');
+      vr.addEventListener("click", function(){ keys.cartesia_voice=v.id; keys.cartesia_voice_name=v.name; saveJSON(LS.keys,keys); updateCartesiaVoiceBtn(); closeModelSheet(); });
+      list.appendChild(vr);
+    });
+    if(!list.children.length) list.innerHTML='<div class="drawer-empty">—</div>';
+    return;
+  }
   if(!sheetFor&&sheetStep===1){
     if(!q||"auto".indexOf(q)>-1||t("autoMode").toLowerCase().indexOf(q)>-1){
       var a=document.createElement("button"); a.type="button"; a.className="model-row"+(!modelSel?" sel":"");
@@ -3120,15 +3193,33 @@ function pollinationsAudio(text){
     return r.blob();
   }).then(function(b){ return URL.createObjectURL(b); });
 }
+function cartesiaTts(text){
+  var voiceId=keys.cartesia_voice||null;
+  var getVoice=voiceId?Promise.resolve(voiceId):fetchCartesiaVoices(false).then(function(vs){ if(!vs.length) throw new Error("no voices"); return vs[0].id; });
+  return getVoice.then(function(vid){
+    return fetch("https://api.cartesia.ai/tts/bytes",{method:"POST",headers:{"X-API-Key":keys.cartesia,"Cartesia-Version":"2025-04-16","Content-Type":"application/json"},body:JSON.stringify({model_id:"sonic-3",transcript:text,voice:{mode:"id",id:vid},output_format:{container:"mp3",bit_rate:128000,sample_rate:44100},language:"bn"})});
+  }).then(function(r){
+    if(!r.ok) throw httpError(r.status);
+    var ct=(r.headers&&r.headers.get)?(r.headers.get("content-type")||""):"";
+    return r.blob().then(function(b){
+      if(!b||!b.size) throw new Error("empty audio");
+      if(ct.indexOf("application/json")===0) throw new Error("not audio");
+      return b;
+    });
+  }).then(function(b){
+    return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){ res(fr.result); }; fr.onerror=function(){ rej(new Error("read fail")); }; fr.readAsDataURL(b); });
+  });
+}
 function makeVoiceover(text, noteLine){
   var th=getActiveThread(); if(!th) return;
   sending=true; sendBtn.disabled=true; showTyping();
-  startStepStatus(keys.gemini?"stepTtsGemini":"stepTtsPollinations");
+  startStepStatus(keys.gemini?"stepTtsGemini":(keys.cartesia?"stepTtsCartesia":"stepTtsPollinations"));
   var attempts=[];
-  if(keys.gemini) attempts.push({name:"Google Gemini", run:function(){ return geminiTts(text); }});
-  attempts.push({name:"Pollinations", run:function(){ return pollinationsAudio(text); }});
+  if(keys.gemini) attempts.push({name:"Google Gemini", step:"stepTtsGemini", run:function(){ return geminiTts(text); }});
+  if(keys.cartesia) attempts.push({name:"Cartesia", step:"stepTtsCartesia", run:function(){ return cartesiaTts(text); }});
+  attempts.push({name:"Pollinations", step:"stepTtsPollinations", run:function(){ return pollinationsAudio(text); }});
   var seq=Promise.resolve(), result=null;
-  attempts.forEach(function(a){ seq=seq.then(function(){ if(result) return null; setStepStatus(a.name==="Google Gemini"?"stepTtsGemini":"stepTtsPollinations"); return withTimeout(Promise.resolve().then(a.run),45000).then(function(src){ result={src:src,providerName:a.name}; }).catch(function(){ return null; }); }); });
+  attempts.forEach(function(a){ seq=seq.then(function(){ if(result) return null; setStepStatus(a.step); return withTimeout(Promise.resolve().then(a.run),45000).then(function(src){ result={src:src,providerName:a.name}; }).catch(function(){ return null; }); }); });
   seq.then(function(){
     stopStepStatus(); hideTyping(); sending=false; sendBtn.disabled=false;
     if(result){ var m={role:"assistant",kind:"audio",content:"",providerName:result.providerName}; if(noteLine) m.note=noteLine; storeAudioSrc(m,result.src); th.messages.push(m); th.updatedAt=Date.now(); saveThreads(); renderChat(); }
