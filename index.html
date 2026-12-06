@@ -168,6 +168,7 @@ header .dots-btn{margin-left:-8px;border:0;box-shadow:none;background:transparen
 .m-ctx{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);background:var(--surface2);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
 .model-row.sel .m-ctx{background:var(--surface)}
 .m-check{flex:0 0 auto;color:var(--accent);font-weight:800;font-size:16px}
+.m-chev{flex:0 0 auto;color:var(--muted);font-size:22px;font-weight:700;line-height:1}
 .cm-label{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:2px 2px 8px}
 .hist-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
 .hist-row:active{background:var(--surface2)}
@@ -781,7 +782,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 3.1</span>
+        <span class="ver" data-i18n="version">Version 3.2</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -901,7 +902,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="3.1";
+var APP_VERSION="3.2";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -1034,7 +1035,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 3.1",
+  version:"Version 3.2",
   platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
   genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
   transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
@@ -1062,7 +1063,7 @@ en:{
   show:"Show", hide:"Hide", test:"Test", testing:"Testing…", testOk:"✓ Working", testFailPrefix:"✗ Failed", testFailSuffix:" — check key or model", addKeyFirst:"Add a key first",
   noKeyTag:"No key needed · Experimental",
   autoMode:"Auto (follows chain, switches automatically)", onlyPrefix:"Only ",
-  autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", findingModels:"Finding models…",
+  autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", autoForProvider:"Auto — best model of this provider", modelsWord:"models", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
   thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
@@ -1137,7 +1138,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ৩.১",
+  version:"সংস্করণ ৩.২",
   platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
   genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
   transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
@@ -1165,7 +1166,7 @@ bn:{
   show:"দেখান", hide:"লুকান", test:"পরীক্ষা করুন", testing:"পরীক্ষা চলছে…", testOk:"✓ কাজ করছে", testFailPrefix:"✗ ব্যর্থ", testFailSuffix:" — key বা মডেল ঠিক আছে তো?", addKeyFirst:"আগে key বসান",
   noKeyTag:"key লাগে না (পরীক্ষামূলক)",
   autoMode:"অটো (চেইন অনুযায়ী নিজে বদলাবে)", onlyPrefix:"শুধু ",
-  autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", findingModels:"মডেল খোঁজা হচ্ছে…",
+  autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", autoForProvider:"Auto — এই provider-এর সেরা মডেল", modelsWord:"টি মডেল", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
   thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
@@ -2044,14 +2045,17 @@ function renderModelPill(){
   var lbl=document.getElementById("modelPillLabel"); if(!lbl) return;
   if(modelSel){
     var p=byId(modelSel.pid);
-    if(p&&isConnected(p)){ var e=catalogEntry(p.id, modelSel.model); lbl.textContent=p.name+" \u00b7 "+(e?e[1]:modelSel.model); return; }
+    if(p&&isConnected(p)){ if(modelSel.providerAuto){ lbl.textContent=p.name+" \u00b7 "+t("autoModeShort"); return; } var e=catalogEntry(p.id, modelSel.model); lbl.textContent=p.name+" \u00b7 "+(e?e[1]:modelSel.model); return; }
     modelSel=null; saveJSON(LS.modelSel,null); mode="auto"; saveJSON(LS.mode,mode);
   }
   lbl.textContent=t("autoModeShort");
 }
 var sheetFor=null;
+var sheetStep=1, sheetPid=null;
+function setSheetTitle(txt){ var el=document.querySelector("#modelSheet .sheet-title"); if(el) el.textContent=txt; }
 function openModelSheet(){
   sheetFor=null;
+  sheetStep=1; sheetPid=null; setSheetTitle(t("modelPickerTitle"));
   var sh=document.getElementById("modelSheet"), ov=document.getElementById("modelOverlay");
   renderModelList("");
   var inp=document.getElementById("modelSearch"); if(inp) inp.value="";
@@ -2059,6 +2063,7 @@ function openModelSheet(){
 }
 function openCardModelSheet(pid){
   sheetFor=pid;
+  setSheetTitle(t("modelPickerTitle"));
   var sh=document.getElementById("modelSheet"), ov=document.getElementById("modelOverlay");
   var inp=document.getElementById("modelSearch"); if(inp) inp.value="";
   renderModelList("");
@@ -2072,25 +2077,61 @@ function closeModelSheet(){
 function renderModelList(q){
   var list=document.getElementById("modelList"); if(!list) return;
   list.innerHTML=""; q=(q||"").trim().toLowerCase();
-  if(!sheetFor&&(!q||"auto".indexOf(q)>-1||t("autoMode").toLowerCase().indexOf(q)>-1)){
-    var a=document.createElement("button"); a.type="button"; a.className="model-row"+(!modelSel?" sel":"");
-    a.innerHTML='<span class="m-main"><span class="m-name">'+esc(t("autoMode"))+'</span><span class="m-sub">'+esc(t("autoDesc"))+'</span></span>'+(!modelSel?'<span class="m-check">\u2713</span>':'');
-    a.addEventListener("click", function(){ setModelSel(null); closeModelSheet(); });
-    list.appendChild(a);
+  if(!sheetFor&&sheetStep===1){
+    if(!q||"auto".indexOf(q)>-1||t("autoMode").toLowerCase().indexOf(q)>-1){
+      var a=document.createElement("button"); a.type="button"; a.className="model-row"+(!modelSel?" sel":"");
+      a.innerHTML='<span class="m-main"><span class="m-name">'+esc(t("autoMode"))+'</span><span class="m-sub">'+esc(t("autoDesc"))+'</span></span>'+(!modelSel?'<span class="m-check">\u2713</span>':'');
+      a.addEventListener("click", function(){ setModelSel(null); closeModelSheet(); });
+      list.appendChild(a);
+    }
+    PROVIDERS.forEach(function(p){
+      if(!isConnected(p)) return;
+      if(q&&p.name.toLowerCase().indexOf(q)===-1) return;
+      var entries=providerEntries(p);
+      var cur=getModel(p), has=false;
+      entries.forEach(function(e){ if(e[0]===cur) has=true; });
+      var cnt=entries.length+(has?0:1);
+      var cntTxt=lang==="bn"?fmtNum(cnt)+t("modelsWord"):fmtNum(cnt)+" "+t("modelsWord");
+      var selP=modelSel&&modelSel.pid===p.id;
+      var r=document.createElement("button"); r.type="button"; r.className="model-row"+(selP?" sel":"");
+      r.innerHTML='<span class="p-tile" style="background:'+p.color+';width:36px;height:36px;font-size:12px;border-radius:10px">'+esc(p.short)+'</span><span class="m-main"><span class="m-name">'+esc(p.name)+'</span><span class="m-sub">'+esc(cntTxt)+'</span></span>'+(selP?'<span class="m-check">\u2713</span>':'')+'<span class="m-chev">\u203a</span>';
+      r.addEventListener("click", function(){ sheetStep=2; sheetPid=p.id; var inp=document.getElementById("modelSearch"); if(inp) inp.value=""; setSheetTitle(p.name); renderModelList(""); discoverModels(p,false); });
+      list.appendChild(r);
+    });
+    if(!list.children.length) list.innerHTML='<div class="drawer-empty">\u2014</div>';
+    return;
+  }
+  var onlyPid=sheetFor||sheetPid;
+  if(!sheetFor){
+    var bp=byId(sheetPid);
+    var bk=document.createElement("button"); bk.type="button"; bk.className="model-row";
+    bk.innerHTML='<span class="m-main"><span class="m-name">\u2190 '+esc(t("backWord"))+'</span></span>';
+    bk.addEventListener("click", function(){ sheetStep=1; sheetPid=null; var inp=document.getElementById("modelSearch"); if(inp) inp.value=""; setSheetTitle(t("modelPickerTitle")); renderModelList(""); });
+    list.appendChild(bk);
+    if(bp&&(!q||t("autoForProvider").toLowerCase().indexOf(q)>-1||"auto".indexOf(q)>-1)){
+      var selA=modelSel&&modelSel.providerAuto&&modelSel.pid===bp.id;
+      var pa=document.createElement("button"); pa.type="button"; pa.className="model-row"+(selA?" sel":"");
+      pa.innerHTML='<span class="m-main"><span class="m-name">'+esc(t("autoForProvider"))+'</span><span class="m-sub">'+esc(bp.name)+'</span></span>'+(selA?'<span class="m-check">\u2713</span>':'');
+      pa.addEventListener("click", function(){ setModelSel({pid:bp.id, providerAuto:true}); closeModelSheet(); });
+      list.appendChild(pa);
+    }
   }
   PROVIDERS.forEach(function(p){
-    if(sheetFor){ if(p.id!==sheetFor) return; } else if(!isConnected(p)) return;
+    if(p.id!==onlyPid) return;
+    if(!sheetFor&&!isConnected(p)) return;
     var entries=providerEntries(p);
     var cur=getModel(p), has=false;
     entries.forEach(function(e){ if(e[0]===cur) has=true; });
     if(!has) entries.unshift([cur,cur,null,true]);
     var rows=entries.filter(function(e){ return !q||e[1].toLowerCase().indexOf(q)>-1||e[0].toLowerCase().indexOf(q)>-1||p.name.toLowerCase().indexOf(q)>-1; });
-    if(!rows.length) return;
-    var gh=document.createElement("div"); gh.className="m-group";
-    gh.innerHTML='<span class="p-tile" style="background:'+p.color+'">'+esc(p.short)+'</span><span class="m-gname">'+esc(p.name)+'</span><span class="'+(p.tier==="paid"?"paid-tag":"free-tag")+'">'+esc(p.tier==="paid"?t("paidTag"):t("freeTag"))+'</span>';
-    list.appendChild(gh);
+    if(sheetFor){
+      if(!rows.length) return;
+      var gh=document.createElement("div"); gh.className="m-group";
+      gh.innerHTML='<span class="p-tile" style="background:'+p.color+'">'+esc(p.short)+'</span><span class="m-gname">'+esc(p.name)+'</span><span class="'+(p.tier==="paid"?"paid-tag":"free-tag")+'">'+esc(p.tier==="paid"?t("paidTag"):t("freeTag"))+'</span>';
+      list.appendChild(gh);
+    }
     rows.forEach(function(e){
-      var sel=sheetFor?(e[0]===getModel(p)):(modelSel&&modelSel.pid===p.id&&modelSel.model===e[0]);
+      var sel=sheetFor?(e[0]===getModel(p)):(modelSel&&modelSel.pid===p.id&&!modelSel.providerAuto&&modelSel.model===e[0]);
       var r=document.createElement("button"); r.type="button"; r.className="model-row"+(sel?" sel":"");
       r.innerHTML='<span class="m-main"><span class="m-name">'+esc(e[1])+'</span><span class="m-sub">'+esc(e[0])+(e[3]?" \u00b7 "+esc(t("yourModel")):"")+'</span></span><span class="m-ctx">'+fmtCtx(e[2])+'</span>'+(sel?'<span class="m-check">\u2713</span>':'');
       r.addEventListener("click", function(){ if(sheetFor){ models[p.id]=e[0]; saveJSON(LS.models,models); updateCardModelBtn(p); renderModelPill(); } else setModelSel({pid:p.id, model:e[0]}); closeModelSheet(); });
@@ -2244,7 +2285,7 @@ function sendMessage(){
   function onChunk(txt){ if(!txt) return; if(!streamRow){ hideTyping(); streamRow=document.createElement("div"); streamRow.className="msg ai"; streamRow.innerHTML='<div class="bubble"></div>'; msgsEl.appendChild(streamRow); streamBubble=streamRow.querySelector(".bubble"); } partial+=txt; if(!rafPending){ rafPending=true; requestAnimationFrame(paintStream); } }
   function resetStream(){ if(streamRow){ streamRow.remove(); streamRow=null; streamBubble=null; } partial=""; }
   cands.forEach(function(p,idx){ seq=seq.then(function(){ if(result) return null; curLabel=t("tryingPrefix")+p.name+(cands.length>1?" ("+fmtNum(idx+1)+"/"+fmtNum(cands.length)+")":""); paintStatus(); resetStream();
-    var ovr=(modelSel&&modelSel.pid===p.id)?modelSel.model:null;
+    var ovr=(modelSel&&modelSel.pid===p.id&&!modelSel.providerAuto)?modelSel.model:null;
     attGen++; var myGen=attGen; var myChunk=function(t){ if(myGen===attGen) onChunk(t); };
     var att=tryProviderStream(p,history,ovr,myChunk).catch(function(e){ if(e&&(e.nostream||(e.status&&!e.slow))) return withTimeout(tryProvider(p,history,ovr),attemptMs); throw e; });
     return withTimeout(att,cands.length===1?120000:60000).then(function(r){ attGen++; result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ resetStream(); if(!document.getElementById("typingRow")) showTyping(); failures.push({provider:p,status:e&&e.status}); return null; });
