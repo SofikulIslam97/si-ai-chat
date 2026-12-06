@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.23 (web preview — APK build follows later, in one go)
+- **OpenRouter account-connect (no key typing):** the OpenRouter card now has a "Connect with OpenRouter" button. It opens OpenRouter's own login page (official PKCE flow); after you sign in and approve, the app receives its key automatically and saves it — no copying keys. The manual key field stays for anyone who prefers it. Verified before building: OpenRouter's key-exchange endpoint answers browsers from this site's origin. Note: account-connect like this exists only where the company officially offers it — OpenRouter is one; most AI services offer no such flow (keys only). Hugging Face also offers an official sign-in flow, but it first needs a one-time OAuth app registration by the account owner
+
 ## v2.22 (web preview — APK build follows later, in one go)
 - **More detailed, better-organised answers:** the built-in instruction now tells every model that when a question calls for detail (like "what can you do" or "explain in detail") it should give a complete answer organised into clear sections with headings and bullet lists instead of a short summary — while short questions still get short answers
 - **Share and Listen buttons on every reply**, next to the existing Copy button: **Share** sends the answer through the phone's share sheet (or copies it if sharing isn't available), and **Listen** reads the answer aloud with the phone's free built-in voice in the app's language (tap again to stop)
