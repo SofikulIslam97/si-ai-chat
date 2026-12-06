@@ -590,7 +590,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.23</span>
+        <span class="ver" data-i18n="version">Version 2.24</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -709,7 +709,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.23";
+var APP_VERSION="2.24";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -842,7 +842,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.23", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.24", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -863,7 +863,7 @@ en:{
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
   limitSuffix:" (limit reached)", keyWrongSuffix:" (wrong key / no permission)",
   confirmBtn:"Sure? Tap again",
-  getKeyGemini:"Get a free key from Google AI Studio", getKeyGroq:"Get a free key from Groq Console", getKeyOpenRouter:"Get a free key from OpenRouter", getKeyMistral:"Get a free key from Mistral Console", getKeyCerebras:"Get a free key from Cerebras Cloud", getKeyCohere:"Get a free key from Cohere Dashboard", getKeyNvidia:"Get a free key from build.nvidia.com", getKeyHF:"Get a free token from Hugging Face", getKeyGithub:"Create a token on GitHub", getKeyCF:"Get a token from Cloudflare Dashboard", getKeySamba:"Get a free key from SambaNova Cloud", getKeyZhipu:"Get a free key from z.ai", getKeyOpencode:"Get a key from opencode.ai",
+  getKeyGemini:"Get a free key from Google AI Studio", getKeyGroq:"Get a free key from Groq Console", getKeyOpenRouter:"Get a free key from OpenRouter", getKeyMistral:"Get a free key from Mistral Console", getKeyCerebras:"Get a free key from Cerebras Cloud", getKeyCohere:"Get a free key from Cohere Dashboard", getKeyNvidia:"Get a free key from build.nvidia.com", getKeyHF:"Get a free token from Hugging Face", getKeyGithub:"Create a token on GitHub", getKeyCF:"Get a token from Cloudflare Dashboard", getKeySamba:"Get a free key from SambaNova Cloud", getKeyZhipu:"Get a free key from z.ai", getQwenKey:"Get an API key (free quota)", getKeyOpencode:"Get a key from opencode.ai",
   projectsTitle:"Projects", projectsHint:"Keep related chats together. Each project has its own instructions that the agent follows in every chat inside it.",
   newProject:"+ New project", projNameLabel:"Project name", projNamePh:"e.g. Cartoon stories", projDescLabel:"Description (optional)", projDescPh:"What is this project about?", projInstrLabel:"Project instructions", projInstrPh:"Instructions the agent must follow in this project's chats…",
   saveProject:"Save project", cancel:"Cancel", edit:"Edit", del:"Delete", open:"Open", chatsWord:"chats",
@@ -929,7 +929,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.২৩", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.২৪", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -950,7 +950,7 @@ bn:{
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
   limitSuffix:" (সীমা শেষ)", keyWrongSuffix:" (key ভুল/অনুমতি নেই)",
   confirmBtn:"নিশ্চিত? আবার চাপুন",
-  getKeyGemini:"Google AI Studio থেকে ফ্রি key নিন", getKeyGroq:"Groq Console থেকে ফ্রি key নিন", getKeyOpenRouter:"OpenRouter থেকে ফ্রি key নিন", getKeyMistral:"Mistral Console থেকে ফ্রি key নিন", getKeyCerebras:"Cerebras Cloud থেকে ফ্রি key নিন", getKeyCohere:"Cohere Dashboard থেকে ফ্রি key নিন", getKeyNvidia:"build.nvidia.com থেকে ফ্রি key নিন", getKeyHF:"Hugging Face থেকে ফ্রি টোকেন নিন", getKeyGithub:"GitHub থেকে টোকেন তৈরি করুন", getKeyCF:"Cloudflare Dashboard থেকে Token নিন", getKeySamba:"SambaNova Cloud থেকে ফ্রি key নিন", getKeyZhipu:"z.ai থেকে ফ্রি key নিন", getKeyOpencode:"opencode.ai থেকে key নিন",
+  getKeyGemini:"Google AI Studio থেকে ফ্রি key নিন", getKeyGroq:"Groq Console থেকে ফ্রি key নিন", getKeyOpenRouter:"OpenRouter থেকে ফ্রি key নিন", getKeyMistral:"Mistral Console থেকে ফ্রি key নিন", getKeyCerebras:"Cerebras Cloud থেকে ফ্রি key নিন", getKeyCohere:"Cohere Dashboard থেকে ফ্রি key নিন", getKeyNvidia:"build.nvidia.com থেকে ফ্রি key নিন", getKeyHF:"Hugging Face থেকে ফ্রি টোকেন নিন", getKeyGithub:"GitHub থেকে টোকেন তৈরি করুন", getKeyCF:"Cloudflare Dashboard থেকে Token নিন", getKeySamba:"SambaNova Cloud থেকে ফ্রি key নিন", getKeyZhipu:"z.ai থেকে ফ্রি key নিন", getQwenKey:"API key নিন (ফ্রি কোটা আছে)", getKeyOpencode:"opencode.ai থেকে key নিন",
   projectsTitle:"প্রজেক্ট", projectsHint:"একই বিষয়ের চ্যাটগুলো এক জায়গায় রাখুন। প্রতিটা প্রজেক্টের নিজের নির্দেশনা থাকে — ওই প্রজেক্টের সব চ্যাটে এজেন্ট সেটা মেনে চলে।",
   newProject:"+ নতুন প্রজেক্ট", projNameLabel:"প্রজেক্টের নাম", projNamePh:"যেমন: কার্টুন গল্প", projDescLabel:"বর্ণনা (ঐচ্ছিক)", projDescPh:"এই প্রজেক্টটা কী নিয়ে?", projInstrLabel:"প্রজেক্টের নির্দেশনা", projInstrPh:"এই প্রজেক্টের চ্যাটে এজেন্টকে যেসব নিয়ম মানতে হবে…",
   saveProject:"প্রজেক্ট সেভ করুন", cancel:"বাতিল", edit:"বদলান", del:"মুছুন", open:"খুলুন", chatsWord:"টি চ্যাট",
@@ -1028,6 +1028,7 @@ var PROVIDERS=[
  {id:"cloudflare",name:"Cloudflare Workers AI",short:"CF",color:"#f38020",type:"cloudflare",note_en:"Daily free Neurons allocation. Needs two things: Account ID and API Token.",note_bn:"প্রতিদিন ফ্রি নিউরন (Neurons) বরাদ্দ থাকে। দুটো জিনিস লাগবে: Account ID আর API Token।",keyUrl:"https://dash.cloudflare.com",keyTextKey:"getKeyCF",defaultModel:"@cf/meta/llama-3.3-70b-instruct-fp8-fast"},
  {id:"sambanova",name:"SambaNova",short:"SN",color:"#7c3aed",type:"openai",base:"https://api.sambanova.ai/v1/chat/completions",note_en:"Start with free-tier credits, good speed.",note_bn:"ফ্রি টায়ার ক্রেডিট দিয়ে শুরু করা যায়, গতি ভালো।",keyUrl:"https://cloud.sambanova.ai",keyTextKey:"getKeySamba",defaultModel:"Meta-Llama-3.3-70B-Instruct"},
  {id:"zhipu",name:"Zhipu GLM (Z.ai)",short:"Z",color:"#335eea",type:"openai",base:"https://api.z.ai/api/paas/v4/chat/completions",note_en:"The GLM-4.5-Flash model is free to use.",note_bn:"GLM-4.5-Flash মডেলটি ফ্রি ব্যবহার করা যায়।",keyUrl:"https://z.ai",keyTextKey:"getKeyZhipu",defaultModel:"glm-4.5-flash"},
+ {id:"qwen",name:"Qwen (Alibaba)",short:"Qw",color:"#6c3ef5",type:"openai",base:"https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",note_en:"Alibaba's Qwen models — strong at coding and many languages. New accounts get a free quota.",note_bn:"আলিবাবার Qwen মডেল — কোডিং আর বহু ভাষায় শক্তিশালী। নতুন অ্যাকাউন্টে ফ্রি কোটা থাকে।",keyUrl:"https://bailian.console.alibabacloud.com/",keyTextKey:"getQwenKey",defaultModel:"qwen-plus",fallbackModel:"qwen-turbo"},
  {id:"opencode",name:"OpenCode Zen",short:"OC",color:"#111827",type:"openai",base:"https://opencode.ai/zen/v1/chat/completions",note_en:"Some models are free or very cheap — a key is required.",note_bn:"কিছু মডেল ফ্রি বা খুব সস্তায় পাওয়া যায় — key লাগে।",keyUrl:"https://opencode.ai",keyTextKey:"getKeyOpencode",defaultModel:"gpt-5-nano"},
  {id:"pollinations",name:"Pollinations",short:"P",color:"#0ea5a4",type:"pollinations",base:"https://text.pollinations.ai/openai",note_en:"Completely free, no account needed. Can sometimes be slow or busy.",note_bn:"সম্পূর্ণ ফ্রি, কোনো অ্যাকাউন্টই লাগে না। মাঝে মাঝে ধীর বা ব্যস্ত থাকতে পারে।",noKey:true,defaultModel:"openai"},
  {id:"ovh",name:"OVH AI Endpoints",short:"OV",color:"#0050d7",type:"openai",base:"https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",note_en:"Completely free, no key needed. The anonymous limit is low (about 2 requests per minute), so it may sometimes be busy.",note_bn:"সম্পূর্ণ ফ্রি, কোনো key লাগে না। নাম-ছাড়া ব্যবহারের সীমা কম (মিনিটে প্রায় ২ বার), তাই মাঝে মাঝে ব্যস্ত থাকতে পারে।",noKey:true,defaultModel:"gpt-oss-120b"},
@@ -1047,7 +1048,7 @@ var PAID_PROVIDERS=[
 PROVIDERS=PROVIDERS.concat(PAID_PROVIDERS);
 var FREE_IDS=["gemini","groq","openrouter","mistral","cerebras","cohere","nvidia","huggingface","github","cloudflare","sambanova","zhipu","opencode","pollinations"];
 var PAID_IDS=PAID_PROVIDERS.map(function(p){return p.id;});
-var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","opencode","cloudflare","pollinations","ovh","aihorde","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
+var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","qwen","opencode","cloudflare","pollinations","ovh","aihorde","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
 var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply fully in Bengali). Use ONLY that language and its script — never mix in words, letters or fragments from any other language or script (no Russian, Korean, Chinese, Kannada, Arabic or others), and never invent broken mixed-language words. Keep answers clean, tidy and well organised, with simple formatting. When a question calls for detail (for example \"what can you do\" or \"explain in detail\"), give a complete, detailed answer organised into clear sections with headings and bullet lists, instead of a short summary; for short questions keep the answer short.";
 
 var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",disc:"si_disc_v1",theme:"si_theme_v1",accent:"si_accent_v1"};
@@ -1669,6 +1670,7 @@ github:[["openai/gpt-4.1-mini","GPT-4.1 Mini",1048576],["openai/gpt-4o-mini","GP
 cloudflare:[["@cf/meta/llama-3.3-70b-instruct-fp8-fast","Llama 3.3 70B Fast",128000],["@cf/qwen/qwq-32b","QwQ 32B",131072],["@cf/deepseek-ai/deepseek-r1-distill-qwen-32b","DeepSeek R1 Distill 32B",131072]],
 sambanova:[["Meta-Llama-3.3-70B-Instruct","Llama 3.3 70B",128000],["DeepSeek-R1","DeepSeek R1",128000],["Qwen3-32B","Qwen3 32B",128000]],
 zhipu:[["glm-4.5-flash","GLM-4.5 Flash",128000],["glm-4-flash","GLM-4 Flash",128000]],
+qwen:[["qwen3-max","Qwen3 Max",262144],["qwen-max","Qwen Max",32768],["qwen-plus","Qwen Plus",131072],["qwen-turbo","Qwen Turbo",1000000],["qwen3-235b-a22b","Qwen3 235B",131072],["qwq-plus","QwQ Plus (reasoning)",131072]],
 opencode:[["deepseek-v4.1-flash-free","DeepSeek V4.1 Flash Free",200000],["big-pickle","Big Pickle",200000],["mimo-v2.6-flash-free","MiMo-V2.6-Flash Free",200000],["iceman-free","Iceman Free",262144],["flint-40b-free","Flint 40B Free",262144],["nemotron-3.5-lightning-free","Nemotron 3.5 Lightning Free",262144],["hy4-flash-free","Hy4 Flash Free",1048576],["nemotron-3.5-super-vl-free","Nemotron 3.5 Super VL Free",1048576],["seaglass-alpha-free","Seaglass Alpha Free",1048576],["tinsel-alpha-free","Tinsel Alpha Free",1048576],["subq-savant-1.4-free","SubQ Savant 1.4 Free",4194304],["jev-1.13-free","Jev 1.13 Free",64000],["gpt-5-nano","GPT-5 Nano",400000]],
 pollinations:[["openai","OpenAI (via Pollinations)",null]],
 ovh:[["gpt-oss-120b","GPT-OSS 120B",131072],["Meta-Llama-3_3-70B-Instruct","Llama 3.3 70B",128000],["Mistral-Small-3.2-24B-Instruct-2506","Mistral Small 3.2 24B",128000],["Qwen3.5-9B","Qwen 3.5 9B",131072]],
@@ -1703,7 +1705,7 @@ function providerEntries(p){
    Refreshes picker model names + context sizes in the background every 3 days;
    the built-in lists above stay as the offline fallback. Providers not mapped
    here (GitHub Models, Pollinations) keep their built-in lists. */
-var MD_MAP={gemini:"google",groq:"groq",openrouter:"openrouter",mistral:"mistral",cerebras:"cerebras",cohere:"cohere",nvidia:"nvidia",huggingface:"huggingface",cloudflare:"cloudflare-workers-ai",sambanova:"sambanova",zhipu:"zhipuai",opencode:"opencode",openai:"openai",anthropic:"anthropic",deepseek:"deepseek",xai:"xai",perplexity:"perplexity",together:"togetherai",fireworks:"fireworks-ai",moonshot:"moonshotai"};
+var MD_MAP={gemini:"google",groq:"groq",openrouter:"openrouter",mistral:"mistral",cerebras:"cerebras",cohere:"cohere",nvidia:"nvidia",huggingface:"huggingface",cloudflare:"cloudflare-workers-ai",sambanova:"sambanova",zhipu:"zhipuai",qwen:"alibaba",opencode:"opencode",openai:"openai",anthropic:"anthropic",deepseek:"deepseek",xai:"xai",perplexity:"perplexity",together:"togetherai",fireworks:"fireworks-ai",moonshot:"moonshotai"};
 var MD_CACHE_KEY="si_mdcat_v1";
 function mdSlim(data){
   var out={};

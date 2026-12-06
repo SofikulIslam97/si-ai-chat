@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.24 (web preview — APK build follows later, in one go)
+- **New provider: Qwen (Alibaba)** in the Free list. Connect with an API key from Alibaba Cloud Model Studio (new accounts get a free quota); models include Qwen3 Max, Qwen Max, Qwen Plus (default), Qwen Turbo and QwQ Plus, with per-key model discovery and live catalog refresh like the other providers. Added to the default fallback chain (existing installs pick it up automatically). Server verified before adding: browser calls are allowed (CORS open) and the endpoint answers. Venice and Poe were checked too — connectable, but both lean on paid credits/points, so they were left out by choice
+
 ## v2.23 (web preview — APK build follows later, in one go)
 - **OpenRouter account-connect (no key typing):** the OpenRouter card now has a "Connect with OpenRouter" button. It opens OpenRouter's own login page (official PKCE flow); after you sign in and approve, the app receives its key automatically and saves it — no copying keys. The manual key field stays for anyone who prefers it. Verified before building: OpenRouter's key-exchange endpoint answers browsers from this site's origin. Note: account-connect like this exists only where the company officially offers it — OpenRouter is one; most AI services offer no such flow (keys only). Hugging Face also offers an official sign-in flow, but it first needs a one-time OAuth app registration by the account owner
 
