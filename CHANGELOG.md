@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.17 (web preview — APK build follows later, in one go)
+- **No more typing model names — per-key model discovery (the FreeLLMAPI way):** provider cards no longer have a model text field. Each card shows the provider name, its key, and a **model button**; the app asks the provider itself which models your key can actually use (when you type/paste a key, after a successful Test, and when the Providers page opens; cached 3 days). Tap the button and pick from that list — only models that exist for your key, so retired models (like Gemini 2.0/2.5 Flash) can't be picked by mistake. The chat model picker uses the same discovered lists; providers that can't be asked (or when offline) keep the models.dev/built-in catalog as fallback
+- **Gemini default updated:** new installs now start on **gemini-3.8-flash** (fallback gemini-3.5-flash-lite) — Google retired 2.5 Flash for new keys and shut 2.0 Flash down entirely in June 2026, both returned HTTP 404
+
 ## v2.16 (web preview — APK build follows later, in one go)
 - **Live model catalog (models.dev):** the model picker now refreshes its model names and context sizes from **models.dev** — the same public catalog OpenCode uses — in the background every 3 days, for 20 of the providers (GitHub Models and Pollinations keep their built-in lists). New models appear on their own and removed models stop being offered, so a provider retiring a model (like OpenRouter did in v2.15) no longer needs an app update to fix the picker. The built-in lists remain as the offline fallback, free models are listed first where a provider marks them, and your own typed/saved model always stays selectable
 

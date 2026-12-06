@@ -299,6 +299,9 @@ body.lang-bn .field label{text-transform:none;letter-spacing:0;font-size:13px}
 .eye-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:12px;padding:0 13px;font-size:13px;font-weight:600}
 .p-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .test-btn{border:0;border-radius:11px;background:var(--ink);color:var(--surface);font-weight:700;font-size:13.5px;padding:9px 16px}
+.model-pick-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--ink);padding:10px 12px;cursor:pointer}
+.model-pick-btn .mpb-name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.model-pick-btn .mpb-sub{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
 .test-btn:disabled{opacity:.55}
 .get-key{font-size:13px;font-weight:600;text-decoration:none;padding:6px 0}
 .test-result{font-size:13px;font-weight:700}
@@ -566,7 +569,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.16</span>
+        <span class="ver" data-i18n="version">Version 2.17</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -685,7 +688,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.16";
+var APP_VERSION="2.17";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -818,19 +821,19 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.16", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.17", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
   eraseChatTitle:"Erase chat history", eraseChatText:"All conversations — standalone and in projects — will be permanently deleted. Projects and skills stay.", eraseChatBtn:"Erase chat history",
   limitsTitle:"Remember the limits", limitsText:"Free keys have daily or monthly limits. When one runs out, Auto mode automatically switches to the next provider — so the more providers you connect, the less your chat will get stuck.",
   connected:"connected", alwaysOn:"Always on", noKey:"No key", connectedShort:"Connected",
-  apiKey:"API Key", modelLabel:"Model (editable)", accountId:"Account ID",
+  apiKey:"API Key", modelLabel:"Model", accountId:"Account ID",
   accountPh:"Your Cloudflare Account ID", keyPh:"Paste your key here",
   show:"Show", hide:"Hide", test:"Test", testing:"Testing…", testOk:"✓ Working", testFailPrefix:"✗ Failed", testFailSuffix:" — check key or model", addKeyFirst:"Add a key first",
   noKeyTag:"No key needed · Experimental",
   autoMode:"Auto (follows chain, switches automatically)", onlyPrefix:"Only ",
-  autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting",
+  autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
   thinking:"Thinking", answeredBy:"Answered by", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
@@ -905,19 +908,19 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.১৬", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.১৭", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
   eraseChatTitle:"চ্যাট ইতিহাস মুছুন", eraseChatText:"সব কথোপকথন — আলাদা চ্যাট আর প্রজেক্টের চ্যাট — পুরোপুরি মুছে যাবে। প্রজেক্ট আর স্কিল থেকে যাবে।", eraseChatBtn:"চ্যাট ইতিহাস মুছুন",
   limitsTitle:"সীমা মনে রাখুন", limitsText:"ফ্রি key মানেই প্রতিদিন/প্রতি মাসে ব্যবহারের সীমা থাকে। একটার সীমা শেষ হলে “অটো” মোড নিজে নিজেই পরের প্রোভাইডারে চলে যায় — তাই যত বেশি প্রোভাইডারে key বসাবেন, চ্যাট তত কম আটকাবে।",
   connected:"টি যুক্ত", alwaysOn:"সবসময় চালু", noKey:"key নেই", connectedShort:"যুক্ত আছে",
-  apiKey:"API Key", modelLabel:"মডেল (বদলাতে পারেন)", accountId:"Account ID",
+  apiKey:"API Key", modelLabel:"মডেল", accountId:"Account ID",
   accountPh:"আপনার Cloudflare Account ID", keyPh:"এখানে key বসান",
   show:"দেখান", hide:"লুকান", test:"পরীক্ষা করুন", testing:"পরীক্ষা চলছে…", testOk:"✓ কাজ করছে", testFailPrefix:"✗ ব্যর্থ", testFailSuffix:" — key বা মডেল ঠিক আছে তো?", addKeyFirst:"আগে key বসান",
   noKeyTag:"key লাগে না (পরীক্ষামূলক)",
   autoMode:"অটো (চেইন অনুযায়ী নিজে বদলাবে)", onlyPrefix:"শুধু ",
-  autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং",
+  autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
   thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
@@ -992,7 +995,7 @@ function uid(){ return "id"+Date.now().toString(36)+Math.random().toString(36).s
 function fmtDate(ts){ try{ var d=new Date(ts); return d.toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; } }
 
 var PROVIDERS=[
- {id:"gemini",name:"Google Gemini",short:"G",color:"#4285F4",type:"gemini",note_en:"Google's free tier — easiest key to get, generous daily free usage.",note_bn:"Google-এর ফ্রি টায়ার — key নেওয়া সবচেয়ে সহজ, প্রতিদিন ভালো পরিমাণ ফ্রি ব্যবহার।",keyUrl:"https://aistudio.google.com/apikey",keyTextKey:"getKeyGemini",defaultModel:"gemini-2.5-flash",fallbackModel:"gemini-2.0-flash"},
+ {id:"gemini",name:"Google Gemini",short:"G",color:"#4285F4",type:"gemini",note_en:"Google's free tier — easiest key to get, generous daily free usage.",note_bn:"Google-এর ফ্রি টায়ার — key নেওয়া সবচেয়ে সহজ, প্রতিদিন ভালো পরিমাণ ফ্রি ব্যবহার।",keyUrl:"https://aistudio.google.com/apikey",keyTextKey:"getKeyGemini",defaultModel:"gemini-3.8-flash",fallbackModel:"gemini-3.5-flash-lite"},
  {id:"groq",name:"Groq",short:"Gr",color:"#f55036",type:"openai",base:"https://api.groq.com/openai/v1/chat/completions",note_en:"Extremely fast replies. Free tier has a daily limit.",note_bn:"খুবই দ্রুত উত্তর দেয়। ফ্রি টায়ারে প্রতিদিনের সীমা আছে।",keyUrl:"https://console.groq.com/keys",keyTextKey:"getKeyGroq",defaultModel:"llama-3.3-70b-versatile",fallbackModel:"llama-3.1-8b-instant"},
  {id:"openrouter",name:"OpenRouter",short:"OR",color:"#6467f2",type:"openai",base:"https://openrouter.ai/api/v1/chat/completions",note_en:"One key unlocks many free models.",note_bn:"একটাই key দিয়ে অনেক ফ্রি মডেল চালানো যায়।",keyUrl:"https://openrouter.ai/keys",keyTextKey:"getKeyOpenRouter",defaultModel:"google/gemma-4-31b-it:free",fallbackModel:"nvidia/nemotron-3.5-lightning:free"},
  {id:"mistral",name:"Mistral",short:"M",color:"#ff7000",type:"openai",base:"https://api.mistral.ai/v1/chat/completions",note_en:"Free Experiment plan available — phone verification may be required at signup.",note_bn:"ফ্রি Experiment প্ল্যান আছে — সাইন আপে ফোন নম্বর যাচাই লাগতে পারে।",keyUrl:"https://console.mistral.ai/api-keys",keyTextKey:"getKeyMistral",defaultModel:"mistral-small-latest"},
@@ -1024,7 +1027,7 @@ var PAID_IDS=PAID_PROVIDERS.map(function(p){return p.id;});
 var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","opencode","cloudflare","pollinations","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
 var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply in Bengali). Keep answers clear and useful.";
 
-var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",theme:"si_theme_v1",accent:"si_accent_v1"};
+var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",disc:"si_disc_v1",theme:"si_theme_v1",accent:"si_accent_v1"};
 function loadJSON(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 var SYNC_KEYS=["fac_keys_v1","fac_models_v1","fac_chain_v1","fac_mode_v1","si_projects_v1","si_threads_v1","si_active_thread_v1","si_skills_v1","si_github_v1","si_custom_providers_v1","si_model_sel_v1","si_theme_v1","si_accent_v1"];
 function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} if(SYNC_KEYS.indexOf(k)>-1 && typeof scheduleCloudSync==="function") scheduleCloudSync(); }
@@ -1037,6 +1040,7 @@ customProviders.forEach(function(cp){
 });
 function saveCustomProviders(){ saveJSON(LS.custom,customProviders); }
 var keys=loadJSON(LS.keys,{}), models=loadJSON(LS.models,{}), chain=loadJSON(LS.chain,null);
+var discModels=loadJSON(LS.disc,{});
 if(!Array.isArray(chain)||!chain.length) chain=DEFAULT_CHAIN.slice();
 PROVIDERS.forEach(function(p){if(chain.indexOf(p.id)===-1)chain.push(p.id);});
 chain=chain.filter(function(id,i){ var known=PROVIDERS.some(function(p){return p.id===id;}); return known&&chain.indexOf(id)===i; });
@@ -1183,17 +1187,18 @@ function buildProviders(){
     html+='<div class="p-head"><div class="p-tile" style="background:'+p.color+'">'+esc(p.short)+'</div><div class="p-main"><div class="p-name">'+esc(p.name)+'</div><div class="p-note">'+esc(note)+'</div>'+(isPaid?'<span class="paid-tag">'+esc(t("paidTag"))+'</span><span class="p-note" style="display:block;margin-top:4px">'+esc(t("paidNote"))+'</span>':'<span class="free-tag">'+esc(t("freeTag"))+'</span>')+(p.noKey?'<span class="nokey-tag">'+esc(t("noKeyTag"))+'</span>':'')+'</div><div class="status" data-status-for="'+p.id+'"><span class="dot"></span><span data-status-text>'+esc(t("noKey"))+'</span></div></div>';
     if(p.type==="cloudflare"){ html+='<div class="field"><label for="acct-'+p.id+'">'+esc(t("accountId"))+'</label><input type="text" id="acct-'+p.id+'" data-acct="'+p.id+'" autocomplete="off" placeholder="'+esc(t("accountPh"))+'" value="'+esc(keys["cloudflare_account"]||"")+'"/></div>'; }
     if(!p.noKey){ html+='<div class="field"><label for="key-'+p.id+'">'+esc(t("apiKey"))+'</label><div class="key-row"><input type="password" id="key-'+p.id+'" data-key="'+p.id+'" autocomplete="off" placeholder="'+esc(t("keyPh"))+'" value="'+esc(keys[p.id]||"")+'"/><button type="button" class="eye-btn" data-eye="'+p.id+'">'+esc(t("show"))+'</button></div></div>'; }
-    html+='<div class="field"><label for="model-'+p.id+'">'+esc(t("modelLabel"))+'</label><input type="text" id="model-'+p.id+'" data-model="'+p.id+'" autocomplete="off" value="'+esc(getModel(p))+'"/></div>';
+    html+='<div class="field"><label>'+esc(t("modelLabel"))+'</label><button type="button" class="model-pick-btn" data-pickmodel="'+p.id+'"><span class="mpb-name" data-mpb-name="'+p.id+'">'+esc(getModel(p))+'</span><span class="mpb-sub" data-mpb-sub="'+p.id+'">'+esc(t("chooseModel"))+'</span></button></div>';
     html+='<div class="p-actions"><button type="button" class="test-btn" data-test="'+p.id+'">'+esc(t("test"))+'</button><span class="test-result" data-test-result="'+p.id+'"></span>'+(p.keyUrl&&p.keyTextKey?'<a class="get-key" href="'+p.keyUrl+'" target="_blank" rel="noopener">'+esc(t(p.keyTextKey))+' ↗</a>':'')+(p.custom?'<button type="button" class="small-btn danger" data-del-custom="'+p.id+'">'+esc(t("customDelete"))+'</button>':'')+'</div>';
     if(p.custom){ var cp=null; customProviders.forEach(function(x){ if(x.id===p.id) cp=x; }); if(cp) html+='<div class="p-note" style="margin-top:8px">Base URL: '+esc(cp.baseUrl)+'</div>'; }
     card.innerHTML=html; listEl.appendChild(card);
   });
-  listEl.querySelectorAll("[data-key]").forEach(function(inp){ inp.addEventListener("input", function(){ keys[inp.getAttribute("data-key")]=inp.value.trim(); saveJSON(LS.keys,keys); refreshStatusLight(); }); });
+  listEl.querySelectorAll("[data-key]").forEach(function(inp){ inp.addEventListener("input", function(){ var kid=inp.getAttribute("data-key"); keys[kid]=inp.value.trim(); saveJSON(LS.keys,keys); refreshStatusLight(); clearTimeout(window.__discT); window.__discT=setTimeout(function(){ var pp=byId(kid); if(pp) discoverModels(pp,true); },1200); }); });
   listEl.querySelectorAll("[data-acct]").forEach(function(inp){ inp.addEventListener("input", function(){ keys["cloudflare_account"]=inp.value.trim(); saveJSON(LS.keys,keys); refreshStatusLight(); }); });
-  listEl.querySelectorAll("[data-model]").forEach(function(inp){ inp.addEventListener("input", function(){ models[inp.getAttribute("data-model")]=inp.value.trim(); saveJSON(LS.models,models); }); });
+  listEl.querySelectorAll("[data-pickmodel]").forEach(function(btn){ btn.addEventListener("click", function(){ openCardModelSheet(btn.getAttribute("data-pickmodel")); }); });
   listEl.querySelectorAll("[data-eye]").forEach(function(btn){ btn.addEventListener("click", function(){ var inp=document.getElementById("key-"+btn.getAttribute("data-eye")); if(!inp) return; if(inp.type==="password"){ inp.type="text"; btn.textContent=t("hide"); } else { inp.type="password"; btn.textContent=t("show"); } }); });
   listEl.querySelectorAll("[data-test]").forEach(function(btn){ btn.addEventListener("click", function(){ testProvider(btn.getAttribute("data-test"), btn); }); });
   listEl.querySelectorAll("[data-del-custom]").forEach(function(btn){ btn.addEventListener("click", function(){ armDelete(btn, t("customDelete"), function(){ var id=btn.getAttribute("data-del-custom"); customProviders=customProviders.filter(function(x){return x.id!==id;}); saveCustomProviders(); for(var i=PROVIDERS.length-1;i>=0;i--){ if(PROVIDERS[i].id===id) PROVIDERS.splice(i,1); } delete keys[id]; delete models[id]; saveJSON(LS.keys,keys); saveJSON(LS.models,models); chain=chain.filter(function(c){return c!==id;}); saveJSON(LS.chain,chain); buildProviders(); refreshStatus(); }); }); });
+  PROVIDERS.forEach(function(p){ if(isConnected(p)||p.noKey) discoverModels(p,false); });
   buildCustomForm();
   updateStatusPills();
 }
@@ -1278,7 +1283,7 @@ function testProvider(id,btn){
   var p=byId(id); if(!p) return; var out=document.querySelector('[data-test-result="'+id+'"]');
   if(!p.noKey&&!isConnected(p)){ out.className="test-result bad"; out.textContent=t("addKeyFirst"); return; }
   btn.disabled=true; out.className="test-result"; out.textContent=t("testing");
-  tryProvider(p,[{role:"user",content:"Hi"}]).then(function(){ out.className="test-result ok"; out.textContent=t("testOk"); }).catch(function(e){ out.className="test-result bad"; out.textContent=t("testFailPrefix")+(e&&e.status?" (HTTP "+e.status+")":"")+t("testFailSuffix"); }).then(function(){ btn.disabled=false; });
+  tryProvider(p,[{role:"user",content:"Hi"}]).then(function(){ out.className="test-result ok"; out.textContent=t("testOk"); discoverModels(p,true); }).catch(function(e){ out.className="test-result bad"; out.textContent=t("testFailPrefix")+(e&&e.status?" (HTTP "+e.status+")":"")+t("testFailSuffix"); }).then(function(){ btn.disabled=false; });
 }
 
 /* Chain */
@@ -1573,7 +1578,7 @@ function renderDrawerProjects(){
 }
 /* Model picker */
 var MODEL_CATALOG={
-gemini:[["gemini-2.5-flash","Gemini 2.5 Flash",1048576],["gemini-2.5-pro","Gemini 2.5 Pro",1048576],["gemini-2.5-flash-lite","Gemini 2.5 Flash Lite",1048576],["gemini-2.0-flash","Gemini 2.0 Flash",1048576]],
+gemini:[["gemini-3.8-flash","Gemini 3.8 Flash",1048576],["gemini-3.5-flash","Gemini 3.5 Flash",1048576],["gemini-3.5-flash-lite","Gemini 3.5 Flash Lite",1048576],["gemma-4-31b-it","Gemma 4 31B",262144]],
 groq:[["llama-3.3-70b-versatile","Llama 3.3 70B",128000],["openai/gpt-oss-120b","GPT-OSS 120B",128000],["llama-3.1-8b-instant","Llama 3.1 8B Instant",128000],["qwen/qwen3-32b","Qwen3 32B",131072]],
 openrouter:[["google/gemma-4-31b-it:free","Gemma 4 31B (Free)",262144],["nvidia/nemotron-3.5-lightning:free","Nemotron 3.5 Lightning (Free)",1000000],["google/gemma-4-26b-a4b-it:free","Gemma 4 26B (Free)",262144],["nvidia/nemotron-3-ultra-550b-a55b:free","Nemotron 3 Ultra (Free)",1000000]],
 mistral:[["mistral-small-latest","Mistral Small",128000],["mistral-large-latest","Mistral Large",128000],["codestral-latest","Codestral",256000]],
@@ -1598,6 +1603,21 @@ moonshot:[["moonshot-v1-8k","Moonshot v1 8K",8000],["moonshot-v1-32k","Moonshot 
 };
 function fmtCtx(n){ if(!n) return "\u2014"; if(n>=1000) return Math.floor(n/1000)+"K"; return ""+n; }
 function catalogEntry(pid,mid){ var c=MODEL_CATALOG[pid]||[]; for(var i=0;i<c.length;i++) if(c[i][0]===mid) return c[i]; return null; }
+function providerEntries(p){
+  var d=discModels[p.id];
+  if(d&&d.models&&d.models.length){
+    var rows=d.models.map(function(id){ var e=catalogEntry(p.id,id); return e?[id,e[1],e[2]]:[id,id,null]; });
+    rows.sort(function(a,b){
+      var fa=/:free$|-free$/i.test(a[0])?0:1, fb=/:free$|-free$/i.test(b[0])?0:1;
+      if(fa!==fb) return fa-fb;
+      var ca=catalogEntry(p.id,a[0])?0:1, cb=catalogEntry(p.id,b[0])?0:1;
+      if(ca!==cb) return ca-cb;
+      return a[1].toLowerCase()<b[1].toLowerCase()?-1:1;
+    });
+    return rows;
+  }
+  return (MODEL_CATALOG[p.id]||[]).slice();
+}
 /* Live model catalog from models.dev — the same public catalog OpenCode uses.
    Refreshes picker model names + context sizes in the background every 3 days;
    the built-in lists above stay as the offline fallback. Providers not mapped
@@ -1645,6 +1665,65 @@ function loadMdCatalog(){
     try{ localStorage.setItem(MD_CACHE_KEY, JSON.stringify({at:Date.now(), cat:cat})); }catch(e){}
   }).catch(function(){});
 }
+/* Per-key model discovery: ask the provider itself which models this key can
+   actually use, so nobody has to type a model name or guess which ones still
+   exist. Runs when a key is typed, after a successful Test, and when the
+   Providers page opens (cached for 3 days). Failures stay silent and the
+   catalog lists remain the fallback. */
+var discBusy={};
+function saveDisc(){ saveJSON(LS.disc, discModels); }
+function chatModelFilter(ids){
+  var seen={}, out=[];
+  ids.forEach(function(id){ if(!id||seen[id]) return; seen[id]=1;
+    if(/embedding|rerank|moderation|whisper|transcri|speech|tts|deep-research|detection|image|video|audio|guard/i.test(id)) return;
+    out.push(id); });
+  return out.slice(0,200);
+}
+function discUrl(p){
+  if(p.type==="gemini") return "https://generativelanguage.googleapis.com/v1beta/models";
+  if(p.type==="anthropic") return "https://api.anthropic.com/v1/models";
+  if(p.type==="cloudflare") return "https://api.cloudflare.com/client/v4/accounts/"+encodeURIComponent(keys["cloudflare_account"]||"")+"/ai/models/search";
+  if(p.type==="pollinations") return "https://text.pollinations.ai/models";
+  if(p.id==="github") return "https://models.github.ai/catalog/models";
+  if(p.base) return p.base.replace(/\/chat\/completions$/,"/models");
+  return null;
+}
+function discHeaders(p){
+  var h={};
+  if(p.type==="gemini") h["x-goog-api-key"]=keys[p.id];
+  else if(p.type==="anthropic"){ h["x-api-key"]=keys[p.id]; h["anthropic-version"]="2023-06-01"; h["anthropic-dangerous-direct-browser-access"]="true"; }
+  else if(p.type!=="pollinations"&&p.id!=="github") h["Authorization"]="Bearer "+keys[p.id];
+  return h;
+}
+function discParse(p,data){
+  var ids=[];
+  if(!data) return ids;
+  if(p.type==="gemini"){ (data.models||[]).forEach(function(m){ var ms=m.supportedGenerationMethods||[]; if(ms.indexOf("generateContent")>-1) ids.push(String(m.name||"").replace(/^models\//,"")); }); }
+  else if(p.type==="cloudflare"){ (data.result||[]).forEach(function(m){ ids.push(m.name||m.id); }); }
+  else if(p.id==="github"||p.type==="pollinations"){ (Array.isArray(data)?data:[]).forEach(function(m){ ids.push(typeof m==="string"?m:(m.id||m.name)); }); }
+  else { ((data&&data.data)||[]).forEach(function(m){ ids.push(m.id); }); }
+  return chatModelFilter(ids);
+}
+function updateCardModelBtn(p){
+  var nm=document.querySelector('[data-mpb-name="'+p.id+'"]'), sb=document.querySelector('[data-mpb-sub="'+p.id+'"]');
+  if(nm) nm.textContent=getModel(p);
+  if(sb){ var d=discModels[p.id]; sb.textContent=(d&&d.models&&d.models.length)?(fmtNum(d.models.length)+t("modelsFoundWord")):t("chooseModel"); }
+}
+function discoverModels(p,force){
+  if(!p||discBusy[p.id]) return;
+  if(!p.noKey&&!isConnected(p)) return;
+  var d=discModels[p.id];
+  if(d&&d.at&&Date.now()-d.at<259200000&&!force){ updateCardModelBtn(p); return; }
+  var url=discUrl(p); if(!url) return;
+  discBusy[p.id]=1;
+  fetch(url,{headers:discHeaders(p)}).then(function(r){ return r.ok?r.json():null; }).then(function(data){
+    discBusy[p.id]=0;
+    if(data){ var ids=discParse(p,data); if(ids.length){ discModels[p.id]={at:Date.now(), models:ids}; saveDisc(); } }
+    updateCardModelBtn(p);
+    var sh=document.getElementById("modelSheet");
+    if(sh&&sh.classList.contains("open")) renderModelList(document.getElementById("modelSearch").value);
+  }).catch(function(){ discBusy[p.id]=0; });
+}
 function setModelSel(sel){
   modelSel=sel; saveJSON(LS.modelSel, modelSel);
   mode=sel?sel.pid:"auto"; saveJSON(LS.mode, mode);
@@ -1659,11 +1738,21 @@ function renderModelPill(){
   }
   lbl.textContent=t("autoModeShort");
 }
+var sheetFor=null;
 function openModelSheet(){
+  sheetFor=null;
   var sh=document.getElementById("modelSheet"), ov=document.getElementById("modelOverlay");
   renderModelList("");
   var inp=document.getElementById("modelSearch"); if(inp) inp.value="";
   sh.classList.add("open"); ov.classList.add("show"); sh.setAttribute("aria-hidden","false");
+}
+function openCardModelSheet(pid){
+  sheetFor=pid;
+  var sh=document.getElementById("modelSheet"), ov=document.getElementById("modelOverlay");
+  var inp=document.getElementById("modelSearch"); if(inp) inp.value="";
+  renderModelList("");
+  sh.classList.add("open"); ov.classList.add("show"); sh.setAttribute("aria-hidden","false");
+  var p=byId(pid); if(p) discoverModels(p,false);
 }
 function closeModelSheet(){
   var sh=document.getElementById("modelSheet"), ov=document.getElementById("modelOverlay");
@@ -1672,15 +1761,15 @@ function closeModelSheet(){
 function renderModelList(q){
   var list=document.getElementById("modelList"); if(!list) return;
   list.innerHTML=""; q=(q||"").trim().toLowerCase();
-  if(!q||"auto".indexOf(q)>-1||t("autoMode").toLowerCase().indexOf(q)>-1){
+  if(!sheetFor&&(!q||"auto".indexOf(q)>-1||t("autoMode").toLowerCase().indexOf(q)>-1)){
     var a=document.createElement("button"); a.type="button"; a.className="model-row"+(!modelSel?" sel":"");
     a.innerHTML='<span class="m-main"><span class="m-name">'+esc(t("autoMode"))+'</span><span class="m-sub">'+esc(t("autoDesc"))+'</span></span>'+(!modelSel?'<span class="m-check">\u2713</span>':'');
     a.addEventListener("click", function(){ setModelSel(null); closeModelSheet(); });
     list.appendChild(a);
   }
   PROVIDERS.forEach(function(p){
-    if(!isConnected(p)) return;
-    var entries=(MODEL_CATALOG[p.id]||[]).slice();
+    if(sheetFor){ if(p.id!==sheetFor) return; } else if(!isConnected(p)) return;
+    var entries=providerEntries(p);
     var cur=getModel(p), has=false;
     entries.forEach(function(e){ if(e[0]===cur) has=true; });
     if(!has) entries.unshift([cur,cur,null,true]);
@@ -1690,10 +1779,10 @@ function renderModelList(q){
     gh.innerHTML='<span class="p-tile" style="background:'+p.color+'">'+esc(p.short)+'</span><span class="m-gname">'+esc(p.name)+'</span><span class="'+(p.tier==="paid"?"paid-tag":"free-tag")+'">'+esc(p.tier==="paid"?t("paidTag"):t("freeTag"))+'</span>';
     list.appendChild(gh);
     rows.forEach(function(e){
-      var sel=modelSel&&modelSel.pid===p.id&&modelSel.model===e[0];
+      var sel=sheetFor?(e[0]===getModel(p)):(modelSel&&modelSel.pid===p.id&&modelSel.model===e[0]);
       var r=document.createElement("button"); r.type="button"; r.className="model-row"+(sel?" sel":"");
       r.innerHTML='<span class="m-main"><span class="m-name">'+esc(e[1])+'</span><span class="m-sub">'+esc(e[0])+(e[3]?" \u00b7 "+esc(t("yourModel")):"")+'</span></span><span class="m-ctx">'+fmtCtx(e[2])+'</span>'+(sel?'<span class="m-check">\u2713</span>':'');
-      r.addEventListener("click", function(){ setModelSel({pid:p.id, model:e[0]}); closeModelSheet(); });
+      r.addEventListener("click", function(){ if(sheetFor){ models[p.id]=e[0]; saveJSON(LS.models,models); updateCardModelBtn(p); renderModelPill(); } else setModelSel({pid:p.id, model:e[0]}); closeModelSheet(); });
       list.appendChild(r);
     });
   });
