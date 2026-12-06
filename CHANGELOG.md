@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.18 (web preview — APK build follows later, in one go)
+- **Two new keyless providers — OVH AI Endpoints and AI Horde** (both verified live before adding): no account, no key, ready to use like Pollinations, and both join the Auto fallback chain automatically (existing users included). **OVH** runs real hosted models (GPT-OSS 120B, Llama 3.3 70B, Mistral…) with a low anonymous limit (~2 requests/minute), so it can occasionally be busy. **AI Horde** is a community service run by volunteers — replies can be slow and quality varies; its card carries a "don't send private information" note. Their model lists are picked up by the same per-key discovery as every other provider
+- **Parallel was checked and NOT added:** in FreeLLMAPI it is a web-search tool, not a chat model provider (verified in FreeLLMAPI's own source — it is a search-only provider), so it cannot answer chats
+
 ## v2.17 (web preview — APK build follows later, in one go)
 - **No more typing model names — per-key model discovery (the FreeLLMAPI way):** provider cards no longer have a model text field. Each card shows the provider name, its key, and a **model button**; the app asks the provider itself which models your key can actually use (when you type/paste a key, after a successful Test, and when the Providers page opens; cached 3 days). Tap the button and pick from that list — only models that exist for your key, so retired models (like Gemini 2.0/2.5 Flash) can't be picked by mistake. The chat model picker uses the same discovered lists; providers that can't be asked (or when offline) keep the models.dev/built-in catalog as fallback
 - **Gemini default updated:** new installs now start on **gemini-3.8-flash** (fallback gemini-3.5-flash-lite) — Google retired 2.5 Flash for new keys and shut 2.0 Flash down entirely in June 2026, both returned HTTP 404
