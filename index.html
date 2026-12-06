@@ -444,6 +444,43 @@ body.lang-bn .menu-row{text-align:left}
 .guest-banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.55;margin:10px 16px 0}
 .guest-banner button{margin-left:auto;flex:0 0 auto;border:0;border-radius:9px;background:var(--ink);color:var(--surface);font-weight:700;font-size:12.5px;padding:7px 11px}
 .guest-banner.hide{display:none}
+/* v3.0 platform */
+.home-head{text-align:center;padding:10px 0 18px}
+.home-head h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.home-head p{margin:6px 0 0;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:7px;cursor:pointer;color:var(--ink)}
+.cat-card:active{transform:scale(.98)}
+.cat-card .cat-ic{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.cat-card .cat-ic svg{width:21px;height:21px}
+.cat-card .cat-t{font-size:15.5px;font-weight:800}
+.cat-card .cat-s{font-size:12.5px;color:var(--muted)}
+.free-toggle{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;margin:0 0 12px;cursor:pointer}
+.free-toggle input{width:19px;height:19px;accent-color:var(--accent)}
+.sub-row{width:100%;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:13px 14px;margin-bottom:9px;font-size:14.5px;font-weight:600;color:var(--ink);text-align:left}
+.sub-row .sub-name{flex:1 1 auto}
+.sub-row.off{opacity:.55;cursor:default}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;flex:0 0 auto}
+.badge .dot{width:8px;height:8px;border-radius:50%}
+.badge.ok{background:#dcfce7;color:#15803d}.badge.ok .dot{background:#22c55e}
+.badge.key{background:#fef3c7;color:#b45309}.badge.key .dot{background:#f59e0b}
+.badge.no{background:var(--surface2);color:var(--muted)}.badge.no .dot{background:var(--muted2)}
+.bar-chip{display:none;align-items:center;gap:8px;margin:8px 16px 0;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.bar-chip.show{display:flex}
+.bar-chip .bar-x{margin-left:auto;border:0;background:none;font-size:17px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px}
+.studio-img{width:100%;border-radius:14px;margin-top:12px;border:1px solid var(--line)}
+.thumb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.thumb-row img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--line);cursor:pointer}
+.thumb-row img.sel{border-color:var(--accent)}
+.res-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:12px}
+.status-line{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+.qr-box{display:flex;justify-content:center;padding:10px 0}
+.qr-box img,.qr-box canvas{border-radius:10px}
+.count-line{font-size:14px;font-weight:700;margin-top:10px}
+.util-out{font-size:17px;font-weight:800;margin-top:10px;word-break:break-all}
+select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:11px 12px;font-size:14.5px;font-family:inherit}
+.row-flex{display:flex;gap:10px;align-items:flex-end}
+.row-flex .field{flex:1 1 0;margin-top:0}
 </style>
 </head>
 <body class="lang-en">
@@ -456,7 +493,7 @@ body.lang-bn .menu-row{text-align:left}
   <button class="dots-btn" id="headerNewChat" type="button" aria-label="New chat" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
 </header>
 <main>
-  <section class="view active" id="view-chat">
+  <section class="view" id="view-chat">
     <div class="notice" id="noKeyNotice">
       <span data-i18n="noKeyNotice">You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.</span>
       <br/><button type="button" id="goProvidersBtn" data-i18n="goProviders">Go to Providers</button>
@@ -470,6 +507,8 @@ body.lang-bn .menu-row{text-align:left}
       <button type="button" data-att="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span data-i18n="attVideo">Video</span></button>
       <button type="button" data-att="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n="attCamera">Camera</span></button>
     </div>
+    <div class="bar-chip" id="presetBar"><span id="presetBarName"></span><button type="button" class="bar-x" id="presetBarX" aria-label="Clear preset">&times;</button></div>
+    <div class="bar-chip" id="docBar"><span id="docBarName"></span><button type="button" class="bar-x" id="docBarX" aria-label="Clear document">&times;</button></div>
     <form class="composer" id="composer">
       <textarea id="input" rows="1" data-i18n-ph="inputPh" placeholder="Message SI AI Chat…" aria-label="Your message"></textarea>
       <div class="composer-bar">
@@ -483,6 +522,156 @@ body.lang-bn .menu-row{text-align:left}
     </form>
     <input type="file" id="filePicker" hidden>
     <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <section class="view active" id="view-home">
+    <div class="scroll">
+      <div class="home-head">
+        <h2>SI AI Chat</h2>
+        <p data-i18n="platformTag">ALL-IN-ONE AI PLATFORM</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-cat">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="home">← <span data-i18n="backWord">Back</span></button>
+      <div class="page-head"><h2 id="catTitle"></h2><p id="catSub"></p></div>
+      <div class="notice" id="catWhy"></div>
+      <label class="free-toggle"><input type="checkbox" id="freeOnlyToggle"> <span data-i18n="freeOnly">Free only</span></label>
+      <div id="catSubs"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-image">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="home">← <span data-i18n="backWord">Back</span></button>
+      <div class="page-head"><h2 id="imgHead">AI Image</h2><p data-i18n="imgFreeNote">Free images by Pollinations — no key needed.</p></div>
+      <div class="p-card">
+        <div class="field" style="margin-top:0"><label for="imgPrompt" data-i18n="imgDescribe">Describe the image</label><textarea id="imgPrompt" rows="3" data-i18n-ph="imgPromptPh" placeholder="e.g. a village in Bangladesh at sunset"></textarea></div>
+        <div class="p-actions">
+          <button class="primary-btn" id="imgGenBtn" type="button" data-i18n="genImage">Generate image</button>
+          <button class="small-btn" id="imgVarBtn" type="button" data-i18n="variationWord">New variation</button>
+          <button class="small-btn" id="imgDlBtn" type="button" data-i18n="downloadWord">Download</button>
+        </div>
+        <div class="status-line" id="imgStatus"></div>
+        <img class="studio-img" id="imgOut" alt="" style="display:none">
+        <div class="thumb-row" id="imgThumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-audio">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="home">← <span data-i18n="backWord">Back</span></button>
+      <div class="page-head"><h2 id="audHead">AI Audio</h2><p data-i18n="audHint">Listen to any text aloud, or turn a voice recording into text.</p></div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px" data-i18n="ttsTitle">Text to Speech</h3>
+        <div class="field"><label for="ttsText" data-i18n="ttsTextLabel">Text to read aloud</label><textarea id="ttsText" rows="4" data-i18n-ph="textPh" placeholder="Type or paste text…"></textarea></div>
+        <div class="p-actions">
+          <button class="primary-btn" id="ttsSpeakBtn" type="button" data-i18n="speakWord">Speak</button>
+          <button class="small-btn" id="ttsStopBtn" type="button" data-i18n="stopSpeak">Stop</button>
+        </div>
+      </div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px" data-i18n="sttTitle">Speech to Text</h3>
+        <p class="hint" style="margin:0" data-i18n="sttHint">Pick a voice or audio file — it is transcribed with your Groq key (Whisper).</p>
+        <div class="field"><label for="sttFile" data-i18n="sttFileLabel">Audio file</label><input type="file" id="sttFile" accept="audio/*,video/*"></div>
+        <div class="p-actions">
+          <button class="primary-btn" id="sttBtn" type="button" data-i18n="transcribeWord">Transcribe</button>
+          <button class="small-btn" id="sttCopyBtn" type="button" data-i18n="copyWord">Copy</button>
+        </div>
+        <div class="status-line" id="sttStatus"></div>
+        <div class="res-box" id="sttOut" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-docs">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="home">← <span data-i18n="backWord">Back</span></button>
+      <div class="page-head"><h2 id="docHead">AI Documents</h2><p data-i18n="docHint">Read a web page or a PDF / Word / text file, then summarise it or ask questions about it in chat.</p></div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px" data-i18n="readerTitle">Website Reader</h3>
+        <div class="field"><label for="docUrl" data-i18n="docUrlLabel">Page link</label><input type="url" id="docUrl" data-i18n-ph="urlPh" placeholder="Paste a web page link (https://…)"></div>
+        <div class="p-actions"><button class="primary-btn" id="docFetchBtn" type="button" data-i18n="fetchUrl">Read page</button></div>
+        <div class="status-line" id="urlStatus"></div>
+      </div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px" data-i18n="docFileTitle">Document file</h3>
+        <div class="field"><label for="docFile" data-i18n="docFileLabel">PDF, Word (.docx) or text file</label><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md"></div>
+        <div class="status-line" id="docStatus"></div>
+      </div>
+      <div class="p-card" id="docResultCard" style="display:none">
+        <h3 style="margin:0 0 4px" id="docTitle"></h3>
+        <p class="hint" style="margin:0" id="docMeta"></p>
+        <div class="res-box" id="docPreview"></div>
+        <div class="p-actions">
+          <button class="primary-btn" id="docSumBtn" type="button" data-i18n="summarizeWord">Summarize</button>
+          <button class="small-btn" id="docAskBtn" type="button" data-i18n="askDocWord">Ask about it</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-translate">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="home">← <span data-i18n="backWord">Back</span></button>
+      <div class="page-head"><h2 id="trHead">AI Translate</h2><p data-i18n="trHint">Translation runs on your connected AI providers, in order.</p></div>
+      <div class="p-card">
+        <div class="row-flex">
+          <div class="field"><label for="trFrom" data-i18n="fromWord">From</label><select id="trFrom"></select></div>
+          <button class="small-btn" id="trSwapBtn" type="button" aria-label="Swap languages" style="margin-bottom:2px">⇄</button>
+          <div class="field"><label for="trTo" data-i18n="toWord">To</label><select id="trTo"></select></div>
+        </div>
+        <div class="field"><label for="trText" data-i18n="trTextLabel">Text</label><textarea id="trText" rows="5" data-i18n-ph="textPh" placeholder="Type or paste text…"></textarea></div>
+        <div class="p-actions">
+          <button class="primary-btn" id="trBtn" type="button" data-i18n="translateBtn">Translate</button>
+          <button class="small-btn" id="trCopyBtn" type="button" data-i18n="copyWord">Copy</button>
+        </div>
+        <div class="status-line" id="trStatus"></div>
+        <div class="res-box" id="trOut" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-utils">
+    <div class="scroll">
+      <button class="back-btn" type="button" data-goto="home">← <span data-i18n="backWord">Back</span></button>
+      <div class="page-head"><h2 id="utHead">AI Utilities</h2><p><span class="badge ok"><span class="dot"></span><span data-i18n="localTag">On-device</span></span></p></div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px">QR Code Generator</h3>
+        <div class="field"><label for="qrText" data-i18n="qrTextLabel">Text or link</label><input type="text" id="qrText" data-i18n-ph="qrTextPh" placeholder="e.g. https://example.com"></div>
+        <div class="p-actions"><button class="primary-btn" id="qrGenBtn" type="button" data-i18n="qrGen">Make QR code</button><button class="small-btn" id="qrDlBtn" type="button" data-i18n="downloadWord">Download</button></div>
+        <div class="qr-box" id="qrBox"></div>
+      </div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px">Word Counter</h3>
+        <div class="field"><label for="wcText" data-i18n="wcTextLabel">Text</label><textarea id="wcText" rows="5" data-i18n-ph="textPh" placeholder="Type or paste text…"></textarea></div>
+        <div class="count-line" id="wcOut">0 words · 0 characters · 0 sentences</div>
+      </div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px">Password Generator</h3>
+        <div class="field"><label for="pwLen">Length: <span id="pwLenVal">14</span></label><input type="range" id="pwLen" min="8" max="32" value="14" style="width:100%"></div>
+        <div class="p-actions"><button class="primary-btn" id="pwGenBtn" type="button" data-i18n="pwGen">Generate password</button><button class="small-btn" id="pwCopyBtn" type="button" data-i18n="copyWord">Copy</button></div>
+        <div class="util-out" id="pwOut"></div>
+      </div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px">Unit Converter</h3>
+        <div class="field"><label for="ucType" data-i18n="ucTypeLabel">Type</label><select id="ucType"><option value="len">Length (m ↔ ft)</option><option value="wt">Weight (kg ↔ lb)</option><option value="temp">Temperature (°C ↔ °F)</option></select></div>
+        <div class="row-flex" style="margin-top:12px">
+          <div class="field"><label for="ucVal" id="ucFromLabel">Metres</label><input type="number" id="ucVal" placeholder="0"></div>
+          <button class="small-btn" id="ucSwapBtn" type="button" aria-label="Swap direction" style="margin-bottom:2px">⇄</button>
+          <div class="field"><label id="ucToLabel">Feet</label><div class="util-out" id="ucOut" style="margin-top:2px">—</div></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <h3 style="margin:0 0 4px">Age Calculator</h3>
+        <div class="field"><label for="ageDob" data-i18n="ageDobLabel">Date of birth</label><input type="date" id="ageDob"></div>
+        <div class="util-out" id="ageOut"></div>
+      </div>
+    </div>
   </section>
 
   <section class="view" id="view-projects">
@@ -590,7 +779,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.24</span>
+        <span class="ver" data-i18n="version">Version 3.0</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -663,7 +852,8 @@ body.lang-bn .menu-row{text-align:left}
 <div id="adSlot" aria-hidden="true"></div>
 
 <nav class="tabbar" aria-label="Main menu">
-  <button type="button" data-tab="chat" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="tabChat">Chat</span></button>
+  <button type="button" data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="tabHome">Home</span></button>
+  <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="tabChat">Chat</span></button>
   <button type="button" data-tab="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span data-i18n="tabProjects">Projects</span></button>
   <button type="button" data-tab="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="tabSkills">Skills</span></button>
   <button type="button" data-tab="connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="tabConnect">Connect</span></button>
@@ -709,7 +899,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.24";
+var APP_VERSION="3.0";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -834,7 +1024,7 @@ function isLoggedIn(){ return !!(authSession && authSession.localId && authSessi
 var I18N = {
 en:{
   tagline:"Your free AI keys. Many models. One agent.",
-  tabChat:"Chat", tabProjects:"Projects", tabSkills:"Skills", tabConnect:"Connect", tabMore:"More",
+  tabHome:"Home", tabChat:"Chat", tabProjects:"Projects", tabSkills:"Skills", tabConnect:"Connect", tabMore:"More",
   newChat:"+ New chat", goProviders:"Go to Providers", back:"Back",
   noKeyNotice:"You haven't added any provider key yet. Chat will run on Pollinations only (may be slow). For faster, better replies, add at least one free key — Gemini is the easiest to get.",
   inputPh:"Message SI AI Chat…",
@@ -842,7 +1032,23 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.24", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 3.0",
+  platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
+  genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
+  transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
+  fetchUrl:"Read page", readerFail:"That page could not be read (it may be rate-limited) — paste the text or use a file instead",
+  summarizeWord:"Summarize", askDocWord:"Ask about it", translateBtn:"Translate", fromWord:"From", toWord:"To", localTag:"On-device",
+  imgFreeNote:"Free images by Pollinations — no key needed.", imgDescribe:"Describe the image", imgPromptPh:"e.g. a village in Bangladesh at sunset",
+  audHint:"Listen to any text aloud, or turn a voice recording into text.", ttsTitle:"Text to Speech", ttsTextLabel:"Text to read aloud", textPh:"Type or paste text…",
+  sttTitle:"Speech to Text", sttHint:"Pick a voice or audio file — it is transcribed with your Groq key (Whisper).", sttFileLabel:"Audio file",
+  docHint:"Read a web page or a PDF / Word / text file, then summarise it or ask questions about it in chat.",
+  readerTitle:"Website Reader", docUrlLabel:"Page link", urlPh:"Paste a web page link (https://…)",
+  docFileTitle:"Document file", docFileLabel:"PDF, Word (.docx) or text file",
+  trHint:"Translation runs on your connected AI providers, in order.", trTextLabel:"Text",
+  transFail:"No provider could translate right now — check your keys and try again.",
+  qrTextLabel:"Text or link", qrTextPh:"e.g. https://example.com", qrGen:"Make QR code", wcTextLabel:"Text",
+  pwGen:"Generate password", ucTypeLabel:"Type", ageDobLabel:"Date of birth",
+  workingWord:"Working…", noTextWord:"Write something first", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -921,7 +1127,7 @@ en:{
 },
 bn:{
   tagline:"নিজের ফ্রি API key দিয়ে — অনেকগুলো AI, একটাই এজেন্ট",
-  tabChat:"চ্যাট", tabProjects:"প্রজেক্ট", tabSkills:"স্কিল", tabConnect:"কানেক্ট", tabMore:"আরও",
+  tabHome:"হোম", tabChat:"চ্যাট", tabProjects:"প্রজেক্ট", tabSkills:"স্কিল", tabConnect:"কানেক্ট", tabMore:"আরও",
   newChat:"+ নতুন চ্যাট", goProviders:"প্রোভাইডার ট্যাবে যান", back:"ফিরুন",
   noKeyNotice:"আপনি এখনো কোনো প্রোভাইডারের key যোগ করেননি। এখন চ্যাট চলবে শুধু Pollinations দিয়ে (ধীর হতে পারে)। ভালো ও দ্রুত উত্তরের জন্য অন্তত একটা ফ্রি key যোগ করুন — Gemini-র key নেওয়া সবচেয়ে সহজ।",
   inputPh:"এখানে লিখুন…",
@@ -929,7 +1135,23 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.২৪", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ৩.০",
+  platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
+  genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
+  transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
+  fetchUrl:"পেজ পড়ুন", readerFail:"পেজটা পড়া যায়নি (হয়তো রেট-লিমিট হয়েছে) — লেখা পেস্ট করুন অথবা ফাইল ব্যবহার করুন",
+  summarizeWord:"সারাংশ", askDocWord:"এটা নিয়ে প্রশ্ন করুন", translateBtn:"অনুবাদ করুন", fromWord:"যে ভাষা থেকে", toWord:"যে ভাষায়", localTag:"ডিভাইসেই হয়",
+  imgFreeNote:"Pollinations দিয়ে ফ্রি ছবি — key লাগে না।", imgDescribe:"ছবিটা কেমন হবে লিখুন", imgPromptPh:"যেমন: সূর্যাস্তের সময় বাংলাদেশের একটি গ্রাম",
+  audHint:"যেকোনো লেখা শুনুন, অথবা ভয়েস রেকর্ডিং থেকে লেখা তুলুন।", ttsTitle:"লেখা থেকে কথা", ttsTextLabel:"যে লেখা পড়ে শোনাবে", textPh:"লেখা লিখুন বা পেস্ট করুন…",
+  sttTitle:"কথা থেকে লেখা", sttHint:"ভয়েস বা অডিও ফাইল বেছে নিন — আপনার Groq key দিয়ে (Whisper) লেখা তোলা হবে।", sttFileLabel:"অডিও ফাইল",
+  docHint:"ওয়েব পেজ অথবা PDF / Word / টেক্সট ফাইল পড়ুন, তারপর চ্যাটে সারাংশ বা প্রশ্ন করুন।",
+  readerTitle:"ওয়েবসাইট রিডার", docUrlLabel:"পেজের লিংক", urlPh:"ওয়েব পেজের লিংক দিন (https://…)",
+  docFileTitle:"ডকুমেন্ট ফাইল", docFileLabel:"PDF, Word (.docx) বা টেক্সট ফাইল",
+  trHint:"অনুবাদ আপনার কানেক্ট করা AI provider দিয়ে হয়, ক্রম অনুযায়ী।", trTextLabel:"লেখা",
+  transFail:"এখন কোনো provider অনুবাদ করতে পারল না — key চেক করে আবার চেষ্টা করুন।",
+  qrTextLabel:"লেখা বা লিংক", qrTextPh:"যেমন: https://example.com", qrGen:"QR কোড বানান", wcTextLabel:"লেখা",
+  pwGen:"পাসওয়ার্ড বানান", ucTypeLabel:"ধরন", ageDobLabel:"জন্ম তারিখ",
+  workingWord:"কাজ চলছে…", noTextWord:"আগে কিছু লিখুন", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -1124,6 +1346,8 @@ function createThread(projectId){
 function activeSkills(){ return skills.filter(function(s){return s.enabled;}); }
 function buildSystemPrompt(){
   var parts=[BASE_PROMPT];
+  if(typeof activePreset!=="undefined"&&activePreset&&typeof PRESETS!=="undefined"&&PRESETS[activePreset]) parts.push(PRESETS[activePreset].prompt);
+  if(typeof docContext!=="undefined"&&docContext&&docContext.text) parts.push("Document the user loaded — \""+docContext.title+"\":\n"+docContext.text.slice(0,12000));
   var act=activeSkills();
   act.forEach(function(s){ parts.push("Active skill — "+s.name+":\n"+s.instructions); });
   var th=getActiveThread();
@@ -1137,13 +1361,15 @@ function buildSystemPrompt(){
 }
 
 /* Tabs */
-var ALL_VIEWS=["chat","projects","project-detail","skills","connect","more","providers","chain","settings","account","admin","auth"];
-var TAB_OF={chat:"chat",projects:"projects","project-detail":"projects",skills:"skills",connect:"connect",more:"more",providers:"more",chain:"more",settings:"more",account:"more",admin:"more",auth:"more"};
+var ALL_VIEWS=["home","cat","image","audio","docs","translate","utils","chat","projects","project-detail","skills","connect","more","providers","chain","settings","account","admin","auth"];
+var TAB_OF={home:"home",cat:"home",image:"home",audio:"home",docs:"home",translate:"home",utils:"home",chat:"chat",projects:"projects","project-detail":"projects",skills:"skills",connect:"connect",more:"more",providers:"more",chain:"more",settings:"more",account:"more",admin:"more",auth:"more"};
 var tabBtns=document.querySelectorAll("nav.tabbar button");
 function showTab(name){
   tabBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===TAB_OF[name]); });
   ALL_VIEWS.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("active", v===name); });
   if(name==="chat") scrollChat();
+  if(name==="home"&&typeof renderHome==="function") renderHome();
+  if(name==="cat"&&typeof renderCat==="function"&&typeof currentCat!=="undefined"&&currentCat) renderCat(currentCat);
   if(name==="projects") renderProjects();
   if(name==="skills") renderSkills();
   if(name==="connect") renderGithub();
@@ -1161,7 +1387,7 @@ function applyLanguage(){
   document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
   document.querySelectorAll("[data-setlang]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-setlang")===lang); });
-  buildProviders(); refreshStatus(); renderChat(); renderProjects(); renderSkills(); renderGithub(); renderSoon(); if(typeof renderAccount==="function") renderAccount(); if(typeof renderAuthScreen==="function") renderAuthScreen(); checkForUpdate(); fetchAdsConfig().then(function(){ applyAds(); if(typeof renderAccount==="function") renderAccount(); });
+  buildProviders(); refreshStatus(); renderChat(); renderProjects(); renderSkills(); renderGithub(); renderSoon(); if(typeof renderAccount==="function") renderAccount(); if(typeof renderAuthScreen==="function") renderAuthScreen(); if(typeof paintPlatform==="function") paintPlatform(); checkForUpdate(); fetchAdsConfig().then(function(){ applyAds(); if(typeof renderAccount==="function") renderAccount(); });
 }
 function setLang(l){ lang=l; try{ localStorage.setItem(LANG_KEY,l); }catch(e){} if(typeof scheduleCloudSync==="function") scheduleCloudSync(); applyLanguage(); }
 document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); }); });
@@ -2389,6 +2615,372 @@ document.getElementById("googleBtn").addEventListener("click", function(){
     showAuthMsg(t("googleFail"), true);
   }).then(function(){ btn.disabled=false; });
 });
+
+/* ============ v3.0 All-in-One Platform ============ */
+var PRESETS={
+  reasoning:{en:"Reasoning",bn:"যুক্তি",prompt:"Think step by step, show your reasoning clearly, then give the final answer."},
+  coding:{en:"Coding",bn:"কোডিং",prompt:"You are an expert programming assistant. Give complete, working code in fenced code blocks, brief explanations, and point out bugs and fixes clearly. If asked to build a website or app, provide the full code."},
+  research:{en:"Research",bn:"গবেষণা",prompt:"You are a research assistant. Give well-sourced, structured answers with clear headings, compare viewpoints, and clearly separate facts from opinions. If you are unsure, say so."},
+  factcheck:{en:"Fact Check",bn:"তথ্য যাচাই",prompt:"You are a fact-checking assistant. Check claims carefully, rate them (True / Mostly true / Mixed / False / Unverified), and explain the evidence."},
+  tutor:{en:"Tutor",bn:"শিক্ষক",prompt:"You are a kind, patient tutor. Teach step by step in simple language, use examples, and check understanding. For maths, show every step."},
+  business:{en:"Business",bn:"ব্যবসা",prompt:"You are a business assistant for small businesses in Bangladesh. Write practical business plans, marketing content, product descriptions, social posts, ads and invoices in the requested language and format."}
+};
+var activePreset=null;
+var docContext=null;
+function svgIcon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'; }
+var CATEGORIES=[
+ {id:"chat",icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',en:"AI Chat",bn:"এআই চ্যাট",subs:[
+   {en:"General Chat",bn:"সাধারণ চ্যাট",st:"ok",act:{k:"chat"}},
+   {en:"Reasoning AI",bn:"যুক্তি AI",st:"ok",act:{k:"preset",p:"reasoning"}},
+   {en:"Multimodal Chat",bn:"মাল্টিমোডাল চ্যাট",st:"ok",act:{k:"chat"}},
+   {en:"Long Context Chat",bn:"লং কনটেক্সট চ্যাট",st:"ok",act:{k:"chat"}},
+   {en:"Custom AI Assistant",bn:"কাস্টম AI সহকারী",st:"ok",act:{k:"tab",v:"projects"}},
+   {en:"Deep Research Chat",bn:"ডিপ রিসার্চ চ্যাট",st:"key",act:{k:"preset",p:"research"}},
+   {en:"Multi-Model Comparison",bn:"মাল্টি-মডেল তুলনা",st:"no"},
+   {en:"AI Memory Chat",bn:"AI মেমরি চ্যাট",st:"no"} ]},
+ {id:"video",icon:'<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',en:"AI Video",bn:"এআই ভিডিও",
+  why_en:"Video generation services (Kling, Runway, Luma, Pika, fal.ai) run on paid credits — none offers a free API that works from a browser, so generation is not available yet. Free tools that do work are listed below.",
+  why_bn:"ভিডিও তৈরির সার্ভিসগুলো (Kling, Runway, Luma, Pika, fal.ai) পেইড ক্রেডিটে চলে — ব্রাউজার থেকে কাজ করে এমন ফ্রি API কেউ দেয় না, তাই ভিডিও তৈরি এখনো চালু নয়। যেসব ফ্রি টুল কাজ করে সেগুলো নিচে আছে।",subs:[
+   {en:"Text to Video",bn:"লেখা থেকে ভিডিও",st:"no"},
+   {en:"Image to Video",bn:"ছবি থেকে ভিডিও",st:"no"},
+   {en:"Cartoon Video",bn:"কার্টুন ভিডিও",st:"no"},
+   {en:"Lip Sync Video",bn:"লিপ সিঙ্ক ভিডিও",st:"no"},
+   {en:"Talking Avatar",bn:"টকিং অ্যাভাটার",st:"no"},
+   {en:"Video Editing",bn:"ভিডিও এডিটিং",st:"no"},
+   {en:"Video Upscaling",bn:"ভিডিও আপস্কেলিং",st:"no"},
+   {en:"Captions & Subtitles",bn:"ক্যাপশন ও সাবটাইটেল",st:"key",act:{k:"tool",v:"audio"}},
+   {en:"Video Summarization",bn:"ভিডিও সারাংশ",st:"no"} ]},
+ {id:"image",icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',en:"AI Image",bn:"এআই ছবি",subs:[
+   {en:"Text to Image",bn:"লেখা থেকে ছবি",st:"ok",act:{k:"tool",v:"image"}},
+   {en:"Logo Design",bn:"লোগো ডিজাইন",st:"ok",act:{k:"imgtpl",tpl:"professional logo design for a small business, minimal, vector style: "}},
+   {en:"Thumbnail Design",bn:"থাম্বনেইল ডিজাইন",st:"ok",act:{k:"imgtpl",tpl:"eye-catching YouTube thumbnail, bold colours, dramatic: "}},
+   {en:"Poster Design",bn:"পোস্টার ডিজাইন",st:"ok",act:{k:"imgtpl",tpl:"beautiful event poster design: "}},
+   {en:"Cartoon Character",bn:"কার্টুন চরিত্র",st:"ok",act:{k:"imgtpl",tpl:"cute 2D cartoon character, flat colours: "}},
+   {en:"AI Portrait",bn:"AI পোর্ট্রেট",st:"ok",act:{k:"imgtpl",tpl:"studio portrait photo of "}},
+   {en:"Image Understanding",bn:"ছবি বোঝা",st:"ok",act:{k:"chat"}},
+   {en:"Background Removal",bn:"ব্যাকগ্রাউন্ড সরানো",st:"no"},
+   {en:"Image Upscaling",bn:"ছবি আপস্কেলিং",st:"no"},
+   {en:"Photo Restoration",bn:"ছবি পুনরুদ্ধার",st:"no"},
+   {en:"Object Removal",bn:"অবজেক্ট সরানো",st:"no"} ]},
+ {id:"audio",icon:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',en:"AI Audio",bn:"এআই অডিও",subs:[
+   {en:"Text to Speech",bn:"লেখা থেকে কথা",st:"ok",act:{k:"tool",v:"audio"}},
+   {en:"Speech to Text (file)",bn:"কথা থেকে লেখা (ফাইল)",st:"key",act:{k:"tool",v:"audio"}},
+   {en:"Voice Conversation",bn:"ভয়েস কথোপকথন",st:"ok",act:{k:"chat"}},
+   {en:"Audio Summarizer",bn:"অডিও সারাংশ",st:"key",act:{k:"tool",v:"audio"}},
+   {en:"Voice Cloning",bn:"ভয়েস ক্লোনিং",st:"no"},
+   {en:"Music Generation",bn:"গান তৈরি",st:"no"},
+   {en:"Voice Changer",bn:"ভয়েস চেঞ্জার",st:"no"},
+   {en:"Noise Removal",bn:"নয়েজ সরানো",st:"no"} ]},
+ {id:"coding",icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',en:"AI Coding",bn:"এআই কোডিং",subs:[
+   {en:"Code Generator",bn:"কোড জেনারেটর",st:"ok",act:{k:"preset",p:"coding"}},
+   {en:"Code Debugger",bn:"কোড ডিবাগার",st:"ok",act:{k:"preset",p:"coding",chip:"Debug this code: "}},
+   {en:"Code Explainer",bn:"কোড ব্যাখ্যা",st:"ok",act:{k:"preset",p:"coding",chip:"Explain this code: "}},
+   {en:"Code Converter",bn:"কোড কনভার্টার",st:"ok",act:{k:"preset",p:"coding",chip:"Convert this code to "}},
+   {en:"Website Builder",bn:"ওয়েবসাইট বিল্ডার",st:"ok",act:{k:"preset",p:"coding"}},
+   {en:"Android App Builder",bn:"অ্যান্ড্রয়েড অ্যাপ বিল্ডার",st:"ok",act:{k:"preset",p:"coding"}},
+   {en:"Python Assistant",bn:"পাইথন সহকারী",st:"ok",act:{k:"preset",p:"coding",chip:"Python: "}},
+   {en:"API Generator",bn:"API জেনারেটর",st:"ok",act:{k:"preset",p:"coding"}},
+   {en:"Database Designer",bn:"ডেটাবেস ডিজাইনার",st:"ok",act:{k:"preset",p:"coding"}},
+   {en:"GitHub Assistant",bn:"GitHub সহকারী",st:"ok",act:{k:"tab",v:"connect"}} ]},
+ {id:"research",icon:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',en:"AI Research",bn:"এআই গবেষণা",subs:[
+   {en:"Web Search",bn:"ওয়েব সার্চ",st:"key",act:{k:"preset",p:"research"}},
+   {en:"Deep Research",bn:"ডিপ রিসার্চ",st:"key",act:{k:"preset",p:"research"}},
+   {en:"Fact Checking",bn:"তথ্য যাচাই",st:"ok",act:{k:"preset",p:"factcheck"}},
+   {en:"Website Reader",bn:"ওয়েবসাইট রিডার",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"Article Summarizer",bn:"আর্টিকেল সারাংশ",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"News Research",bn:"খবর গবেষণা",st:"key",act:{k:"preset",p:"research"}},
+   {en:"Source Comparison",bn:"সূত্র তুলনা",st:"ok",act:{k:"preset",p:"research"}} ]},
+ {id:"docs",icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',en:"AI Documents",bn:"এআই ডকুমেন্ট",subs:[
+   {en:"PDF Reader",bn:"PDF রিডার",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"PDF Summarizer",bn:"PDF সারাংশ",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"PDF Q&A",bn:"PDF প্রশ্নোত্তর",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"Word Reader",bn:"Word রিডার",st:"ok",act:{k:"tool",v:"docs"}},
+   {en:"Document Translation",bn:"ডকুমেন্ট অনুবাদ",st:"ok",act:{k:"tool",v:"translate"}},
+   {en:"Document Generator",bn:"ডকুমেন্ট জেনারেটর",st:"ok",act:{k:"preset",p:"business"}},
+   {en:"Excel Analyzer",bn:"Excel বিশ্লেষক",st:"no"},
+   {en:"PowerPoint Analyzer",bn:"PowerPoint বিশ্লেষক",st:"no"},
+   {en:"OCR Scanner",bn:"OCR স্ক্যানার",st:"no"},
+   {en:"Handwriting Recognition",bn:"হাতের লেখা শনাক্তকরণ",st:"no"} ]},
+ {id:"translate",icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',en:"AI Translate",bn:"এআই অনুবাদ",subs:[
+   {en:"Bengali ↔ English",bn:"বাংলা ↔ ইংরেজি",st:"ok",act:{k:"tool",v:"translate"}},
+   {en:"Multilingual Translation",bn:"বহুভাষী অনুবাদ",st:"ok",act:{k:"tool",v:"translate"}},
+   {en:"Document Translation",bn:"ডকুমেন্ট অনুবাদ",st:"ok",act:{k:"tool",v:"translate"}},
+   {en:"Voice Translation",bn:"ভয়েস অনুবাদ",st:"ok",act:{k:"tool",v:"audio"}},
+   {en:"Image Text Translation",bn:"ছবির লেখা অনুবাদ",st:"no"},
+   {en:"Live Conversation Translation",bn:"লাইভ কথোপকথন অনুবাদ",st:"no"} ]},
+ {id:"agents",icon:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>',en:"AI Agents",bn:"এআই এজেন্ট",
+  why_en:"Fully automatic agents need to run programs and browse on their own, which a web app cannot do. The built-in assistant below works today; true agents are a future step.",
+  why_bn:"সম্পূর্ণ স্বয়ংক্রিয় এজেন্টদের নিজে নিজে প্রোগ্রাম চালাতে ও ব্রাউজ করতে হয়, যা ওয়েব অ্যাপে সম্ভব নয়। নিচের সহকারীটি আজই কাজ করে; আসল এজেন্ট ভবিষ্যতের ধাপ।",subs:[
+   {en:"AI Personal Assistant",bn:"AI ব্যক্তিগত সহকারী",st:"ok",act:{k:"chat"}},
+   {en:"Research Agent",bn:"রিসার্চ এজেন্ট",st:"no"},
+   {en:"Coding Agent",bn:"কোডিং এজেন্ট",st:"no"},
+   {en:"Browser Agent",bn:"ব্রাউজার এজেন্ট",st:"no"},
+   {en:"Task Automation",bn:"টাস্ক অটোমেশন",st:"no"},
+   {en:"Workflow Automation",bn:"ওয়ার্কফ্লো অটোমেশন",st:"no"} ]},
+ {id:"education",icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',en:"AI Education",bn:"এআই শিক্ষা",subs:[
+   {en:"AI Tutor",bn:"AI শিক্ষক",st:"ok",act:{k:"preset",p:"tutor"}},
+   {en:"Math Solver",bn:"গণিত সমাধান",st:"ok",act:{k:"preset",p:"tutor",chip:"Solve this math problem step by step: "}},
+   {en:"Science Assistant",bn:"বিজ্ঞান সহকারী",st:"ok",act:{k:"preset",p:"tutor"}},
+   {en:"English Learning",bn:"ইংরেজি শেখা",st:"ok",act:{k:"preset",p:"tutor"}},
+   {en:"Grammar Checker",bn:"গ্রামার চেকার",st:"ok",act:{k:"preset",p:"tutor",chip:"Check the grammar of this text: "}},
+   {en:"Quiz Generator",bn:"কুইজ জেনারেটর",st:"ok",act:{k:"preset",p:"tutor",chip:"Make a quiz about: "}},
+   {en:"Study Notes",bn:"স্টাডি নোট",st:"ok",act:{k:"preset",p:"tutor",chip:"Make study notes about: "}},
+   {en:"Question Paper Generator",bn:"প্রশ্নপত্র জেনারেটর",st:"ok",act:{k:"preset",p:"tutor",chip:"Make exam questions about: "}},
+   {en:"Homework Assistant",bn:"হোমওয়ার্ক সহকারী",st:"ok",act:{k:"preset",p:"tutor"}} ]},
+ {id:"business",icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',en:"AI Business",bn:"এআই ব্যবসা",subs:[
+   {en:"Business Plan",bn:"ব্যবসায়িক পরিকল্পনা",st:"ok",act:{k:"preset",p:"business"}},
+   {en:"Marketing Content",bn:"মার্কেটিং কনটেন্ট",st:"ok",act:{k:"preset",p:"business"}},
+   {en:"Product Description",bn:"পণ্যের বিবরণ",st:"ok",act:{k:"preset",p:"business",chip:"Write a product description for: "}},
+   {en:"Social Media Post",bn:"সোশ্যাল মিডিয়া পোস্ট",st:"ok",act:{k:"preset",p:"business",chip:"Write a Facebook post for: "}},
+   {en:"Advertisement Generator",bn:"বিজ্ঞাপন জেনারেটর",st:"ok",act:{k:"preset",p:"business"}},
+   {en:"Invoice Generator",bn:"ইনভয়েস জেনারেটর",st:"ok",act:{k:"preset",p:"business",chip:"Make an invoice: "}},
+   {en:"Customer Support Bot",bn:"কাস্টমার সাপোর্ট বট",st:"ok",act:{k:"preset",p:"business"}},
+   {en:"Business Data Analysis",bn:"ব্যবসায়িক ডেটা বিশ্লেষণ",st:"ok",act:{k:"tool",v:"docs"}} ]},
+ {id:"utils",icon:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',en:"AI Utilities",bn:"এআই টুলস",subs:[
+   {en:"QR Code Generator",bn:"QR কোড জেনারেটর",st:"ok",act:{k:"tool",v:"utils"}},
+   {en:"Word Counter",bn:"শব্দ গণনা",st:"ok",act:{k:"tool",v:"utils"}},
+   {en:"Password Generator",bn:"পাসওয়ার্ড জেনারেটর",st:"ok",act:{k:"tool",v:"utils"}},
+   {en:"Unit Converter",bn:"একক রূপান্তর",st:"ok",act:{k:"tool",v:"utils"}},
+   {en:"Age Calculator",bn:"বয়স ক্যালকুলেটর",st:"ok",act:{k:"tool",v:"utils"}} ]}
+];
+var currentCat=null, freeOnly=false;
+function catById(id){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].id===id) return CATEGORIES[i]; return null; }
+function renderHome(){
+  var grid=document.getElementById("catGrid"); if(!grid) return;
+  grid.innerHTML="";
+  CATEGORIES.forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.className="cat-card";
+    b.innerHTML='<span class="cat-ic">'+svgIcon(c.icon)+'</span><span class="cat-t">'+esc(c.en)+'</span><span class="cat-s">'+esc(c.bn)+'</span>';
+    b.addEventListener("click", function(){ openCat(c.id); });
+    grid.appendChild(b);
+  });
+}
+function openCat(id){ currentCat=id; freeOnly=false; var tg=document.getElementById("freeOnlyToggle"); if(tg) tg.checked=false; renderCat(id); showTab("cat"); }
+function badgeHtml(st){
+  if(st==="ok") return '<span class="badge ok"><span class="dot"></span>'+esc(t("stOk"))+'</span>';
+  if(st==="key") return '<span class="badge key"><span class="dot"></span>'+esc(t("stKey"))+'</span>';
+  return '<span class="badge no"><span class="dot"></span>'+esc(t("stNo"))+'</span>';
+}
+function renderCat(id){
+  var c=catById(id||currentCat); if(!c) return; currentCat=c.id;
+  var tt=document.getElementById("catTitle"), ts=document.getElementById("catSub"), why=document.getElementById("catWhy"), box=document.getElementById("catSubs");
+  if(tt) tt.textContent = lang==="bn"?c.bn:c.en;
+  if(ts) ts.textContent = lang==="bn"?c.en:c.bn;
+  if(why){ var w=lang==="bn"?(c.why_bn||""):(c.why_en||""); if(w){ why.textContent=w; why.classList.add("show"); } else { why.textContent=""; why.classList.remove("show"); } }
+  if(!box) return; box.innerHTML="";
+  c.subs.forEach(function(s){
+    if(freeOnly&&s.st==="no") return;
+    var row=document.createElement("button"); row.type="button"; row.className="sub-row"+(s.st==="no"?" off":"");
+    row.innerHTML='<span class="sub-name">'+esc(lang==="bn"?s.bn:s.en)+'</span>'+badgeHtml(s.st);
+    if(s.st!=="no"&&s.act) row.addEventListener("click", function(){ runSubAction(s.act); });
+    box.appendChild(row);
+  });
+}
+function runSubAction(act){
+  if(!act) return;
+  if(act.k==="chat") showTab("chat");
+  else if(act.k==="tab") showTab(act.v);
+  else if(act.k==="tool") showTab(act.v);
+  else if(act.k==="preset") openPreset(act.p, act.chip);
+  else if(act.k==="imgtpl") openImageWithTemplate(act.tpl);
+}
+function paintPlatform(){ renderHome(); if(currentCat) renderCat(currentCat); paintHeads(); }
+function paintHeads(){
+  var map={imgHead:"image",audHead:"audio",docHead:"docs",trHead:"translate",utHead:"utils"};
+  Object.keys(map).forEach(function(elId){ var el=document.getElementById(elId); var c=catById(map[elId]); if(el&&c) el.textContent=lang==="bn"?c.bn:c.en; });
+}
+/* Preset + document chip bars */
+function paintPresetBar(){
+  var bar=document.getElementById("presetBar"); if(!bar) return;
+  if(activePreset&&PRESETS[activePreset]){ document.getElementById("presetBarName").textContent=(lang==="bn"?PRESETS[activePreset].bn:PRESETS[activePreset].en); bar.classList.add("show"); }
+  else bar.classList.remove("show");
+}
+function paintDocBar(){
+  var bar=document.getElementById("docBar"); if(!bar) return;
+  if(docContext){ document.getElementById("docBarName").textContent="📄 "+docContext.title; bar.classList.add("show"); }
+  else bar.classList.remove("show");
+}
+function openPreset(id, chipText){
+  activePreset=id; paintPresetBar(); showTab("chat");
+  if(chipText){ inputEl.value=chipText; autoGrow(); }
+  inputEl.focus();
+}
+document.getElementById("presetBarX").addEventListener("click", function(){ activePreset=null; paintPresetBar(); });
+document.getElementById("docBarX").addEventListener("click", function(){ docContext=null; paintDocBar(); });
+document.getElementById("freeOnlyToggle").addEventListener("change", function(){ freeOnly=this.checked; if(currentCat) renderCat(currentCat); });
+
+/* Studios: shared helpers */
+var __loadedScripts={};
+function loadScriptOnce(src){ if(__loadedScripts[src]) return __loadedScripts[src]; __loadedScripts[src]=new Promise(function(res,rej){ var s=document.createElement("script"); s.src=src; s.onload=function(){ res(); }; s.onerror=function(){ rej(new Error("script load failed")); }; document.head.appendChild(s); }); return __loadedScripts[src]; }
+
+/* Image studio (Pollinations, keyless) */
+var imgSeed=null, imgCurrentUrl="", imgGallery=[];
+function pollinationsUrl(prompt, seed){ return "https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=1024&height=1024&nologo=true&seed="+seed; }
+function genImage(newSeed){
+  var prompt=document.getElementById("imgPrompt").value.trim();
+  var st=document.getElementById("imgStatus"), out=document.getElementById("imgOut"), btn=document.getElementById("imgGenBtn");
+  if(!prompt){ toast(t("noTextWord")); return; }
+  if(newSeed||imgSeed===null) imgSeed=Math.floor(Math.random()*1000000);
+  var url=pollinationsUrl(prompt,imgSeed);
+  btn.disabled=true; st.textContent=t("workingWord");
+  var probe=new Image();
+  probe.onload=function(){ imgCurrentUrl=url; out.src=url; out.style.display="block"; st.textContent=""; btn.disabled=false; if(imgGallery.indexOf(url)<0){ imgGallery.unshift(url); paintImgThumbs(); } else paintImgThumbs(); };
+  probe.onerror=function(){ st.textContent=lang==="bn"?"ছবি তৈরি হয়নি — আবার চেষ্টা করুন":"The image could not be made — please try again."; btn.disabled=false; };
+  probe.src=url;
+}
+function paintImgThumbs(){
+  var row=document.getElementById("imgThumbs"); if(!row) return; row.innerHTML="";
+  imgGallery.slice(0,12).forEach(function(u){ var im=document.createElement("img"); im.src=u; im.alt=""; if(u===imgCurrentUrl) im.className="sel"; im.addEventListener("click", function(){ imgCurrentUrl=u; var out=document.getElementById("imgOut"); out.src=u; out.style.display="block"; paintImgThumbs(); }); row.appendChild(im); });
+}
+function openImageWithTemplate(tpl){ showTab("image"); var ta=document.getElementById("imgPrompt"); ta.value=tpl||""; ta.focus(); }
+function downloadImage(){
+  if(!imgCurrentUrl){ toast(t("noTextWord")); return; }
+  fetch(imgCurrentUrl).then(function(r){ return r.blob(); }).then(function(b){ var u=URL.createObjectURL(b); var a=document.createElement("a"); a.href=u; a.download="si-ai-image.jpg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }).catch(function(){ window.open(imgCurrentUrl,"_blank"); });
+}
+document.getElementById("imgGenBtn").addEventListener("click", function(){ genImage(false); });
+document.getElementById("imgVarBtn").addEventListener("click", function(){ genImage(true); });
+document.getElementById("imgDlBtn").addEventListener("click", downloadImage);
+
+/* Audio studio */
+function speakStudio(){
+  var txt=document.getElementById("ttsText").value.trim(); if(!txt){ toast(t("noTextWord")); return; }
+  if(!("speechSynthesis" in window)){ toast(t("voiceUnavailable")); return; }
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(stripMd(txt));
+  u.lang=/[\u0980-\u09FF]/.test(txt)?"bn-BD":"en-US";
+  try{ var vs=window.speechSynthesis.getVoices(); for(var i=0;i<vs.length;i++){ if(vs[i].lang&&vs[i].lang.indexOf(u.lang.slice(0,2))===0){ u.voice=vs[i]; break; } } }catch(e){}
+  window.speechSynthesis.speak(u);
+}
+document.getElementById("ttsSpeakBtn").addEventListener("click", speakStudio);
+document.getElementById("ttsStopBtn").addEventListener("click", function(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); });
+var sttText="";
+function transcribeFile(){
+  var inp=document.getElementById("sttFile"); var f=inp.files&&inp.files[0];
+  var st=document.getElementById("sttStatus"), out=document.getElementById("sttOut"), btn=document.getElementById("sttBtn");
+  if(!keys.groq){ st.textContent=t("needGroq"); return; }
+  if(!f){ st.textContent=t("noTextWord"); return; }
+  if(f.size>25*1024*1024){ st.textContent=t("fileTooBig"); return; }
+  btn.disabled=true; st.textContent=t("workingWord");
+  var fd=new FormData(); fd.append("file",f); fd.append("model","whisper-large-v3");
+  fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{"Authorization":"Bearer "+keys.groq},body:fd}).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(d){ sttText=(d&&d.text)||""; out.style.display="block"; out.textContent=sttText; st.textContent=""; }).catch(function(){ st.textContent=lang==="bn"?"লেখা তোলা যায়নি — আবার চেষ্টা করুন":"Could not transcribe — please try again."; }).then(function(){ btn.disabled=false; });
+}
+document.getElementById("sttBtn").addEventListener("click", transcribeFile);
+document.getElementById("sttCopyBtn").addEventListener("click", function(){ if(sttText) copyText(sttText); });
+
+/* Documents studio */
+function setDoc(text, title){
+  docContext={title:title||"Document", text:String(text||"").slice(0,40000)};
+  var card=document.getElementById("docResultCard"); if(card) card.style.display="block";
+  document.getElementById("docTitle").textContent=docContext.title;
+  document.getElementById("docMeta").textContent=fmtNum(docContext.text.length)+(lang==="bn"?" অক্ষর":" characters");
+  document.getElementById("docPreview").textContent=docContext.text.slice(0,1500);
+  paintDocBar();
+}
+function readUrl(){
+  var url=document.getElementById("docUrl").value.trim(); if(!url) return;
+  if(url.indexOf("http")!==0) url="https://"+url;
+  var st=document.getElementById("urlStatus"); st.textContent=t("workingWord");
+  fetch("https://r.jina.ai/"+url).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.text(); }).then(function(txt){ if(!txt||txt.length<40) throw new Error("empty"); st.textContent=""; setDoc(txt, url); }).catch(function(){ st.textContent=t("readerFail"); });
+}
+function pdfText(pdf){
+  var pages=[]; var chain=Promise.resolve();
+  function addPage(n){ chain=chain.then(function(){ return pdf.getPage(n).then(function(pg){ return pg.getTextContent(); }).then(function(tc){ var line=""; tc.items.forEach(function(it){ line+=it.str+(it.hasEOL?"\n":" "); }); pages.push(line); }); }); }
+  for(var i=1;i<=pdf.numPages;i++) addPage(i);
+  return chain.then(function(){ return pages.join("\n"); });
+}
+function readDocFile(f){
+  var st=document.getElementById("docStatus"); st.textContent=t("workingWord");
+  var name=f.name||"Document"; var lower=name.toLowerCase();
+  function fail(){ st.textContent=t("readerFail"); }
+  if(/\.(txt|md)$/.test(lower)||(f.type&&f.type.indexOf("text/")===0)){ f.text().then(function(txt){ st.textContent=""; setDoc(txt,name); }).catch(fail); }
+  else if(/\.docx$/.test(lower)){ f.arrayBuffer().then(function(buf){ return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js").then(function(){ return mammoth.extractRawText({arrayBuffer:buf}); }); }).then(function(r){ st.textContent=""; setDoc(r.value,name); }).catch(fail); }
+  else if(/\.pdf$/.test(lower)){ f.arrayBuffer().then(function(buf){ return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; return pdfjsLib.getDocument({data:buf}).promise; }).then(pdfText); }).then(function(txt){ st.textContent=""; setDoc(txt,name); }).catch(fail); }
+  else fail();
+}
+document.getElementById("docFetchBtn").addEventListener("click", readUrl);
+document.getElementById("docFile").addEventListener("change", function(){ if(this.files&&this.files[0]) readDocFile(this.files[0]); });
+document.getElementById("docSumBtn").addEventListener("click", function(){ if(!docContext) return; showTab("chat"); inputEl.value=lang==="bn"?"এই ডকুমেন্টটির সারাংশ লিখুন":"Summarize this document"; autoGrow(); inputEl.focus(); });
+document.getElementById("docAskBtn").addEventListener("click", function(){ if(!docContext) return; showTab("chat"); inputEl.focus(); });
+
+/* Translate studio */
+var TLANGS=[["bn","Bengali"],["en","English"],["hi","Hindi"],["ur","Urdu"],["ar","Arabic"],["es","Spanish"],["fr","French"],["zh","Chinese"],["ja","Japanese"],["ko","Korean"]];
+function langName(code){ for(var i=0;i<TLANGS.length;i++) if(TLANGS[i][0]===code) return TLANGS[i][1]; return code; }
+(function buildLangSelects(){
+  var from=document.getElementById("trFrom"), to=document.getElementById("trTo"); if(!from||!to) return;
+  var ao=document.createElement("option"); ao.value="auto"; ao.textContent="Auto detect"; from.appendChild(ao);
+  TLANGS.forEach(function(L){ var o1=document.createElement("option"); o1.value=L[0]; o1.textContent=L[1]; from.appendChild(o1); var o2=document.createElement("option"); o2.value=L[0]; o2.textContent=L[1]; to.appendChild(o2); });
+  from.value="auto"; to.value="en";
+})();
+function translateNow(){
+  var txt=document.getElementById("trText").value.trim(); if(!txt){ toast(t("noTextWord")); return; }
+  var from=document.getElementById("trFrom").value, to=document.getElementById("trTo").value;
+  var fromName=from==="auto"?"the source language (auto-detect it)":langName(from);
+  var msgs=[{role:"user",content:"Translate the following text from "+fromName+" to "+langName(to)+". Reply with only the translation.\n\n"+txt}];
+  var out=document.getElementById("trOut"), st=document.getElementById("trStatus"), btn=document.getElementById("trBtn");
+  var cands=candidates();
+  if(!cands.length){ out.style.display="block"; out.textContent=t("transFail"); return; }
+  btn.disabled=true; st.textContent=t("workingWord"); out.style.display="none";
+  var savedPreset=activePreset, savedDoc=docContext; activePreset=null; docContext=null;
+  var seq=Promise.resolve(), result=null;
+  cands.forEach(function(p){ seq=seq.then(function(){ if(result) return null; return withTimeout(tryProvider(p,msgs),45000).then(function(r){ result=r; }).catch(function(){ return null; }); }); });
+  seq.then(function(){
+    activePreset=savedPreset; docContext=savedDoc; paintPresetBar(); paintDocBar();
+    btn.disabled=false; st.textContent="";
+    out.style.display="block"; out.textContent=result?result.text:t("transFail");
+  });
+}
+document.getElementById("trBtn").addEventListener("click", translateNow);
+document.getElementById("trCopyBtn").addEventListener("click", function(){ var out=document.getElementById("trOut"); if(out.textContent) copyText(out.textContent); });
+document.getElementById("trSwapBtn").addEventListener("click", function(){ var from=document.getElementById("trFrom"), to=document.getElementById("trTo"); var f=from.value, tt=to.value; if(f==="auto"){ from.value=tt; to.value="bn"; } else { from.value=tt; to.value=f; } });
+
+/* Utilities studio */
+function genQr(){
+  var txt=document.getElementById("qrText").value.trim(); if(!txt){ toast(t("noTextWord")); return; }
+  loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js").then(function(){ var box=document.getElementById("qrBox"); box.innerHTML=""; new QRCode(box,{text:txt,width:180,height:180}); }).catch(function(){ toast(t("readerFail")); });
+}
+document.getElementById("qrGenBtn").addEventListener("click", genQr);
+document.getElementById("qrDlBtn").addEventListener("click", function(){ var cv=document.getElementById("qrBox").querySelector("canvas"); if(!cv){ toast(t("noTextWord")); return; } var a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download="qr-code.png"; document.body.appendChild(a); a.click(); a.remove(); });
+function paintWc(){
+  var el=document.getElementById("wcText"); if(!el) return; var txt=el.value;
+  var words=txt.trim()?txt.trim().split(/\s+/).length:0;
+  var sents=txt.trim()?txt.split(/[.!?।]+/).filter(function(s){ return s.trim().length; }).length:0;
+  document.getElementById("wcOut").textContent=fmtNum(words)+(lang==="bn"?" শব্দ":" words")+" · "+fmtNum(txt.length)+(lang==="bn"?" অক্ষর":" characters")+" · "+fmtNum(sents)+(lang==="bn"?" বাক্য":" sentences");
+}
+document.getElementById("wcText").addEventListener("input", paintWc);
+var pwText="";
+function genPw(){
+  var len=+document.getElementById("pwLen").value||14;
+  var set="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*";
+  var arr=new Uint32Array(len); crypto.getRandomValues(arr); var out="";
+  for(var i=0;i<len;i++) out+=set[arr[i]%set.length];
+  pwText=out; document.getElementById("pwOut").textContent=out;
+}
+document.getElementById("pwGenBtn").addEventListener("click", genPw);
+document.getElementById("pwCopyBtn").addEventListener("click", function(){ if(pwText) copyText(pwText); });
+document.getElementById("pwLen").addEventListener("input", function(){ document.getElementById("pwLenVal").textContent=this.value; });
+var ucDir=0;
+var UC={ len:{a:"Metres",b:"Feet",f:function(v){ return v*3.28084; },g:function(v){ return v/3.28084; }}, wt:{a:"Kilograms",b:"Pounds",f:function(v){ return v*2.20462; },g:function(v){ return v/2.20462; }}, temp:{a:"°C",b:"°F",f:function(v){ return v*9/5+32; },g:function(v){ return (v-32)*5/9; }} };
+function paintUc(){
+  var type=document.getElementById("ucType").value; var u=UC[type]; if(!u) return;
+  document.getElementById("ucFromLabel").textContent=ucDir===0?u.a:u.b;
+  document.getElementById("ucToLabel").textContent=ucDir===0?u.b:u.a;
+  var v=parseFloat(document.getElementById("ucVal").value); var out=document.getElementById("ucOut");
+  if(isNaN(v)){ out.textContent="—"; return; }
+  var r=ucDir===0?u.f(v):u.g(v); out.textContent=String(Math.round(r*10000)/10000);
+}
+document.getElementById("ucType").addEventListener("change", paintUc);
+document.getElementById("ucVal").addEventListener("input", paintUc);
+document.getElementById("ucSwapBtn").addEventListener("click", function(){ ucDir=ucDir?0:1; paintUc(); });
+function paintAge(){
+  var v=document.getElementById("ageDob").value; var out=document.getElementById("ageOut"); if(!v){ out.textContent=""; return; }
+  var dob=new Date(v+"T00:00:00"); var now=new Date(); if(dob>now){ out.textContent="—"; return; }
+  var y=now.getFullYear()-dob.getFullYear(), m=now.getMonth()-dob.getMonth(), d=now.getDate()-dob.getDate();
+  if(d<0){ m--; d+=new Date(now.getFullYear(),now.getMonth(),0).getDate(); }
+  if(m<0){ y--; m+=12; }
+  out.textContent=lang==="bn"?(fmtNum(y)+" বছর "+fmtNum(m)+" মাস "+fmtNum(d)+" দিন"):(y+" years "+m+" months "+d+" days");
+}
+document.getElementById("ageDob").addEventListener("change", paintAge);
+paintWc();
 
 /* Init */
 if(!getActiveThread()) createThread(null);
