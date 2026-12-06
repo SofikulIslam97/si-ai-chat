@@ -304,6 +304,7 @@ body.lang-bn .field label{text-transform:none;letter-spacing:0;font-size:13px}
 .model-pick-btn .mpb-name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .model-pick-btn .mpb-sub{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
 .typing-status{margin-top:5px;font-size:12px;color:var(--muted);font-weight:600;min-height:14px}
+.step-status{margin-top:5px;font-size:12px;color:var(--muted);font-weight:600;min-height:14px}
 .msg.ai .bubble{white-space:normal}
 .bubble p{margin:0 0 9px}
 .bubble p:last-child{margin-bottom:0}
@@ -782,7 +783,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 3.3</span>
+        <span class="ver" data-i18n="version">Version 3.4</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -902,7 +903,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="3.3";
+var APP_VERSION="3.4";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -1035,7 +1036,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 3.3",
+  version:"Version 3.4",
   platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
   genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
   transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
@@ -1066,7 +1067,7 @@ en:{
   autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", autoForProvider:"Auto — best model of this provider", modelsWord:"models", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", routedVoice:"🎙 Recognised as a voiceover request", voiceFileFail:"Couldn't create an audio file — playing it aloud instead", voiceNeedText:"Which text should I turn into voice? Send me the text.", audioGone:"This audio was from an earlier session — download copies stay on your device", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
+  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", routedVoice:"🎙 Recognised as a voiceover request", voiceFileFail:"Couldn't create an audio file — playing it aloud instead", voiceNeedText:"Which text should I turn into voice? Send me the text.", audioGone:"This audio was from an earlier session — download copies stay on your device", stepTtsGemini:"Making audio with Gemini TTS…", stepTtsPollinations:"Trying Pollinations audio…", stepTranscribe:"Turning speech into text…", stepTranslate:"Translating…", stepDoc:"Reading your document…", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", timeoutWord:"timed out", timeoutSuffix:" (timed out)", tryingPrefix:"Trying ", secSuffix:"s", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -1138,7 +1139,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ৩.৩",
+  version:"সংস্করণ ৩.৪",
   platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
   genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
   transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
@@ -1169,7 +1170,7 @@ bn:{
   autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", autoForProvider:"Auto — এই provider-এর সেরা মডেল", modelsWord:"টি মডেল", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", routedVoice:"🎙 ভয়েস-ওভারের অনুরোধ হিসেবে চেনা হয়েছে", voiceFileFail:"অডিও ফাইল বানানো যায়নি — সরাসরি শোনানো হচ্ছে", voiceNeedText:"কোন লেখাটা কণ্ঠে রূপান্তর করব? লেখাটা লিখে পাঠান।", audioGone:"এই অডিওটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", routedVoice:"🎙 ভয়েস-ওভারের অনুরোধ হিসেবে চেনা হয়েছে", voiceFileFail:"অডিও ফাইল বানানো যায়নি — সরাসরি শোনানো হচ্ছে", voiceNeedText:"কোন লেখাটা কণ্ঠে রূপান্তর করব? লেখাটা লিখে পাঠান।", audioGone:"এই অডিওটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", stepTtsGemini:"Gemini TTS দিয়ে অডিও বানানো হচ্ছে…", stepTtsPollinations:"Pollinations দিয়ে চেষ্টা হচ্ছে…", stepTranscribe:"কথা থেকে লেখা তোলা হচ্ছে…", stepTranslate:"অনুবাদ করা হচ্ছে…", stepDoc:"আপনার ডকুমেন্ট পড়া হচ্ছে…", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", timeoutWord:" সময় শেষ", timeoutSuffix:" (সময় শেষ)", tryingPrefix:"চেষ্টা চলছে: ", secSuffix:" সেকেন্ড", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -1241,7 +1242,7 @@ function uid(){ return "id"+Date.now().toString(36)+Math.random().toString(36).s
 function fmtDate(ts){ try{ var d=new Date(ts); return d.toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; } }
 
 var PROVIDERS=[
- {id:"gemini",name:"Google Gemini",short:"G",color:"#4285F4",type:"gemini",note_en:"Google's free tier — easiest key to get, generous daily free usage.",note_bn:"Google-এর ফ্রি টায়ার — key নেওয়া সবচেয়ে সহজ, প্রতিদিন ভালো পরিমাণ ফ্রি ব্যবহার।",keyUrl:"https://aistudio.google.com/apikey",keyTextKey:"getKeyGemini",defaultModel:"gemini-3.8-flash",fallbackModel:"gemini-3.5-flash-lite"},
+ {id:"gemini",name:"Google Gemini",short:"G",color:"#4285F4",type:"gemini",note_en:"Google's free tier — easiest key to get, generous daily free usage.",note_bn:"Google-এর ফ্রি টায়ার — key নেওয়া সবচেয়ে সহজ, প্রতিদিন ভালো পরিমাণ ফ্রি ব্যবহার।",keyUrl:"https://aistudio.google.com/apikey",keyTextKey:"getKeyGemini",defaultModel:"gemini-3.8-flash",fallbackModel:"gemini-3.5-flash"},
  {id:"groq",name:"Groq",short:"Gr",color:"#f55036",type:"openai",base:"https://api.groq.com/openai/v1/chat/completions",note_en:"Extremely fast replies. Free tier has a daily limit.",note_bn:"খুবই দ্রুত উত্তর দেয়। ফ্রি টায়ারে প্রতিদিনের সীমা আছে।",keyUrl:"https://console.groq.com/keys",keyTextKey:"getKeyGroq",defaultModel:"llama-3.3-70b-versatile",fallbackModel:"llama-3.1-8b-instant"},
  {id:"openrouter",name:"OpenRouter",short:"OR",color:"#6467f2",type:"openai",base:"https://openrouter.ai/api/v1/chat/completions",note_en:"One key unlocks many free models.",note_bn:"একটাই key দিয়ে অনেক ফ্রি মডেল চালানো যায়।",keyUrl:"https://openrouter.ai/keys",keyTextKey:"getKeyOpenRouter",defaultModel:"google/gemma-4-31b-it:free",fallbackModel:"google/gemma-4-26b-a4b-it:free"},
  {id:"mistral",name:"Mistral",short:"M",color:"#ff7000",type:"openai",base:"https://api.mistral.ai/v1/chat/completions",note_en:"Free Experiment plan available — phone verification may be required at signup.",note_bn:"ফ্রি Experiment প্ল্যান আছে — সাইন আপে ফোন নম্বর যাচাই লাগতে পারে।",keyUrl:"https://console.mistral.ai/api-keys",keyTextKey:"getKeyMistral",defaultModel:"mistral-small-latest"},
@@ -2212,15 +2213,21 @@ function renderChat(){
     if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+attsHtml(m)+esc(m.content)+'</div>'; }
     else if(m.kind==="image"){ wrap.className="msg ai"; var ih=""; if(m.note) ih+='<div class="failover">'+esc(m.note)+'</div>'; var isrc=m.src||(m.id&&typeof imgSessionSrc!=="undefined"?imgSessionSrc[m.id]:null); if(isrc) ih+='<div class="bubble"><img class="gen-img" src="'+esc(isrc)+'" alt=""></div>'; else ih+='<div class="bubble">'+esc(t("imgGone"))+'</div>'; ih+='<div class="meta"><span class="meta-txt">'+esc(t("createdBy"))+': '+esc(m.providerName||"")+'</span><button type="button" class="copy-btn" data-dl-img="'+mi+'">'+DL_SVG+esc(t("downloadWord"))+'</button><button type="button" class="copy-btn" data-again-img="'+mi+'">'+esc(t("anotherWord"))+'</button></div>'; wrap.innerHTML=ih; }
     else if(m.kind==="audio"){ wrap.className="msg ai"; var ah=""; if(m.note) ah+='<div class="failover">'+esc(m.note)+'</div>'; var asrc=m.src||(m.id&&typeof audioSessionSrc!=="undefined"?audioSessionSrc[m.id]:null); if(asrc) ah+='<div class="bubble"><audio controls src="'+esc(asrc)+'" style="width:100%;max-width:340px"></audio></div>'; else ah+='<div class="bubble">'+esc(t("audioGone"))+'</div>'; ah+='<div class="meta"><span class="meta-txt">'+esc(t("createdBy"))+': '+esc(m.providerName||"")+'</span>'+(asrc?'<button type="button" class="copy-btn" data-dl-audio="'+mi+'">'+DL_SVG+esc(t("downloadWord"))+'</button>':'')+'</div>'; wrap.innerHTML=ah; }
-    else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+mdHtml(m.content)+'</div>'; h+='<div class="meta">'+(m.providerName?'<span class="meta-txt">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+(m.usage?' · '+fmtNum(m.usage)+' '+esc(t("tokensWord")):'')+'</span>':'<span class="meta-txt"></span>')+'<button type="button" class="copy-btn" data-copy-msg="'+mi+'">'+COPY_SVG+esc(t("copyWord"))+'</button><button type="button" class="copy-btn" data-share-msg="'+mi+'">'+SHARE_SVG+esc(t("shareWord"))+'</button><button type="button" class="copy-btn" data-listen-msg="'+mi+'">'+SOUND_SVG+esc(t("listenWord"))+'</button></div>'; wrap.innerHTML=h; }
+    else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+mdHtml(m.content)+'</div>'; h+='<div class="meta">'+(m.providerName?'<span class="meta-txt">'+esc(t("answeredBy"))+': '+esc(m.providerName)+(m.model?' · '+esc(m.model):'')+(m.usage?' · '+fmtNum(m.usage)+' '+esc(t("tokensWord")):'')+'</span>':'<span class="meta-txt">'+esc(t("answeredBy"))+': SI AI Chat</span>')+'<button type="button" class="copy-btn" data-copy-msg="'+mi+'">'+COPY_SVG+esc(t("copyWord"))+'</button><button type="button" class="copy-btn" data-share-msg="'+mi+'">'+SHARE_SVG+esc(t("shareWord"))+'</button><button type="button" class="copy-btn" data-listen-msg="'+mi+'">'+SOUND_SVG+esc(t("listenWord"))+'</button></div>'; wrap.innerHTML=h; }
     msgsEl.appendChild(wrap);
   });
   msgsEl.querySelectorAll("img.gen-img").forEach(function(im){ im.addEventListener("error", function(){ var b=document.createElement("div"); b.className="bubble"; b.textContent=t("imgGone"); im.replaceWith(b); }); });
   scrollChat();
 }
 function showErrorBubble(text){ var wrap=document.createElement("div"); wrap.className="msg error"; wrap.innerHTML='<div class="bubble">'+esc(text)+'</div>'; msgsEl.appendChild(wrap); scrollChat(); }
-function showTyping(){ var wrap=document.createElement("div"); wrap.className="msg ai typing"; wrap.id="typingRow"; wrap.innerHTML='<div class="bubble">'+esc(t("thinking"))+' <span class="dots"><i></i><i></i><i></i></span><div class="typing-status" id="typingStatus"></div></div>'; msgsEl.appendChild(wrap); scrollChat(); }
+function showTyping(){ var wrap=document.createElement("div"); wrap.className="msg ai typing"; wrap.id="typingRow"; wrap.innerHTML='<div class="bubble">'+esc(t("thinking"))+' <span class="dots"><i></i><i></i><i></i></span><div class="typing-status step-status" id="typingStatus"></div></div>'; msgsEl.appendChild(wrap); scrollChat(); }
 function hideTyping(){ var tt=document.getElementById("typingRow"); if(tt) tt.remove(); }
+/* Shared live step-status inside the typing bubble (label + elapsed seconds) */
+var stepState=null;
+function stepStatusPaint(){ if(!stepState) return; var el=document.getElementById("typingStatus"); if(el) el.textContent=stepState.label+" · "+fmtNum(Math.floor((Date.now()-stepState.startedAt)/1000))+t("secSuffix"); }
+function startStepStatus(labelKey){ stopStepStatus(); stepState={label:t(labelKey),startedAt:Date.now()}; stepStatusPaint(); window.__typeT=setInterval(stepStatusPaint,1000); }
+function setStepStatus(labelKey){ if(!stepState){ startStepStatus(labelKey); return; } stepState.label=t(labelKey); stepStatusPaint(); }
+function stopStepStatus(){ if(window.__typeT){ clearInterval(window.__typeT); window.__typeT=null; } stepState=null; }
 var COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 var SOUND_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
@@ -2927,6 +2934,7 @@ function pushUserMsg(text, atts){
 function pushAssistantMsg(obj){
   var th=getActiveThread(); if(!th) return;
   if(!obj.role) obj.role="assistant";
+  if(!obj.providerName&&obj.kind!=="image"&&obj.kind!=="audio") obj.providerName="SI AI Chat";
   th.messages.push(obj); th.updatedAt=Date.now(); saveThreads(); renderChat();
 }
 function cleanAtts(atts){ return (atts||[]).map(function(a){ var c={}; for(var k in a){ if(k!=="file") c[k]=a[k]; } return c; }); }
@@ -3006,11 +3014,12 @@ function sendTranslateFlow(text, toOverride, noteText, workText){
   pushUserMsg(text,null);
   inputEl.value=""; autoGrow();
   sending=true; sendBtn.disabled=true; showTyping();
+  startStepStatus("stepTranslate");
   var from="auto", to=(lang==="bn"?"bn":"en");
   if(activeMode&&activeMode.kind==="translate"){ var mf=document.getElementById("modeFrom"), mt=document.getElementById("modeTo"); if(mf) from=mf.value; if(mt) to=mt.value; }
   if(toOverride) to=toOverride;
   translateTextPromise(workText||text, from, to).then(function(res){
-    hideTyping(); sending=false; sendBtn.disabled=false;
+    stopStepStatus(); hideTyping(); sending=false; sendBtn.disabled=false;
     pushAssistantMsg({role:"assistant",content:res||t("transFail"),note:noteText||undefined});
     inputEl.focus();
   });
@@ -3037,6 +3046,7 @@ function sendTranscribeFlow(media, summarize, noteText){
   if(!f){ pushAssistantMsg({role:"assistant",content:t("attReadFail"),note:noteText||undefined}); return; }
   if(fsize>25*1024*1024){ pushAssistantMsg({role:"assistant",content:t("fileTooBig"),note:noteText||undefined}); return; }
   sending=true; sendBtn.disabled=true; showTyping();
+  startStepStatus("stepTranscribe");
   groqTranscribe(f).then(function(txt){
     if(!txt) throw new Error("empty transcript");
     if(summarize){
@@ -3044,11 +3054,11 @@ function sendTranscribeFlow(media, summarize, noteText){
     }
     return txt;
   }).then(function(finalText){
-    hideTyping(); sending=false; sendBtn.disabled=false;
+    stopStepStatus(); hideTyping(); sending=false; sendBtn.disabled=false;
     pushAssistantMsg({role:"assistant",content:finalText,note:noteText||undefined});
     inputEl.focus();
   }).catch(function(){
-    hideTyping(); sending=false; sendBtn.disabled=false;
+    stopStepStatus(); hideTyping(); sending=false; sendBtn.disabled=false;
     pushAssistantMsg({role:"assistant",content:transcribeFailText(),note:noteText||undefined});
   });
 }
@@ -3107,13 +3117,14 @@ function pollinationsAudio(text){
 function makeVoiceover(text, noteLine){
   var th=getActiveThread(); if(!th) return;
   sending=true; sendBtn.disabled=true; showTyping();
+  startStepStatus(keys.gemini?"stepTtsGemini":"stepTtsPollinations");
   var attempts=[];
   if(keys.gemini) attempts.push({name:"Google Gemini", run:function(){ return geminiTts(text); }});
   attempts.push({name:"Pollinations", run:function(){ return pollinationsAudio(text); }});
   var seq=Promise.resolve(), result=null;
-  attempts.forEach(function(a){ seq=seq.then(function(){ if(result) return null; return withTimeout(Promise.resolve().then(a.run),45000).then(function(src){ result={src:src,providerName:a.name}; }).catch(function(){ return null; }); }); });
+  attempts.forEach(function(a){ seq=seq.then(function(){ if(result) return null; setStepStatus(a.name==="Google Gemini"?"stepTtsGemini":"stepTtsPollinations"); return withTimeout(Promise.resolve().then(a.run),45000).then(function(src){ result={src:src,providerName:a.name}; }).catch(function(){ return null; }); }); });
   seq.then(function(){
-    hideTyping(); sending=false; sendBtn.disabled=false;
+    stopStepStatus(); hideTyping(); sending=false; sendBtn.disabled=false;
     if(result){ var m={role:"assistant",kind:"audio",content:"",providerName:result.providerName}; if(noteLine) m.note=noteLine; storeAudioSrc(m,result.src); th.messages.push(m); th.updatedAt=Date.now(); saveThreads(); renderChat(); }
     else { var note=[noteLine,t("voiceFileFail")].filter(Boolean).join(" · "); pushAssistantMsg({role:"assistant",content:text,note:note||undefined}); speakText(text); }
     inputEl.focus();
@@ -3159,9 +3170,11 @@ function extractDocText(att){
   return Promise.reject(new Error("unsupported file"));
 }
 function startDocParse(docs, routeNote){
-  sending=true; sendBtn.disabled=true;
+  sending=true; sendBtn.disabled=true; showTyping();
+  startStepStatus("stepDoc");
   pendingAtts=pendingAtts.filter(function(a){ return docs.indexOf(a)<0; }); renderAttTray();
   extractDocText(docs[0]).then(function(r){ setDoc(r.text, r.title); }).catch(function(){ toast(t("readerFail")); }).then(function(){
+    stopStepStatus(); hideTyping();
     sending=false; sendBtn.disabled=false; paintModeBar();
     if(routeNote) pendingRouteNote=routeNote;
     if(inputEl.value.trim()||pendingAtts.length){ suppressRoute=true; sendMessage(); suppressRoute=false; }
