@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.15 (web preview — APK build follows later, in one go)
+- **Fix — OpenRouter Test failed with HTTP 404:** OpenRouter has removed the app's old free models (Llama 3.3 70B :free, DeepSeek V3 :free, DeepSeek R1 :free — verified against OpenRouter's live model list, which now has only 12 free models). Defaults and the model-picker catalog now use models that exist today: **Gemma 4 31B (Free)** as default, **Nemotron 3.5 Lightning (Free)** as fallback, plus Gemma 4 26B and Nemotron 3 Ultra in the picker. Note: a model name you typed yourself in a provider card stays as typed — if your OpenRouter card still shows the old Llama name, replace it with the new default
+
 ## v2.14 (web preview — APK build follows later, in one go)
 - **Fix — "AI Chat" showed as a colour block:** in v2.13 the new gradient rule used the `background` shorthand, which silently reset the text-clipping from the shared wordmark rule — so the gradient filled a rectangle and the letters (transparent, as gradient text requires) disappeared. The rule now changes only `background-image`, keeping the clip, size and animation: "AI Chat" renders as letters with the teal→blue flow, exactly like "SI"
 
