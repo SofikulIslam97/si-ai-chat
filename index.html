@@ -782,7 +782,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 3.2</span>
+        <span class="ver" data-i18n="version">Version 3.3</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -902,7 +902,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="3.2";
+var APP_VERSION="3.3";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -1035,7 +1035,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 3.2",
+  version:"Version 3.3",
   platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
   genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
   transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
@@ -1066,7 +1066,7 @@ en:{
   autoModeShort:"Auto", autoDesc:"One ends \u2192 the next takes over, in your fallback-chain order", modelPickerTitle:"Choose a model", modelSearchPh:"Search models\u2026", modelPickerHint:"Only providers with a saved key are shown. The number on the right is the model's context size \u2014 how much it can hold in mind at once. Add more keys in More \u2192 Providers.", tokensWord:"tokens", yourModel:"your saved setting", chooseModel:"Choose from list", modelsFoundWord:" models found", autoForProvider:"Auto — best model of this provider", modelsWord:"models", findingModels:"Finding models…",
   emptyTitle:"How can I help you today?", emptyText:"Chat with your agent here. Write in English or Bengali — replies will follow your language.",
   chip1:"Explain something simply", chip2:"Write a story", chip3:"Help me learn English", chip4:"Give me an idea",
-  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
+  thinking:"Thinking", answeredBy:"Answered by", copyWord:"Copy", copiedOk:"Copied", shareWord:"Share", listenWord:"Listen", stopWord:"Stop", sharedOk:"Shared", shareFail:"Couldn't share", orConnectBtn:"Connect with OpenRouter", orConnected:"OpenRouter connected ✓", orFailed:"OpenRouter connect failed — please try again", modeImage:"Image creation", modeDoc:"Documents", modeTranslate:"Translation", modeAudio:"Audio", modeVideo:"Video", createdBy:"Created by", anotherWord:"Another one", imgAllFailed:"No free image service could make this right now — please try again shortly", imgGone:"This image was from an earlier session — download copies stay on your device", attachDocHint:"Attach a PDF, Word or text file with the 📎 button", videoNotFree:"Video creation is not free on any service that works from a browser yet — all of them run on paid credits. You can attach a video file here and I will make its captions/transcript for free.", routedImage:"🖼 Recognised as an image request", routedTranslate:"🌐 Recognised as a translation request", routedDoc:"📄 Reading your document", routedAudio:"🎙 Recognised as a transcription request", routedVoice:"🎙 Recognised as a voiceover request", voiceFileFail:"Couldn't create an audio file — playing it aloud instead", voiceNeedText:"Which text should I turn into voice? Send me the text.", audioGone:"This audio was from an earlier session — download copies stay on your device", openToolPage:"Open as a separate tool", historyTitle:"Chat history", renameTitle:"Rename this chat", saveBtn:"Save", delChat:"Delete chat", renamedOk:"Chat renamed", attFile:"File", attPhoto:"Photo", attVideo:"Video", attCamera:"Camera", attTooMany:"You can attach up to 6 files per message", attReadFail:"Couldn't read that file", voiceUnavailable:"Voice input isn't available here",
   limitEnded:"limit reached", failedWord:"failed", timeoutWord:"timed out", timeoutSuffix:" (timed out)", tryingPrefix:"Trying ", secSuffix:"s", failoverSuffix:" — so this reply came from ",
   noProviderError:"No provider is connected. Add at least one free key from More → Providers.",
   allFailedPrefix:"Sorry, no provider could reply. Tried: ", allFailedSuffix:". Check your keys in More → Providers and your internet connection.",
@@ -1138,7 +1138,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ৩.২",
+  version:"সংস্করণ ৩.৩",
   platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
   genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
   transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
@@ -1169,7 +1169,7 @@ bn:{
   autoModeShort:"অটো", autoDesc:"একটা শেষ হলে পরেরটা উত্তর দেবে — আপনার ফলব্যাক চেইনের ক্রমে", modelPickerTitle:"মডেল বেছে নিন", modelSearchPh:"মডেল খুঁজুন…", modelPickerHint:"শুধু যেসব প্রোভাইডারের key সেভ করা আছে সেগুলোই দেখানো হচ্ছে। ডানদিকের সংখ্যাটা মডেলের কনটেক্সট সাইজ — একবারে কতটা মনে রাখতে পারে। আরও key যোগ করুন More → Providers থেকে।", tokensWord:"টোকেন", yourModel:"আপনার সেভ করা সেটিং", chooseModel:"তালিকা থেকে বাছুন", modelsFoundWord:"টি মডেল পাওয়া গেছে", autoForProvider:"Auto — এই provider-এর সেরা মডেল", modelsWord:"টি মডেল", findingModels:"মডেল খোঁজা হচ্ছে…",
   emptyTitle:"আজ কীভাবে সাহায্য করতে পারি?", emptyText:"এখানে লিখে আপনার এজেন্টের সাথে কথা বলুন। বাংলা বা ইংরেজি — যেভাবে লিখবেন, সেভাবেই উত্তর আসবে।",
   chip1:"সহজ করে বুঝিয়ে দাও", chip2:"একটা গল্প লেখো", chip3:"ইংরেজি শিখতে সাহায্য করো", chip4:"একটা আইডিয়া দাও",
-  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
+  thinking:"ভাবছি", answeredBy:"উত্তর দিয়েছে", copyWord:"কপি", copiedOk:"কপি হয়েছে", shareWord:"শেয়ার", listenWord:"শুনুন", stopWord:"থামান", sharedOk:"শেয়ার হয়েছে", shareFail:"শেয়ার করা যায়নি", orConnectBtn:"OpenRouter দিয়ে কানেক্ট করুন", orConnected:"OpenRouter কানেক্ট হয়েছে ✓", orFailed:"OpenRouter কানেক্ট হয়নি — আবার চেষ্টা করুন", modeImage:"ছবি তৈরি", modeDoc:"ডকুমেন্ট", modeTranslate:"অনুবাদ", modeAudio:"অডিও", modeVideo:"ভিডিও", createdBy:"তৈরি করেছে", anotherWord:"আরেকটা", imgAllFailed:"এখন কোনো ফ্রি সার্ভিস দিয়ে ছবি বানানো যাচ্ছে না — একটু পরে আবার চেষ্টা করুন", imgGone:"এই ছবিটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", attachDocHint:"📎 বোতাম দিয়ে PDF, Word বা টেক্সট ফাইল যোগ করুন", videoNotFree:"ব্রাউজার থেকে কাজ করে এমন কোনো সার্ভিসে ভিডিও তৈরি এখনো ফ্রি নয় — সবই পেইড ক্রেডিটে চলে। তবে এখানে ভিডিও ফাইল যোগ করলে তার ক্যাপশন/লেখা ফ্রিতে তুলে দিতে পারি।", routedImage:"🖼 ছবির অনুরোধ হিসেবে চেনা হয়েছে", routedTranslate:"🌐 অনুবাদের অনুরোধ হিসেবে চেনা হয়েছে", routedDoc:"📄 আপনার ডকুমেন্ট পড়া হচ্ছে", routedAudio:"🎙 লেখা তোলার অনুরোধ হিসেবে চেনা হয়েছে", routedVoice:"🎙 ভয়েস-ওভারের অনুরোধ হিসেবে চেনা হয়েছে", voiceFileFail:"অডিও ফাইল বানানো যায়নি — সরাসরি শোনানো হচ্ছে", voiceNeedText:"কোন লেখাটা কণ্ঠে রূপান্তর করব? লেখাটা লিখে পাঠান।", audioGone:"এই অডিওটা আগের সেশনের — ডাউনলোড করা কপিটা আপনার ডিভাইসে আছে", openToolPage:"আলাদা টুল হিসেবে খুলুন", historyTitle:"চ্যাটের ইতিহাস", renameTitle:"এই চ্যাটের নাম বদলান", saveBtn:"সেভ", delChat:"চ্যাট মুছুন", renamedOk:"নাম বদলানো হয়েছে", attFile:"ফাইল", attPhoto:"ছবি", attVideo:"ভিডিও", attCamera:"ক্যামেরা", attTooMany:"একটা মেসেজে সর্বোচ্চ ৬টা ফাইল যোগ করা যাবে", attReadFail:"ফাইলটা পড়া যায়নি", voiceUnavailable:"এখানে ভয়েস ইনপুট চালু নেই",
   limitEnded:"-এর সীমা শেষ", failedWord:" ব্যর্থ", timeoutWord:" সময় শেষ", timeoutSuffix:" (সময় শেষ)", tryingPrefix:"চেষ্টা চলছে: ", secSuffix:" সেকেন্ড", failoverSuffix:" — তাই ",
   noProviderError:"কোনো প্রোভাইডারই যুক্ত নেই। “আরও” → “প্রোভাইডার” থেকে অন্তত একটা ফ্রি key বসান।",
   allFailedPrefix:"দুঃখিত, কোনো প্রোভাইডারই উত্তর দিতে পারেনি। চেষ্টা করা হয়েছে: ", allFailedSuffix:"। key ঠিক আছে কিনা “আরও” → “প্রোভাইডার”-এ পরীক্ষা করুন, আর ইন্টারনেট সংযোগ দেখুন।",
@@ -2211,6 +2211,7 @@ function renderChat(){
     var wrap=document.createElement("div");
     if(m.role==="user"){ wrap.className="msg user"; wrap.innerHTML='<div class="bubble">'+attsHtml(m)+esc(m.content)+'</div>'; }
     else if(m.kind==="image"){ wrap.className="msg ai"; var ih=""; if(m.note) ih+='<div class="failover">'+esc(m.note)+'</div>'; var isrc=m.src||(m.id&&typeof imgSessionSrc!=="undefined"?imgSessionSrc[m.id]:null); if(isrc) ih+='<div class="bubble"><img class="gen-img" src="'+esc(isrc)+'" alt=""></div>'; else ih+='<div class="bubble">'+esc(t("imgGone"))+'</div>'; ih+='<div class="meta"><span class="meta-txt">'+esc(t("createdBy"))+': '+esc(m.providerName||"")+'</span><button type="button" class="copy-btn" data-dl-img="'+mi+'">'+DL_SVG+esc(t("downloadWord"))+'</button><button type="button" class="copy-btn" data-again-img="'+mi+'">'+esc(t("anotherWord"))+'</button></div>'; wrap.innerHTML=ih; }
+    else if(m.kind==="audio"){ wrap.className="msg ai"; var ah=""; if(m.note) ah+='<div class="failover">'+esc(m.note)+'</div>'; var asrc=m.src||(m.id&&typeof audioSessionSrc!=="undefined"?audioSessionSrc[m.id]:null); if(asrc) ah+='<div class="bubble"><audio controls src="'+esc(asrc)+'" style="width:100%;max-width:340px"></audio></div>'; else ah+='<div class="bubble">'+esc(t("audioGone"))+'</div>'; ah+='<div class="meta"><span class="meta-txt">'+esc(t("createdBy"))+': '+esc(m.providerName||"")+'</span>'+(asrc?'<button type="button" class="copy-btn" data-dl-audio="'+mi+'">'+DL_SVG+esc(t("downloadWord"))+'</button>':'')+'</div>'; wrap.innerHTML=ah; }
     else { wrap.className="msg ai"; var h=""; if(m.note) h+='<div class="failover">'+esc(m.note)+'</div>'; h+='<div class="bubble">'+mdHtml(m.content)+'</div>'; h+='<div class="meta">'+(m.providerName?'<span class="meta-txt">'+esc(t("answeredBy"))+': '+esc(m.providerName)+' · '+esc(m.model||"")+(m.usage?' · '+fmtNum(m.usage)+' '+esc(t("tokensWord")):'')+'</span>':'<span class="meta-txt"></span>')+'<button type="button" class="copy-btn" data-copy-msg="'+mi+'">'+COPY_SVG+esc(t("copyWord"))+'</button><button type="button" class="copy-btn" data-share-msg="'+mi+'">'+SHARE_SVG+esc(t("shareWord"))+'</button><button type="button" class="copy-btn" data-listen-msg="'+mi+'">'+SOUND_SVG+esc(t("listenWord"))+'</button></div>'; wrap.innerHTML=h; }
     msgsEl.appendChild(wrap);
   });
@@ -2231,6 +2232,8 @@ msgsEl.addEventListener("click", function(e){
   if(!e.target||!e.target.closest) return;
   var db=e.target.closest("[data-dl-img]");
   if(db){ var th=getActiveThread(); if(!th) return; var m=th.messages[+db.getAttribute("data-dl-img")]; if(!m) return; var src=m.src||(m.id?imgSessionSrc[m.id]:null); if(src) downloadImageSrc(src); else toast(t("imgGone")); return; }
+  var da=e.target.closest("[data-dl-audio]");
+  if(da){ var th3=getActiveThread(); if(!th3) return; var m3=th3.messages[+da.getAttribute("data-dl-audio")]; if(!m3) return; var asrc2=m3.src||(m3.id?audioSessionSrc[m3.id]:null); if(asrc2) downloadAudioSrc(asrc2, m3.providerName); else toast(t("audioGone")); return; }
   var ab=e.target.closest("[data-again-img]");
   if(ab){ var th2=getActiveThread(); if(!th2) return; var m2=th2.messages[+ab.getAttribute("data-again-img")]; if(m2&&m2.prompt&&!sending) runImagePool(m2.prompt, null); return; }
 });
@@ -3052,9 +3055,98 @@ function sendTranscribeFlow(media, summarize, noteText){
 function sendTtsFlow(text){
   pushUserMsg(text,null);
   inputEl.value=""; autoGrow();
-  pushAssistantMsg({role:"assistant",content:text});
-  speakText(text);
-  inputEl.focus();
+  makeVoiceover(text, null);
+}
+/* --- Voiceover: real audio file via Gemini TTS -> Pollinations audio -> spoken fallback --- */
+var audioSessionSrc={};
+function pcm16ToWavDataUrl(b64){
+  var bin=atob(b64), pcm=new Uint8Array(bin.length), i;
+  for(i=0;i<bin.length;i++) pcm[i]=bin.charCodeAt(i);
+  var sr=24000, header=new Uint8Array(44), dv=new DataView(header.buffer);
+  function ws(off,s){ for(var j=0;j<s.length;j++) header[off+j]=s.charCodeAt(j); }
+  ws(0,"RIFF"); dv.setUint32(4,36+pcm.length,true); ws(8,"WAVE"); ws(12,"fmt ");
+  dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+  dv.setUint32(24,sr,true); dv.setUint32(28,sr*2,true); dv.setUint16(32,2,true); dv.setUint16(34,16,true);
+  ws(36,"data"); dv.setUint32(40,pcm.length,true);
+  var all=new Uint8Array(44+pcm.length); all.set(header,0); all.set(pcm,44);
+  var out="", CH=8192;
+  for(var k=0;k<all.length;k+=CH) out+=String.fromCharCode.apply(null, all.subarray(k,k+CH));
+  return "data:audio/wav;base64,"+btoa(out);
+}
+function dataUrlToBlobUrl(du){
+  var comma=du.indexOf(","), meta=du.slice(0,comma), b64=du.slice(comma+1);
+  var mm=meta.match(/data:([^;]+)/), mime=mm?mm[1]:"application/octet-stream";
+  var bin=atob(b64), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes],{type:mime}));
+}
+function storeAudioSrc(m, src){
+  if(src.indexOf("data:")===0&&src.length<600000){ m.src=src; return; }
+  m.ephemeral=true; m.id=uid();
+  audioSessionSrc[m.id]=(src.indexOf("data:")===0)?dataUrlToBlobUrl(src):src;
+}
+function downloadAudioSrc(src, providerName){
+  var a=document.createElement("a"); a.href=src; a.download=(providerName==="Google Gemini"?"si-ai-voice.wav":"si-ai-voice.mp3"); document.body.appendChild(a); a.click(); a.remove();
+}
+function geminiTts(text){
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":keys.gemini},body:JSON.stringify({contents:[{parts:[{text:text}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Kore"}}}}})}).then(function(r){ if(!r.ok) throw httpError(r.status); return r.json(); }).then(function(d){
+    var parts=d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts, b64=null;
+    if(parts) for(var i=0;i<parts.length;i++){ if(parts[i].inlineData&&parts[i].inlineData.data){ b64=parts[i].inlineData.data; break; } }
+    if(!b64) throw new Error("no audio in response");
+    return pcm16ToWavDataUrl(b64);
+  });
+}
+function pollinationsAudio(text){
+  return fetch("https://text.pollinations.ai/"+encodeURIComponent(text.slice(0,800))+"?model=openai-audio&voice=alloy").then(function(r){
+    if(!r.ok) throw new Error("http "+r.status);
+    var ct=(r.headers&&r.headers.get)?(r.headers.get("content-type")||""):"";
+    if(ct.indexOf("audio/")!==0) throw new Error("not audio");
+    return r.blob();
+  }).then(function(b){ return URL.createObjectURL(b); });
+}
+function makeVoiceover(text, noteLine){
+  var th=getActiveThread(); if(!th) return;
+  sending=true; sendBtn.disabled=true; showTyping();
+  var attempts=[];
+  if(keys.gemini) attempts.push({name:"Google Gemini", run:function(){ return geminiTts(text); }});
+  attempts.push({name:"Pollinations", run:function(){ return pollinationsAudio(text); }});
+  var seq=Promise.resolve(), result=null;
+  attempts.forEach(function(a){ seq=seq.then(function(){ if(result) return null; return withTimeout(Promise.resolve().then(a.run),45000).then(function(src){ result={src:src,providerName:a.name}; }).catch(function(){ return null; }); }); });
+  seq.then(function(){
+    hideTyping(); sending=false; sendBtn.disabled=false;
+    if(result){ var m={role:"assistant",kind:"audio",content:"",providerName:result.providerName}; if(noteLine) m.note=noteLine; storeAudioSrc(m,result.src); th.messages.push(m); th.updatedAt=Date.now(); saveThreads(); renderChat(); }
+    else { var note=[noteLine,t("voiceFileFail")].filter(Boolean).join(" · "); pushAssistantMsg({role:"assistant",content:text,note:note||undefined}); speakText(text); }
+    inputEl.focus();
+  });
+}
+function sendVoiceFlow(rawText, extracted, noteText){
+  var target=extracted||null;
+  if(!target){
+    var th0=getActiveThread();
+    if(th0){ for(var i=th0.messages.length-1;i>=0;i--){ var mm=th0.messages[i]; if((mm.role==="user"||mm.role==="assistant")&&!mm.kind&&mm.content&&mm.content.trim().length>=20){ target=mm.content.trim(); break; } } }
+  }
+  pushUserMsg(rawText,null);
+  inputEl.value=""; autoGrow();
+  if(!target){ pushAssistantMsg({role:"assistant",content:t("voiceNeedText"),note:noteText||undefined}); inputEl.focus(); return; }
+  makeVoiceover(target, noteText);
+}
+function detectVoiceover(text){
+  var low=text.toLowerCase();
+  var pats=["ভয়েস ওভার","ভয়েসওভার","অডিও বানাও","অডিও তৈরি কর","অডিওতে রূপান্তর","পড়ে শোনাও","শুনিয়ে দাও","কণ্ঠে শোনাও","ভয়েস দাও","voice over","voiceover","text to speech","read aloud","read this out","speak this","make an audio","convert to audio","convert into audio"];
+  var hit=null;
+  for(var i=0;i<pats.length;i++){ if(low.indexOf(pats[i])>-1){ hit=pats[i]; break; } }
+  if(!hit) return null;
+  var qm=text.match(/["“”]([^"“”]+)["“”]/)||text.match(/'([^']+)'/);
+  if(qm&&qm[1].trim().length>=2) return {text:qm[1].trim()};
+  var ci=Math.max(text.indexOf(":"), text.indexOf("ঃ"));
+  if(ci>-1){ var after=text.slice(ci+1).trim(); if(after.length>=2) return {text:after}; }
+  var idx=low.indexOf(hit);
+  var rest=(text.slice(0,idx)+" "+text.slice(idx+hit.length)).replace(/ভয়েসওভার/g," ").replace(/ভয়েস ওভার/g," ");
+  var filler={"অডিওটি":1,"অডিও":1,"রূপান্তর":1,"করো":1,"করে":1,"করুন":1,"কর":1,"দাও":1,"দিন":1,"টা":1,"টি":1,"ে":1,"এটা":1,"এটাকে":1,"লেখাটা":1,"লেখাটি":1,"the":1,"this":1,"it":1,"please":1,"for":1,"me":1,"into":1,"an":1,"a":1,"text":1};
+  var toks=rest.split(/\s+/).filter(function(tk){ return tk&&!filler[tk.toLowerCase()]&&!/^[\s:：,।.!?]+$/.test(tk); });
+  var cand=toks.join(" ").replace(/\s+/g," ").trim();
+  if(cand.length>=10) return {text:cand};
+  return {text:null};
 }
 /* --- Document parsing in chat (shared extraction) --- */
 function extractDocText(att){
@@ -3114,6 +3206,8 @@ function routeIntent(text){
   for(var j=0;j<imageKeys.length;j++) if(low.indexOf(imageKeys[j])>-1) return {kind:"image"};
   var tr=detectTranslate(text);
   if(tr) return {kind:"translate",text:tr.text,to:tr.to};
+  var vc=detectVoiceover(text);
+  if(vc) return {kind:"voice",text:vc.text};
   return {kind:null};
 }
 function targetCodeEn(w){ w=String(w||"").toLowerCase(); if(w==="english") return "en"; if(w==="bangla"||w==="bengali") return "bn"; if(w==="hindi") return "hi"; if(w==="urdu") return "ur"; if(w==="arabic") return "ar"; return null; }
@@ -3136,6 +3230,7 @@ function routeSend(text){
   if(r.kind==="video"){ pushUserMsg(text, takeCleanAtts()); inputEl.value=""; autoGrow(); pushAssistantMsg({role:"assistant",content:t("videoNotFree")}); inputEl.focus(); return true; }
   if(r.kind==="image"){ sendImageFlow(text, t("routedImage")); return true; }
   if(r.kind==="translate"){ sendTranslateFlow(text, r.to, t("routedTranslate"), r.text); return true; }
+  if(r.kind==="voice"){ sendVoiceFlow(text, r.text, t("routedVoice")); return true; }
   return false;
 }
 
