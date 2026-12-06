@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.13 (web preview — APK build follows later, in one go)
+- **"AI Chat" animation (owner's request):** the header wordmark's "AI Chat" now has the same gentle living-gradient flow as "SI" — a teal→blue gradient slowly moving across the letters (CSS-only, 4.5s ease, and it stops for users who prefer reduced motion). "SI" keeps its blue→violet flow, so the two words shimmer together in the app's own colours
+
 ## v2.12 (web preview — APK build follows later, in one go)
 - **Admin lists as tabs (owner's request):** the Free and Pro user lists are now two switchable tabs — tap **Free users** to see the free accounts, tap **Pro users** to see the Pro accounts (before, both lists were stacked in one scroll)
 - **Plan on the More page:** the Account row now shows the signed-in user's plan right after their email (e.g. "email · Free" / "email · Pro"), matching the plan box on the Account page
