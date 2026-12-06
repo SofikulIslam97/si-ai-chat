@@ -1,5 +1,8 @@
 # Changelog — SI AI Chat
 
+## v2.14 (web preview — APK build follows later, in one go)
+- **Fix — "AI Chat" showed as a colour block:** in v2.13 the new gradient rule used the `background` shorthand, which silently reset the text-clipping from the shared wordmark rule — so the gradient filled a rectangle and the letters (transparent, as gradient text requires) disappeared. The rule now changes only `background-image`, keeping the clip, size and animation: "AI Chat" renders as letters with the teal→blue flow, exactly like "SI"
+
 ## v2.13 (web preview — APK build follows later, in one go)
 - **"AI Chat" animation (owner's request):** the header wordmark's "AI Chat" now has the same gentle living-gradient flow as "SI" — a teal→blue gradient slowly moving across the letters (CSS-only, 4.5s ease, and it stops for users who prefer reduced motion). "SI" keeps its blue→violet flow, so the two words shimmer together in the app's own colours
 
