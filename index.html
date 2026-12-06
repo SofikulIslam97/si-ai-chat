@@ -783,7 +783,7 @@ select.inp,input.inp,textarea.inp{width:100%;border:1px solid var(--line);backgr
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 3.4</span>
+        <span class="ver" data-i18n="version">Version 3.5</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -903,7 +903,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="3.4";
+var APP_VERSION="3.5";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -1036,7 +1036,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 3.4",
+  version:"Version 3.5",
   platformTag:"ALL-IN-ONE AI PLATFORM", freeOnly:"Free only", stOk:"Available", stKey:"Free key needed", stNo:"Not free yet", backWord:"Back",
   genImage:"Generate image", downloadWord:"Download", variationWord:"New variation", speakWord:"Speak", stopSpeak:"Stop",
   transcribeWord:"Transcribe", needGroq:"Add your free Groq key in Providers to transcribe files", fileTooBig:"File is larger than 25 MB",
@@ -1139,7 +1139,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ৩.৪",
+  version:"সংস্করণ ৩.৫",
   platformTag:"অল-ইন-ওয়ান AI প্ল্যাটফর্ম", freeOnly:"শুধু ফ্রি", stOk:"চালু আছে", stKey:"ফ্রি key লাগবে", stNo:"এখনো ফ্রি নয়", backWord:"পেছনে",
   genImage:"ছবি তৈরি করুন", downloadWord:"ডাউনলোড", variationWord:"নতুন আরেকটা", speakWord:"বলুন", stopSpeak:"থামান",
   transcribeWord:"লেখায় রূপান্তর করুন", needGroq:"ফাইল থেকে লেখা তুলতে Providers-এ ফ্রি Groq key যোগ করুন", fileTooBig:"ফাইল ২৫ MB-এর বড়",
@@ -1274,10 +1274,10 @@ var PAID_PROVIDERS=[
 PROVIDERS=PROVIDERS.concat(PAID_PROVIDERS);
 var FREE_IDS=["gemini","groq","openrouter","mistral","cerebras","cohere","nvidia","huggingface","github","cloudflare","sambanova","zhipu","opencode","pollinations"];
 var PAID_IDS=PAID_PROVIDERS.map(function(p){return p.id;});
-var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","qwen","opencode","cloudflare","pollinations","ovh","aihorde","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
+var DEFAULT_CHAIN=["gemini","openrouter","groq","cerebras","qwen","mistral","nvidia","zhipu","huggingface","github","sambanova","cohere","cloudflare","pollinations","ovh","aihorde","opencode","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
 var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply fully in Bengali). Use ONLY that language and its script — never mix in words, letters or fragments from any other language or script (no Russian, Korean, Chinese, Kannada, Arabic or others), and never invent broken mixed-language words. Keep answers clean, tidy and well organised, with simple formatting. When a question calls for detail (for example \"what can you do\" or \"explain in detail\"), give a complete, detailed answer organised into clear sections with headings and bullet lists, instead of a short summary; for short questions keep the answer short.";
 
-var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",disc:"si_disc_v1",theme:"si_theme_v1",accent:"si_accent_v1"};
+var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",disc:"si_disc_v1",theme:"si_theme_v1",accent:"si_accent_v1",chainSortV:"si_chain_sort_v1"};
 function loadJSON(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 var SYNC_KEYS=["fac_keys_v1","fac_models_v1","fac_chain_v1","fac_mode_v1","si_projects_v1","si_threads_v1","si_active_thread_v1","si_skills_v1","si_github_v1","si_custom_providers_v1","si_model_sel_v1","si_theme_v1","si_accent_v1"];
 function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} if(SYNC_KEYS.indexOf(k)>-1 && typeof scheduleCloudSync==="function") scheduleCloudSync(); }
@@ -1296,6 +1296,12 @@ if(!Array.isArray(chain)||!chain.length) chain=DEFAULT_CHAIN.slice();
 DEFAULT_CHAIN.forEach(function(id){ if(chain.indexOf(id)===-1) chain.push(id); });
 PROVIDERS.forEach(function(p){if(chain.indexOf(p.id)===-1)chain.push(p.id);});
 chain=chain.filter(function(id,i){ var known=PROVIDERS.some(function(p){return p.id===id;}); return known&&chain.indexOf(id)===i; });
+if(!localStorage.getItem(LS.chainSortV)){
+  var chainRank={}; DEFAULT_CHAIN.forEach(function(id,i){ chainRank[id]=i; });
+  chain=chain.map(function(id,i){ return {id:id,i:i}; }).sort(function(a,b){ var ra=(a.id in chainRank)?chainRank[a.id]:Infinity, rb=(b.id in chainRank)?chainRank[b.id]:Infinity; if(ra!==rb) return ra-rb; return a.i-b.i; }).map(function(x){ return x.id; });
+  saveJSON(LS.chain,chain);
+  try{ localStorage.setItem(LS.chainSortV,"1"); }catch(e){}
+}
 var mode=loadJSON(LS.mode,"auto"), sending=false;
 var modelSel=loadJSON(LS.modelSel,null);
 var themeSel=loadJSON(LS.theme,"system"), accentSel=loadJSON(LS.accent,"default");

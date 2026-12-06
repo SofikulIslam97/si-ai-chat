@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v3.5 (web preview — APK build follows later, in one go)
+- **Auto mode now tries the strongest providers first.** The automatic fallback chain has been reordered by provider strength: **Gemini → OpenRouter → Groq → Cerebras → Qwen → Mistral → NVIDIA → Zhipu → Hugging Face → GitHub → SambaNova → Cohere → Cloudflare → Pollinations → OVH → AI Horde → OpenCode Zen** (Zen sits last of the free list because it can never answer from a browser), then the paid providers in their previous order. So in Auto mode the best available service answers first, and weaker ones are only reached when the stronger ones fail
+- **Your saved chain is re-sorted once, automatically.** If you already had the app, your existing fallback order is rearranged into the new strength order the first time you open this version — no action needed. This happens **only once**: if you later rearrange the chain yourself on the Fallback Chain page, your own order is kept and never overwritten
+
 ## v3.4 (web preview — APK build follows later, in one go)
 - **Live progress in every flow, not just chat replies.** The "what is happening now + how many seconds" line that already appeared under *Thinking* for normal answers now also appears while a **voiceover** is being made ("Making audio with Gemini TTS… · 4s", then "Trying Pollinations audio…" if the first service fails), while **speech is transcribed**, while a message is **translated**, and while a **document is being read** — so a long wait no longer looks like the app is stuck
 - **Every reply now says who produced it.** A few replies (for example the built-in answers for voiceover, translation, transcription and the "video is not free yet" notice) previously showed an empty line where the "Answered by" credit belongs. App-produced replies are now credited **"Answered by: SI AI Chat"**, provider replies keep their provider + model credit, and older saved chats get the credit filled in when displayed
