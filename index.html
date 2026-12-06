@@ -589,7 +589,7 @@ body.lang-bn .menu-row{text-align:left}
       <div class="set-card about-card">
         <div class="logo-badge lg" data-logo aria-hidden="true"></div>
         <h2>SI AI Chat</h2>
-        <span class="ver" data-i18n="version">Version 2.20</span>
+        <span class="ver" data-i18n="version">Version 2.21</span>
         <p class="hint" data-i18n="aboutText">Chat with many free AI models using your own free API keys — with automatic fallback when a provider reaches its limit.</p>
       </div>
       <div class="set-card">
@@ -708,7 +708,7 @@ document.querySelectorAll("[data-logo]").forEach(function(el){ el.innerHTML = LO
    They are NOT secret — they only identify the project. Until apiKey is
    filled in, the app runs in guest mode only (everything still works). */
 var FIREBASE_CONFIG = { apiKey: "AIzaSyB7E3kb70_065dA_KoUXqjE56jltV5g0d4", authDomain: "si-ai-chat.firebaseapp.com", projectId: "si-ai-chat" };
-var APP_VERSION="2.20";
+var APP_VERSION="2.21";
 var UPDATE_CONFIG_URL="https://sofikulislam97.github.io/si-ai-chat/version.json";
 function cmpVer(a,b){ var pa=String(a||"0").split("."), pb=String(b||"0").split("."); var n=Math.max(pa.length,pb.length); for(var i=0;i<n;i++){ var na=parseInt(pa[i]||"0",10)||0, nb=parseInt(pb[i]||"0",10)||0; if(na!==nb) return na>nb?1:-1; } return 0; }
 function checkForUpdate(){
@@ -841,7 +841,7 @@ en:{
   providersConnected:"providers connected",
   chainTitle:"Fallback chain", chainHint:"In Auto mode, chat tries providers in this order. If one fails or hits its limit, it automatically moves to the next. Use ↑ ↓ to reorder — changes save instantly. Providers without a key are skipped (Pollinations needs no key).",
   resetChain:"Reset to default order",
-  version:"Version 2.20", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
+  version:"Version 2.21", aboutText:"Your AI agent: chat with many free AI models using your own free API keys, with projects, skills and automatic fallback when a provider reaches its limit.",
   languageTitle:"Language / ভাষা", languageHint:"Choose the app language. Your choice is saved on this device.",
   howTitle:"How it works", howText:"In guest mode everything stays only in this browser (localStorage) and messages go directly to the AI provider you selected. If you log in with an account, the same data is also backed up to your own cloud account (Firebase) so it survives reinstalls.",
   eraseKeysTitle:"Erase all keys", eraseKeysText:"All provider keys will be removed from this device. You'll need to add them again later.", eraseKeysBtn:"Erase all keys",
@@ -928,7 +928,7 @@ bn:{
   providersConnected:"প্রোভাইডার যুক্ত আছে",
   chainTitle:"ফলব্যাক চেইন", chainHint:"“অটো” মোডে চ্যাট এই ক্রমে চেষ্টা করবে: প্রথম প্রোভাইডার ব্যর্থ হলে বা তার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যাবে। ↑ ↓ বোতাম দিয়ে ক্রম বদলান — বদলালেই সেভ হয়ে যায়। যার key নেই, তাকে এড়িয়ে যাওয়া হবে (Pollinations-এর key লাগে না)।",
   resetChain:"ডিফল্ট ক্রমে ফেরত নিন",
-  version:"সংস্করণ ২.২০", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
+  version:"সংস্করণ ২.২১", aboutText:"আপনার AI এজেন্ট: নিজের ফ্রি API key দিয়ে অনেকগুলো ফ্রি AI মডেলের সাথে চ্যাট করুন — প্রজেক্ট, স্কিলসহ, আর একটার সীমা শেষ হলে নিজে নিজেই পরেরটায় চলে যায়।",
   languageTitle:"ভাষা / Language", languageHint:"অ্যাপের ভাষা বেছে নিন। আপনার পছন্দ এই ডিভাইসে সেভ থাকবে।",
   howTitle:"কীভাবে কাজ করে", howText:"গেস্ট মোডে সবকিছু শুধু এই ফোনের ব্রাউজারেই (localStorage-এ) থাকে, আর প্রশ্ন সরাসরি আপনার বেছে নেওয়া AI প্রোভাইডারের কাছে যায়। অ্যাকাউন্টে লগইন করলে একই তথ্য আপনার নিজের ক্লাউড অ্যাকাউন্টেও (Firebase) ব্যাকআপ হয় — তাই অ্যাপ ডিলিট করে আবার ইনস্টল করলেও সব ফিরে আসে।",
   eraseKeysTitle:"সব key মুছুন", eraseKeysText:"সব প্রোভাইডারের key এই ফোন থেকে মুছে যাবে। পরে আবার বসাতে হবে।", eraseKeysBtn:"সব key মুছুন",
@@ -1017,7 +1017,7 @@ function fmtDate(ts){ try{ var d=new Date(ts); return d.toLocaleDateString(lang=
 var PROVIDERS=[
  {id:"gemini",name:"Google Gemini",short:"G",color:"#4285F4",type:"gemini",note_en:"Google's free tier — easiest key to get, generous daily free usage.",note_bn:"Google-এর ফ্রি টায়ার — key নেওয়া সবচেয়ে সহজ, প্রতিদিন ভালো পরিমাণ ফ্রি ব্যবহার।",keyUrl:"https://aistudio.google.com/apikey",keyTextKey:"getKeyGemini",defaultModel:"gemini-3.8-flash",fallbackModel:"gemini-3.5-flash-lite"},
  {id:"groq",name:"Groq",short:"Gr",color:"#f55036",type:"openai",base:"https://api.groq.com/openai/v1/chat/completions",note_en:"Extremely fast replies. Free tier has a daily limit.",note_bn:"খুবই দ্রুত উত্তর দেয়। ফ্রি টায়ারে প্রতিদিনের সীমা আছে।",keyUrl:"https://console.groq.com/keys",keyTextKey:"getKeyGroq",defaultModel:"llama-3.3-70b-versatile",fallbackModel:"llama-3.1-8b-instant"},
- {id:"openrouter",name:"OpenRouter",short:"OR",color:"#6467f2",type:"openai",base:"https://openrouter.ai/api/v1/chat/completions",note_en:"One key unlocks many free models.",note_bn:"একটাই key দিয়ে অনেক ফ্রি মডেল চালানো যায়।",keyUrl:"https://openrouter.ai/keys",keyTextKey:"getKeyOpenRouter",defaultModel:"google/gemma-4-31b-it:free",fallbackModel:"nvidia/nemotron-3.5-lightning:free"},
+ {id:"openrouter",name:"OpenRouter",short:"OR",color:"#6467f2",type:"openai",base:"https://openrouter.ai/api/v1/chat/completions",note_en:"One key unlocks many free models.",note_bn:"একটাই key দিয়ে অনেক ফ্রি মডেল চালানো যায়।",keyUrl:"https://openrouter.ai/keys",keyTextKey:"getKeyOpenRouter",defaultModel:"google/gemma-4-31b-it:free",fallbackModel:"google/gemma-4-26b-a4b-it:free"},
  {id:"mistral",name:"Mistral",short:"M",color:"#ff7000",type:"openai",base:"https://api.mistral.ai/v1/chat/completions",note_en:"Free Experiment plan available — phone verification may be required at signup.",note_bn:"ফ্রি Experiment প্ল্যান আছে — সাইন আপে ফোন নম্বর যাচাই লাগতে পারে।",keyUrl:"https://console.mistral.ai/api-keys",keyTextKey:"getKeyMistral",defaultModel:"mistral-small-latest"},
  {id:"cerebras",name:"Cerebras",short:"Ce",color:"#f15a29",type:"openai",base:"https://api.cerebras.ai/v1/chat/completions",note_en:"Blazing fast. Free tier has a daily token limit.",note_bn:"অত্যন্ত দ্রুত। ফ্রি টায়ারে প্রতিদিনের টোকেন সীমা আছে।",keyUrl:"https://cloud.cerebras.ai",keyTextKey:"getKeyCerebras",defaultModel:"llama-3.3-70b"},
  {id:"cohere",name:"Cohere",short:"Co",color:"#39594d",type:"openai",base:"https://api.cohere.com/compatibility/v1/chat/completions",note_en:"Free trial key — low requests-per-minute limit.",note_bn:"Trial key ফ্রি — প্রতি মিনিটে অনুরোধের সীমা কম।",keyUrl:"https://dashboard.cohere.com/api-keys",keyTextKey:"getKeyCohere",defaultModel:"command-a-03-2025"},
@@ -1047,7 +1047,7 @@ PROVIDERS=PROVIDERS.concat(PAID_PROVIDERS);
 var FREE_IDS=["gemini","groq","openrouter","mistral","cerebras","cohere","nvidia","huggingface","github","cloudflare","sambanova","zhipu","opencode","pollinations"];
 var PAID_IDS=PAID_PROVIDERS.map(function(p){return p.id;});
 var DEFAULT_CHAIN=["gemini","groq","openrouter","cerebras","mistral","nvidia","github","huggingface","sambanova","cohere","zhipu","opencode","cloudflare","pollinations","ovh","aihorde","openai","anthropic","deepseek","xai","perplexity","together","fireworks","moonshot"];
-var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply in Bengali). Keep answers clear and useful.";
+var BASE_PROMPT="You are the SI AI Chat agent, a helpful AI assistant inside the SI AI Chat app. Always reply in the same language the user writes in (if they write in Bengali, reply fully in Bengali). Use ONLY that language and its script — never mix in words, letters or fragments from any other language or script (no Russian, Korean, Chinese, Kannada, Arabic or others), and never invent broken mixed-language words. Keep answers clean, tidy and well organised, with simple formatting.";
 
 var LS={keys:"fac_keys_v1",models:"fac_models_v1",chain:"fac_chain_v1",chat:"fac_chat_v1",mode:"fac_mode_v1",projects:"si_projects_v1",threads:"si_threads_v1",activeThread:"si_active_thread_v1",skills:"si_skills_v1",github:"si_github_v1",custom:"si_custom_providers_v1",modelSel:"si_model_sel_v1",disc:"si_disc_v1",theme:"si_theme_v1",accent:"si_accent_v1"};
 function loadJSON(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -1062,6 +1062,7 @@ customProviders.forEach(function(cp){
 });
 function saveCustomProviders(){ saveJSON(LS.custom,customProviders); }
 var keys=loadJSON(LS.keys,{}), models=loadJSON(LS.models,{}), chain=loadJSON(LS.chain,null);
+if(models.openrouter==="nvidia/nemotron-3.5-lightning:free"){ models.openrouter="google/gemma-4-31b-it:free"; saveJSON(LS.models,models); }
 var discModels=loadJSON(LS.disc,{});
 if(!Array.isArray(chain)||!chain.length) chain=DEFAULT_CHAIN.slice();
 DEFAULT_CHAIN.forEach(function(id){ if(chain.indexOf(id)===-1) chain.push(id); });
@@ -1321,11 +1322,17 @@ function callOpenAIStyleStream(p,msgs,model,onChunk){
 }
 function tryProviderStream(p,msgs,override,onChunk){
   if(p.type!=="gemini"&&p.type!=="openai"&&p.type!=="pollinations") return Promise.reject(noStreamErr());
-  var used=0; function wrap(t){ used++; onChunk(t); }
-  function go(model){ var pr=p.type==="gemini"?callGeminiStream(p,msgs,model,wrap):callOpenAIStyleStream(p,msgs,model,wrap); return pr.then(function(r){ return {text:r.text, model:model, usage:r.usage}; }); }
-  if(override) return go(override);
+  var used=0;
+  function goGuarded(model){
+    var token={alive:true};
+    function wrap(t){ if(token.alive){ used++; onChunk(t); } }
+    var pr=p.type==="gemini"?callGeminiStream(p,msgs,model,wrap):callOpenAIStyleStream(p,msgs,model,wrap);
+    var watchdog=new Promise(function(_,rej){ setTimeout(function(){ if(used===0){ token.alive=false; var e=new Error("slow"); e.status=408; e.slow=true; rej(e); } },15000); });
+    return Promise.race([pr,watchdog]).then(function(r){ return {text:r.text, model:model, usage:r.usage}; });
+  }
+  if(override) return goGuarded(override);
   var m1=getModel(p);
-  return go(m1).catch(function(e1){ if(used===0&&p.fallbackModel&&p.fallbackModel!==m1) return go(p.fallbackModel); throw e1; });
+  return goGuarded(m1).catch(function(e1){ if(used===0&&!e1.slow&&p.fallbackModel&&p.fallbackModel!==m1) return goGuarded(p.fallbackModel); throw e1; });
 }
 function testProvider(id,btn){
   var p=byId(id); if(!p) return; var out=document.querySelector('[data-test-result="'+id+'"]');
@@ -1629,7 +1636,7 @@ function renderDrawerProjects(){
 var MODEL_CATALOG={
 gemini:[["gemini-3.8-flash","Gemini 3.8 Flash",1048576],["gemini-3.5-flash","Gemini 3.5 Flash",1048576],["gemini-3.5-flash-lite","Gemini 3.5 Flash Lite",1048576],["gemma-4-31b-it","Gemma 4 31B",262144]],
 groq:[["llama-3.3-70b-versatile","Llama 3.3 70B",128000],["openai/gpt-oss-120b","GPT-OSS 120B",128000],["llama-3.1-8b-instant","Llama 3.1 8B Instant",128000],["qwen/qwen3-32b","Qwen3 32B",131072]],
-openrouter:[["google/gemma-4-31b-it:free","Gemma 4 31B (Free)",262144],["nvidia/nemotron-3.5-lightning:free","Nemotron 3.5 Lightning (Free)",1000000],["google/gemma-4-26b-a4b-it:free","Gemma 4 26B (Free)",262144],["nvidia/nemotron-3-ultra-550b-a55b:free","Nemotron 3 Ultra (Free)",1000000]],
+openrouter:[["google/gemma-4-31b-it:free","Gemma 4 31B (Free)",262144],["google/gemma-4-26b-a4b-it:free","Gemma 4 26B (Free)",262144],["nvidia/nemotron-3-ultra-550b-a55b:free","Nemotron 3 Ultra (Free)",1000000]],
 mistral:[["mistral-small-latest","Mistral Small",128000],["mistral-large-latest","Mistral Large",128000],["codestral-latest","Codestral",256000]],
 cerebras:[["llama-3.3-70b","Llama 3.3 70B",128000],["qwen-3-32b","Qwen 3 32B",128000],["gpt-oss-120b","GPT-OSS 120B",128000],["llama3.1-8b","Llama 3.1 8B",128000]],
 cohere:[["command-a-03-2025","Command A",256000],["command-r-08-2024","Command R",128000],["command-r7b-12-2024","Command R7B",128000]],
@@ -1939,14 +1946,15 @@ function sendMessage(){
   function paintStatus(){ var el=document.getElementById("typingStatus"); if(el) el.textContent=curLabel+" · "+fmtNum(Math.floor((Date.now()-startedAt)/1000))+t("secSuffix"); }
   clearInterval(window.__typeT); window.__typeT=setInterval(paintStatus,1000);
   var attemptMs=cands.length===1?90000:25000;
-  var streamRow=null, streamBubble=null, partial="", rafPending=false;
+  var streamRow=null, streamBubble=null, partial="", rafPending=false, attGen=0;
   function paintStream(){ rafPending=false; if(streamBubble){ streamBubble.innerHTML=mdHtml(partial); scrollChat(); } }
   function onChunk(txt){ if(!txt) return; if(!streamRow){ hideTyping(); streamRow=document.createElement("div"); streamRow.className="msg ai"; streamRow.innerHTML='<div class="bubble"></div>'; msgsEl.appendChild(streamRow); streamBubble=streamRow.querySelector(".bubble"); } partial+=txt; if(!rafPending){ rafPending=true; requestAnimationFrame(paintStream); } }
   function resetStream(){ if(streamRow){ streamRow.remove(); streamRow=null; streamBubble=null; } partial=""; }
   cands.forEach(function(p,idx){ seq=seq.then(function(){ if(result) return null; curLabel=t("tryingPrefix")+p.name+(cands.length>1?" ("+fmtNum(idx+1)+"/"+fmtNum(cands.length)+")":""); paintStatus(); resetStream();
     var ovr=(modelSel&&modelSel.pid===p.id)?modelSel.model:null;
-    var att=tryProviderStream(p,history,ovr,onChunk).catch(function(e){ if(e&&(e.nostream||e.status)) return withTimeout(tryProvider(p,history,ovr),attemptMs); throw e; });
-    return withTimeout(att,cands.length===1?120000:60000).then(function(r){ result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ resetStream(); if(!document.getElementById("typingRow")) showTyping(); failures.push({provider:p,status:e&&e.status}); return null; });
+    attGen++; var myGen=attGen; var myChunk=function(t){ if(myGen===attGen) onChunk(t); };
+    var att=tryProviderStream(p,history,ovr,myChunk).catch(function(e){ if(e&&(e.nostream||(e.status&&!e.slow))) return withTimeout(tryProvider(p,history,ovr),attemptMs); throw e; });
+    return withTimeout(att,cands.length===1?120000:60000).then(function(r){ attGen++; result={text:r.text,model:r.model,provider:p,usage:r.usage}; }).catch(function(e){ resetStream(); if(!document.getElementById("typingRow")) showTyping(); failures.push({provider:p,status:e&&e.status}); return null; });
   }); });
   seq.then(function(){
     clearInterval(window.__typeT);

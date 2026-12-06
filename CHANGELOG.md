@@ -1,5 +1,9 @@
 # Changelog — SI AI Chat
 
+## v2.21 (web preview — APK build follows later, in one go)
+- **Faster failover:** if a provider produces no answer within 15 seconds, the app now leaves it and moves straight to the next provider — it no longer waits out the full timeout, and it no longer retries the same slow provider a second way (this was the "33 seconds on one provider" problem)
+- **Cleaner language in answers:** the built-in instruction to every model is now strict — reply only in the user's language and script, never mix in fragments of other languages, never invent broken mixed words. Also, OpenRouter's free Nemotron Lightning model (the one that mixed Russian/Korean/Kannada words into Bengali answers) is removed from the automatic fallback path, and if it was saved as your OpenRouter model it is switched back to Gemma automatically. Honest note: a weak free model can still slip occasionally — this reduces it, it cannot guarantee it never happens
+
 ## v2.20 (web preview — APK build follows later, in one go)
 - **Replies are now formatted properly (Markdown rendering):** bold text shows bold, lists and numbered lists are real lists, headings and dividers render cleanly, code blocks get their own panel — the raw `**`, `***` and `*` marks no longer appear in answers. (The renderer was tested against real model replies, including Bengali numbered lists; a cross-line bold bug found in testing was fixed before release)
 - **Copy button on every reply:** one tap copies the whole answer (built for exactly the "write me a script I can copy" case)
